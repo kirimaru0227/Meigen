@@ -1061,6 +1061,11 @@ LIBERTY_COUPLED_PAIRS = {
     "1028": "1128",  # リバティけごん28号・リバティ会津128号
     "1036": "1136",  # リバティけごん36号・リバティ会津136号
     "1042": "1142",  # リバティけごん42号・リバティ会津142号
+    "1001": "1101",  # リバティけごん1号・リバティ会津101号
+    "1013": "1113",  # リバティけごん13号・リバティ会津113号
+    "1019": "1119",  # リバティけごん19号・リバティ会津119号
+    "1027": "1127",  # リバティけごん27号・リバティきぬ127号
+    "1031": "1131",  # リバティけごん31号・リバティ会津131号
 }
 LIBERTY_COUPLED_GROUPS = {
     number: f"liberty-{kegon}"
@@ -1514,13 +1519,17 @@ def timetable_page():
         # 東武日光線の駅時刻表には、鬼怒川線からの浅草直通列車も表示する。
         if line_id == "tobu_nikko" and station in NIKKO_STATIONS:
             direction_sources["上り"].append(("tobu_kinugawa", station))
+            # 鬼怒川線特急の下りも、日光線と共用する区間の停車駅に表示する。
+            # 下今市駅下りは既存の表示対象外ルールを collect_direction 側で維持する。
+            direction_sources["下り"].append(("tobu_kinugawa", station))
         # 東武宇都宮線の新栃木駅上りには、東武日光線から来る上り列車も併せて表示する。
         if line_id == "tobu_utsunomiya" and station == "新栃木":
             direction_sources["上り"].append(("tobu_nikko", station))
-        # 浅草方面へ直通する日光線・鬼怒川線の列車は、
-        # 東武動物公園～浅草間ではスカイツリーラインの駅時刻表に集約する。
+        # 浅草方面へ直通する日光線・鬼怒川線・伊勢崎線の特急は、
+        # 東武動物公園～浅草間ではスカイツリーラインの駅時刻表にも集約する。
         if line_id == "tobu_skytree" and station in SKYTREE_STATIONS:
-            direction_sources["上り"].extend([("tobu_nikko", station), ("tobu_kinugawa", station)])
+            direction_sources["上り"].extend([("tobu_nikko", station), ("tobu_kinugawa", station), ("tobu_isesaki", station)])
+            direction_sources["下り"].extend([("tobu_nikko", station), ("tobu_kinugawa", station), ("tobu_isesaki", station)])
         # 館林駅の上りは伊勢崎線に表示し、佐野線からの普通列車も取り込む。
         if line_id == "tobu_isesaki" and station == "館林":
             direction_sources["上り"].append(("tobu_sano", station))
@@ -1530,12 +1539,14 @@ def timetable_page():
         # 日光線・鬼怒川線からの直通列車も集約する。
         if station == "東武動物公園" and line_id in {"tobu_nikko", "tobu_isesaki"}:
             direction_sources["上り"] = [("tobu_skytree", station), ("tobu_nikko", station), ("tobu_kinugawa", station)]
+            if line_id == "tobu_isesaki":
+                direction_sources["上り"].append(("tobu_isesaki", station))
         # スカイツリーライン東武動物公園は上り・下りの両方向を表示。
         if station == "東武動物公園" and line_id == "tobu_skytree":
-            direction_sources["上り"] = [("tobu_skytree", station), ("tobu_nikko", station), ("tobu_kinugawa", station)]
-        # スカイツリーライン東武動物公園の下りは日光線・伊勢崎線を統合。
+            direction_sources["上り"] = [("tobu_skytree", station), ("tobu_nikko", station), ("tobu_kinugawa", station), ("tobu_isesaki", station)]
+        # スカイツリーライン東武動物公園の下りは日光線・鬼怒川線・伊勢崎線を統合。
         if station == "東武動物公園" and line_id == "tobu_skytree":
-            direction_sources["下り"] = [("tobu_nikko", station), ("tobu_isesaki", station)]
+            direction_sources["下り"] = [("tobu_nikko", station), ("tobu_kinugawa", station), ("tobu_isesaki", station)]
         for direction, sources in direction_sources.items():
             sections = [collect_direction(src_line, src_station, direction) for src_line, src_station in sources]
             sections = [section for section in sections if section]
@@ -1546,7 +1557,10 @@ def timetable_page():
                 combined.extend(section["trains"])
             # 新栃木駅では宇都宮線側・日光線側の両方に同じ直通列車が登録されるため、
             # 同一列車番号・同一時刻の重複だけを除いて表示する。
-            if line_id == "tobu_utsunomiya" and station == "新栃木" and direction == "上り":
+            if (
+                (line_id == "tobu_utsunomiya" and station == "新栃木" and direction == "上り")
+                or (line_id in {"tobu_skytree", "tobu_isesaki"} and station == "東武動物公園" and direction == "上り")
+            ):
                 unique_trains = []
                 seen_trains = set()
                 for item in combined:
@@ -1942,8 +1956,17 @@ def train_detail(train_number, line_id):
             # リバティりょうもうは上の専用分岐で伊勢崎線／佐野線を振り分ける。
             stop_line_id = "tobu_sano"
         elif name == "館林" and line_id in {"tobu_isesaki", "tobu_skytree"}:
-            # 伊勢崎線・スカイツリーライン側の列車時刻表では、方向に応じて館林駅のリンク先を切り替える。
-            stop_line_id = "tobu_isesaki" if train.get("direction") == "上り" else "tobu_sano"
+            # 佐野線へ直通するリバティりょうもうの下りだけ佐野線へリンクする。
+            # 伊勢崎線・桐生線の特急は、上下とも伊勢崎線の館林駅へリンクする。
+            is_sano_through = str(train.get("through_service_id", "")).startswith("tobu-liberty-ryomo-")
+            stop_line_id = "tobu_sano" if train.get("direction") == "下り" and is_sano_through else "tobu_isesaki"
+        elif line_id == "tobu_isesaki":
+            if name in SKYTREE_STATIONS:
+                stop_line_id = "tobu_skytree"
+            elif name in ISESAKI_STATIONS:
+                stop_line_id = "tobu_isesaki"
+            else:
+                stop_line_id = None
         elif line_id in {"tobu_nikko", "tobu_kinugawa"}:
             # JR区間は湘南新宿ライン、東武動物公園～浅草はスカイツリーライン、
             # 東武日光線区間は東武日光線へリンクする。鬼怒川線固有駅はリンク対象外。

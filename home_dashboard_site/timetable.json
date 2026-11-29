@@ -48903,7 +48903,7 @@
         {
           "train_number": "1206",
           "type": "特急",
-          "cars": "6両",
+          "cars": "3両",
           "direction": "上り",
           "origin": "新栃木",
           "destination": "浅草",
@@ -53621,6 +53621,1189 @@
             }
           },
           "through_service_id": "tobu-utsunomiya-482N"
+        },
+        {
+          "train_number": "1001",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "06:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "06:33",
+              "departure": "06:33"
+            },
+            "北千住": {
+              "arrival": "06:42",
+              "departure": "06:43"
+            },
+            "春日部": {
+              "arrival": "07:02",
+              "departure": "07:04"
+            },
+            "板倉東洋大前": {
+              "arrival": "07:26",
+              "departure": "07:27"
+            },
+            "栃木": {
+              "arrival": "07:39",
+              "departure": "07:42"
+            },
+            "新鹿沼": {
+              "arrival": "07:56",
+              "departure": "07:57"
+            },
+            "下今市": {
+              "arrival": "08:13",
+              "departure": "08:18"
+            },
+            "東武日光": {
+              "arrival": "08:25",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん1号"
+        },
+        {
+          "train_number": "1003",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "07:00"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "07:03",
+              "departure": "07:03"
+            },
+            "北千住": {
+              "arrival": "07:12",
+              "departure": "07:13"
+            },
+            "春日部": {
+              "arrival": "07:34",
+              "departure": "07:36"
+            },
+            "栃木": {
+              "arrival": "08:10",
+              "departure": "08:12"
+            },
+            "新鹿沼": {
+              "arrival": "08:26",
+              "departure": "08:27"
+            },
+            "下今市": {
+              "arrival": "08:43",
+              "departure": "08:47"
+            },
+            "東武日光": {
+              "arrival": "08:54",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "土休日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん3号"
+        },
+        {
+          "train_number": "1007",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "07:50"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "07:53",
+              "departure": "07:53"
+            },
+            "北千住": {
+              "arrival": "08:02",
+              "departure": "08:03"
+            },
+            "春日部": {
+              "arrival": "08:23",
+              "departure": "08:25"
+            },
+            "栃木": {
+              "arrival": "08:59",
+              "departure": "09:00"
+            },
+            "新鹿沼": {
+              "arrival": "09:14",
+              "departure": "09:15"
+            },
+            "下今市": {
+              "arrival": "09:30",
+              "departure": "09:33"
+            },
+            "東武日光": {
+              "arrival": "09:39",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "スペーシアX1号"
+        },
+        {
+          "train_number": "1011",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "09:00"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "09:03",
+              "departure": "09:03"
+            },
+            "北千住": {
+              "arrival": "09:12",
+              "departure": "09:13"
+            },
+            "春日部": {
+              "arrival": "09:33",
+              "departure": "09:34"
+            },
+            "栃木": {
+              "arrival": "10:08",
+              "departure": "10:11"
+            },
+            "新鹿沼": {
+              "arrival": "10:25",
+              "departure": "10:26"
+            },
+            "下今市": {
+              "arrival": "10:42",
+              "departure": "10:43"
+            },
+            "東武日光": {
+              "arrival": "10:50",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "スペーシアX3号"
+        },
+        {
+          "train_number": "1013",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "09:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "09:33",
+              "departure": "09:33"
+            },
+            "北千住": {
+              "arrival": "09:42",
+              "departure": "09:43"
+            },
+            "春日部": {
+              "arrival": "10:03",
+              "departure": "10:04"
+            },
+            "栃木": {
+              "arrival": "10:38",
+              "departure": "10:39"
+            },
+            "新鹿沼": {
+              "arrival": "10:54",
+              "departure": "10:54"
+            },
+            "下今市": {
+              "arrival": "11:10",
+              "departure": "11:15"
+            },
+            "東武日光": {
+              "arrival": "11:22",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん13号"
+        },
+        {
+          "train_number": "1015",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "10:00"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "10:03",
+              "departure": "10:03"
+            },
+            "北千住": {
+              "arrival": "10:11",
+              "departure": "10:12"
+            },
+            "春日部": {
+              "arrival": "10:32",
+              "departure": "10:33"
+            },
+            "栃木": {
+              "arrival": "11:07",
+              "departure": "11:08"
+            },
+            "新鹿沼": {
+              "arrival": "11:23",
+              "departure": "11:24"
+            },
+            "下今市": {
+              "arrival": "11:40",
+              "departure": "11:43"
+            },
+            "東武日光": {
+              "arrival": "11:49",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "スペーシアX5号"
+        },
+        {
+          "train_number": "1017",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "10:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "10:33",
+              "departure": "10:33"
+            },
+            "北千住": {
+              "arrival": "10:41",
+              "departure": "10:42"
+            },
+            "春日部": {
+              "arrival": "11:02",
+              "departure": "11:03"
+            },
+            "栃木": {
+              "arrival": "11:38",
+              "departure": "11:41"
+            },
+            "新鹿沼": {
+              "arrival": "11:56",
+              "departure": "11:57"
+            },
+            "下今市": {
+              "arrival": "12:12",
+              "departure": "12:14"
+            },
+            "東武日光": {
+              "arrival": "12:21",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "土休日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "けごん17号"
+        },
+        {
+          "train_number": "1019",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "11:00"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "11:03",
+              "departure": "11:03"
+            },
+            "北千住": {
+              "arrival": "11:11",
+              "departure": "11:12"
+            },
+            "春日部": {
+              "arrival": "11:32",
+              "departure": "11:33"
+            },
+            "栃木": {
+              "arrival": "12:08",
+              "departure": "12:09"
+            },
+            "新鹿沼": {
+              "arrival": "12:23",
+              "departure": "12:24"
+            },
+            "下今市": {
+              "arrival": "12:40",
+              "departure": "12:45"
+            },
+            "東武日光": {
+              "arrival": "12:51",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん19号"
+        },
+        {
+          "train_number": "1021",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "11:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "11:33",
+              "departure": "11:33"
+            },
+            "北千住": {
+              "arrival": "11:41",
+              "departure": "11:42"
+            },
+            "春日部": {
+              "arrival": "12:02",
+              "departure": "12:03"
+            },
+            "栃木": {
+              "arrival": "12:38",
+              "departure": "12:39"
+            },
+            "新鹿沼": {
+              "arrival": "12:53",
+              "departure": "12:54"
+            },
+            "下今市": {
+              "arrival": "13:09",
+              "departure": "13:10"
+            },
+            "東武日光": {
+              "arrival": "13:17",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "けごん21号"
+        },
+        {
+          "train_number": "1025",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "13:00"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "13:03",
+              "departure": "13:03"
+            },
+            "北千住": {
+              "arrival": "13:11",
+              "departure": "13:12"
+            },
+            "春日部": {
+              "arrival": "13:32",
+              "departure": "13:33"
+            },
+            "栃木": {
+              "arrival": "14:08",
+              "departure": "14:09"
+            },
+            "新鹿沼": {
+              "arrival": "14:23",
+              "departure": "14:24"
+            },
+            "下今市": {
+              "arrival": "14:40",
+              "departure": "14:41"
+            },
+            "東武日光": {
+              "arrival": "14:47",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "けごん25号"
+        },
+        {
+          "train_number": "1027",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "13:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "13:33",
+              "departure": "13:33"
+            },
+            "北千住": {
+              "arrival": "13:41",
+              "departure": "13:42"
+            },
+            "春日部": {
+              "arrival": "14:02",
+              "departure": "14:03"
+            },
+            "栃木": {
+              "arrival": "14:38",
+              "departure": "14:39"
+            },
+            "新鹿沼": {
+              "arrival": "14:53",
+              "departure": "14:54"
+            },
+            "下今市": {
+              "arrival": "15:10",
+              "departure": "15:16"
+            },
+            "東武日光": {
+              "arrival": "15:23",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん27号"
+        },
+        {
+          "train_number": "1031",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "14:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "14:33",
+              "departure": "14:33"
+            },
+            "北千住": {
+              "arrival": "14:41",
+              "departure": "14:42"
+            },
+            "春日部": {
+              "arrival": "15:02",
+              "departure": "15:03"
+            },
+            "栃木": {
+              "arrival": "15:37",
+              "departure": "15:38"
+            },
+            "新鹿沼": {
+              "arrival": "15:52",
+              "departure": "15:53"
+            },
+            "下今市": {
+              "arrival": "16:09",
+              "departure": "16:16"
+            },
+            "東武日光": {
+              "arrival": "16:23",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん31号"
+        },
+        {
+          "train_number": "1033",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "15:00"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "15:03",
+              "departure": "15:03"
+            },
+            "北千住": {
+              "arrival": "15:11",
+              "departure": "15:12"
+            },
+            "春日部": {
+              "arrival": "15:32",
+              "departure": "15:33"
+            },
+            "栃木": {
+              "arrival": "16:08",
+              "departure": "16:10"
+            },
+            "新鹿沼": {
+              "arrival": "16:24",
+              "departure": "16:25"
+            },
+            "下今市": {
+              "arrival": "16:42",
+              "departure": "16:43"
+            },
+            "東武日光": {
+              "arrival": "16:49",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "スペーシアX11号"
+        },
+        {
+          "train_number": "1035",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "15:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "15:33",
+              "departure": "15:33"
+            },
+            "北千住": {
+              "arrival": "15:41",
+              "departure": "15:42"
+            },
+            "春日部": {
+              "arrival": "16:02",
+              "departure": "16:03"
+            },
+            "栃木": {
+              "arrival": "16:38",
+              "departure": "16:39"
+            },
+            "新鹿沼": {
+              "arrival": "16:54",
+              "departure": "16:54"
+            },
+            "下今市": {
+              "arrival": "17:10",
+              "departure": "17:11"
+            },
+            "東武日光": {
+              "arrival": "17:18",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "土休日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん35号"
+        },
+        {
+          "train_number": "1037",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "16:00"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "16:03",
+              "departure": "16:03"
+            },
+            "北千住": {
+              "arrival": "16:11",
+              "departure": "16:12"
+            },
+            "春日部": {
+              "arrival": "16:32",
+              "departure": "16:33"
+            },
+            "栃木": {
+              "arrival": "17:07",
+              "departure": "17:09"
+            },
+            "新鹿沼": {
+              "arrival": "17:24",
+              "departure": "17:24"
+            },
+            "下今市": {
+              "arrival": "17:40",
+              "departure": "17:41"
+            },
+            "東武日光": {
+              "arrival": "17:48",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "けごん37号"
+        },
+        {
+          "train_number": "1043",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "18:19"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "18:22",
+              "departure": "18:22"
+            },
+            "曳舟": {
+              "arrival": "18:24",
+              "departure": "18:25"
+            },
+            "北千住": {
+              "arrival": "18:31",
+              "departure": "18:33"
+            },
+            "春日部": {
+              "arrival": "18:53",
+              "departure": "18:55"
+            },
+            "杉戸高野台": {
+              "arrival": "19:02",
+              "departure": "19:03"
+            },
+            "南栗橋": {
+              "arrival": "19:08",
+              "departure": "19:08"
+            },
+            "栃木": {
+              "arrival": "19:32",
+              "departure": "19:32"
+            },
+            "新鹿沼": {
+              "arrival": "19:47",
+              "departure": "19:47"
+            },
+            "下今市": {
+              "arrival": "20:03",
+              "departure": "20:04"
+            },
+            "東武日光": {
+              "arrival": "20:11",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん43号"
+        },
+        {
+          "train_number": "1047",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "19:19"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "19:22",
+              "departure": "19:22"
+            },
+            "曳舟": {
+              "arrival": "19:24",
+              "departure": "19:25"
+            },
+            "北千住": {
+              "arrival": "19:31",
+              "departure": "19:33"
+            },
+            "春日部": {
+              "arrival": "19:54",
+              "departure": "19:55"
+            },
+            "杉戸高野台": {
+              "arrival": "20:03",
+              "departure": "20:03"
+            },
+            "南栗橋": {
+              "arrival": "20:09",
+              "departure": "20:09"
+            },
+            "栃木": {
+              "arrival": "20:33",
+              "departure": "20:33"
+            },
+            "新鹿沼": {
+              "arrival": "20:48",
+              "departure": "20:48"
+            },
+            "下今市": {
+              "arrival": "21:04",
+              "departure": "21:05"
+            },
+            "東武日光": {
+              "arrival": "21:12",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん47号"
+        },
+        {
+          "train_number": "1049",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "19:59"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "20:02",
+              "departure": "20:02"
+            },
+            "曳舟": {
+              "arrival": "20:04",
+              "departure": "20:05"
+            },
+            "北千住": {
+              "arrival": "20:11",
+              "departure": "20:13"
+            },
+            "春日部": {
+              "arrival": "20:33",
+              "departure": "20:35"
+            },
+            "杉戸高野台": {
+              "arrival": "20:42",
+              "departure": "20:43"
+            },
+            "南栗橋": {
+              "arrival": "20:48",
+              "departure": "20:48"
+            },
+            "栃木": {
+              "arrival": "21:12",
+              "departure": "21:12"
+            },
+            "新鹿沼": {
+              "arrival": "21:27",
+              "departure": "21:27"
+            },
+            "下今市": {
+              "arrival": "21:43",
+              "departure": "21:44"
+            },
+            "東武日光": {
+              "arrival": "21:51",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん49号"
+        },
+        {
+          "train_number": "1051",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "東武日光",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "20:59"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "21:02",
+              "departure": "21:02"
+            },
+            "曳舟": {
+              "arrival": "21:04",
+              "departure": "21:05"
+            },
+            "北千住": {
+              "arrival": "21:11",
+              "departure": "21:13"
+            },
+            "春日部": {
+              "arrival": "21:33",
+              "departure": "21:34"
+            },
+            "杉戸高野台": {
+              "arrival": "21:42",
+              "departure": "21:42"
+            },
+            "南栗橋": {
+              "arrival": "21:47",
+              "departure": "21:48"
+            },
+            "栃木": {
+              "arrival": "22:11",
+              "departure": "22:12"
+            },
+            "新鹿沼": {
+              "arrival": "22:26",
+              "departure": "22:27"
+            },
+            "下今市": {
+              "arrival": "22:43",
+              "departure": "22:44"
+            },
+            "東武日光": {
+              "arrival": "22:50",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "けごん51号"
+        },
+        {
+          "train_number": "1255",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "新栃木",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "21:59"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "22:02",
+              "departure": "22:02"
+            },
+            "曳舟": {
+              "arrival": "22:04",
+              "departure": "22:05"
+            },
+            "北千住": {
+              "arrival": "22:11",
+              "departure": "22:13"
+            },
+            "春日部": {
+              "arrival": "22:33",
+              "departure": "22:36"
+            },
+            "杉戸高野台": {
+              "arrival": "22:43",
+              "departure": "22:44"
+            },
+            "南栗橋": {
+              "arrival": "22:49",
+              "departure": "22:49"
+            },
+            "栃木": {
+              "arrival": "23:13",
+              "departure": "23:14"
+            },
+            "新栃木": {
+              "arrival": "23:17",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん255号"
+        },
+        {
+          "train_number": "1018",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "上り",
+          "origin": "東武日光",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "東武日光": {
+              "arrival": null,
+              "departure": "09:57"
+            },
+            "下今市": {
+              "arrival": "10:04",
+              "departure": "10:05"
+            },
+            "新鹿沼": {
+              "arrival": "10:20",
+              "departure": "10:21"
+            },
+            "栃木": {
+              "arrival": "10:36",
+              "departure": "10:37"
+            },
+            "春日部": {
+              "arrival": "11:11",
+              "departure": "11:12"
+            },
+            "北千住": {
+              "arrival": "11:32",
+              "departure": "11:33"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "11:42",
+              "departure": "11:43"
+            },
+            "浅草": {
+              "arrival": "11:46",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "土休日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん18号"
+        },
+        {
+          "train_number": "1034",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "東武日光",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "東武日光": {
+              "arrival": null,
+              "departure": "14:10"
+            },
+            "下今市": {
+              "arrival": "14:17",
+              "departure": "14:19"
+            },
+            "新鹿沼": {
+              "arrival": "14:35",
+              "departure": "14:35"
+            },
+            "栃木": {
+              "arrival": "14:50",
+              "departure": "14:52"
+            },
+            "春日部": {
+              "arrival": "15:30",
+              "departure": "15:31"
+            },
+            "北千住": {
+              "arrival": "15:53",
+              "departure": "15:54"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "16:01",
+              "departure": "16:02"
+            },
+            "浅草": {
+              "arrival": "16:05",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "土休日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "けごん32号"
+        },
+        {
+          "train_number": "1050",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "上り",
+          "origin": "東武日光",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "東武日光": {
+              "arrival": null,
+              "departure": "18:10"
+            },
+            "下今市": {
+              "arrival": "18:17",
+              "departure": "18:20"
+            },
+            "新鹿沼": {
+              "arrival": "18:35",
+              "departure": "18:36"
+            },
+            "栃木": {
+              "arrival": "18:51",
+              "departure": "18:52"
+            },
+            "春日部": {
+              "arrival": "19:28",
+              "departure": "19:29"
+            },
+            "北千住": {
+              "arrival": "19:51",
+              "departure": "19:52"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "20:01",
+              "departure": "20:02"
+            },
+            "浅草": {
+              "arrival": "20:05",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "土休日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティけごん50号"
         }
       ]
     },
@@ -54948,6 +56131,801 @@
           "excluded_dates": [],
           "train_name": "",
           "through_service_id": "tobu-nikko-kinugawa-720N-337N"
+        },
+        {
+          "train_number": "1101",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "会津田島",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "06:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "06:33",
+              "departure": "06:33"
+            },
+            "北千住": {
+              "arrival": "06:42",
+              "departure": "06:43"
+            },
+            "春日部": {
+              "arrival": "07:02",
+              "departure": "07:04"
+            },
+            "板倉東洋大前": {
+              "arrival": "07:26",
+              "departure": "07:27"
+            },
+            "栃木": {
+              "arrival": "07:39",
+              "departure": "07:42"
+            },
+            "新鹿沼": {
+              "arrival": "07:56",
+              "departure": "07:57"
+            },
+            "下今市": {
+              "arrival": "08:13",
+              "departure": "08:17"
+            },
+            "新高徳": {
+              "arrival": "08:29",
+              "departure": "08:29"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "08:34",
+              "departure": "08:34"
+            },
+            "鬼怒川温泉": {
+              "arrival": "08:37",
+              "departure": "08:38"
+            },
+            "鬼怒川公園": {
+              "arrival": "08:42",
+              "departure": "08:42"
+            },
+            "新藤原": {
+              "arrival": "08:46",
+              "departure": "08:48"
+            },
+            "龍王峡": {
+              "arrival": "08:50",
+              "departure": "08:50"
+            },
+            "川治温泉": {
+              "arrival": "08:54",
+              "departure": "08:54"
+            },
+            "川治湯元": {
+              "arrival": "08:56",
+              "departure": "08:57"
+            },
+            "湯西川温泉": {
+              "arrival": "09:01",
+              "departure": "09:02"
+            },
+            "中三依温泉": {
+              "arrival": "09:08",
+              "departure": "09:09"
+            },
+            "上三依塩原温泉口": {
+              "arrival": "09:13",
+              "departure": "09:14"
+            },
+            "会津高原尾瀬口": {
+              "arrival": "09:23",
+              "departure": "09:26"
+            },
+            "会津田島": {
+              "arrival": "09:42",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティ会津101号"
+        },
+        {
+          "train_number": "1105",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "鬼怒川温泉",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "07:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "07:33",
+              "departure": "07:33"
+            },
+            "北千住": {
+              "arrival": "07:42",
+              "departure": "07:43"
+            },
+            "春日部": {
+              "arrival": "08:03",
+              "departure": "08:04"
+            },
+            "栃木": {
+              "arrival": "08:38",
+              "departure": "08:41"
+            },
+            "新鹿沼": {
+              "arrival": "08:55",
+              "departure": "08:57"
+            },
+            "下今市": {
+              "arrival": "09:13",
+              "departure": "09:14"
+            },
+            "新高徳": {
+              "arrival": "09:28",
+              "departure": "09:28"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "09:33",
+              "departure": "09:33"
+            },
+            "鬼怒川温泉": {
+              "arrival": "09:36",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティきぬ105号"
+        },
+        {
+          "train_number": "1109",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "鬼怒川温泉",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "08:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "08:33",
+              "departure": "08:33"
+            },
+            "北千住": {
+              "arrival": "08:42",
+              "departure": "08:43"
+            },
+            "春日部": {
+              "arrival": "09:03",
+              "departure": "09:04"
+            },
+            "栃木": {
+              "arrival": "09:39",
+              "departure": "09:40"
+            },
+            "新鹿沼": {
+              "arrival": "09:55",
+              "departure": "09:56"
+            },
+            "下今市": {
+              "arrival": "10:12",
+              "departure": "10:13"
+            },
+            "新高徳": {
+              "arrival": "10:24",
+              "departure": "10:24"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "10:32",
+              "departure": "10:33"
+            },
+            "鬼怒川温泉": {
+              "arrival": "10:36",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティきぬ109号"
+        },
+        {
+          "train_number": "1113",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "会津田島",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "09:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "09:33",
+              "departure": "09:33"
+            },
+            "北千住": {
+              "arrival": "09:42",
+              "departure": "09:43"
+            },
+            "春日部": {
+              "arrival": "10:03",
+              "departure": "10:04"
+            },
+            "栃木": {
+              "arrival": "10:38",
+              "departure": "10:39"
+            },
+            "新鹿沼": {
+              "arrival": "10:54",
+              "departure": "10:54"
+            },
+            "下今市": {
+              "arrival": "11:10",
+              "departure": "11:14"
+            },
+            "新高徳": {
+              "arrival": "11:27",
+              "departure": "11:28"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "11:33",
+              "departure": "11:33"
+            },
+            "鬼怒川温泉": {
+              "arrival": "11:36",
+              "departure": "11:37"
+            },
+            "鬼怒川公園": {
+              "arrival": "11:41",
+              "departure": "11:41"
+            },
+            "新藤原": {
+              "arrival": "11:45",
+              "departure": "11:46"
+            },
+            "龍王峡": {
+              "arrival": "11:49",
+              "departure": "11:49"
+            },
+            "川治温泉": {
+              "arrival": "11:53",
+              "departure": "11:53"
+            },
+            "川治湯元": {
+              "arrival": "11:55",
+              "departure": "11:55"
+            },
+            "湯西川温泉": {
+              "arrival": "12:00",
+              "departure": "12:00"
+            },
+            "中三依温泉": {
+              "arrival": "12:06",
+              "departure": "12:07"
+            },
+            "上三依塩原温泉口": {
+              "arrival": "12:11",
+              "departure": "12:11"
+            },
+            "会津高原尾瀬口": {
+              "arrival": "12:21",
+              "departure": "12:22"
+            },
+            "会津田島": {
+              "arrival": "12:38",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティ会津113号"
+        },
+        {
+          "train_number": "1119",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "会津田島",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "11:00"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "11:03",
+              "departure": "11:03"
+            },
+            "北千住": {
+              "arrival": "11:11",
+              "departure": "11:12"
+            },
+            "春日部": {
+              "arrival": "11:32",
+              "departure": "11:33"
+            },
+            "栃木": {
+              "arrival": "12:08",
+              "departure": "12:09"
+            },
+            "新鹿沼": {
+              "arrival": "12:23",
+              "departure": "12:24"
+            },
+            "下今市": {
+              "arrival": "12:40",
+              "departure": "12:44"
+            },
+            "新高徳": {
+              "arrival": "12:55",
+              "departure": "12:55"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "13:02",
+              "departure": "13:02"
+            },
+            "鬼怒川温泉": {
+              "arrival": "13:05",
+              "departure": "13:07"
+            },
+            "鬼怒川公園": {
+              "arrival": "13:10",
+              "departure": "13:11"
+            },
+            "新藤原": {
+              "arrival": "13:15",
+              "departure": "13:16"
+            },
+            "龍王峡": {
+              "arrival": "13:19",
+              "departure": "13:19"
+            },
+            "川治温泉": {
+              "arrival": "13:23",
+              "departure": "13:23"
+            },
+            "川治湯元": {
+              "arrival": "13:25",
+              "departure": "13:25"
+            },
+            "湯西川温泉": {
+              "arrival": "13:30",
+              "departure": "13:30"
+            },
+            "中三依温泉": {
+              "arrival": "13:37",
+              "departure": "13:37"
+            },
+            "上三依塩原温泉口": {
+              "arrival": "13:42",
+              "departure": "13:42"
+            },
+            "会津高原尾瀬口": {
+              "arrival": "13:51",
+              "departure": "13:53"
+            },
+            "会津田島": {
+              "arrival": "14:09",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティ会津119号"
+        },
+        {
+          "train_number": "1123",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "鬼怒川温泉",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "12:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "12:33",
+              "departure": "12:33"
+            },
+            "北千住": {
+              "arrival": "12:41",
+              "departure": "12:42"
+            },
+            "春日部": {
+              "arrival": "13:02",
+              "departure": "13:03"
+            },
+            "栃木": {
+              "arrival": "13:38",
+              "departure": "13:39"
+            },
+            "新鹿沼": {
+              "arrival": "13:53",
+              "departure": "13:54"
+            },
+            "下今市": {
+              "arrival": "14:10",
+              "departure": "14:11"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "14:29",
+              "departure": "14:29"
+            },
+            "鬼怒川温泉": {
+              "arrival": "14:32",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "スペーシアX7号"
+        },
+        {
+          "train_number": "1127",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "鬼怒川温泉",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "13:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "13:33",
+              "departure": "13:33"
+            },
+            "北千住": {
+              "arrival": "13:41",
+              "departure": "13:42"
+            },
+            "春日部": {
+              "arrival": "14:02",
+              "departure": "14:03"
+            },
+            "栃木": {
+              "arrival": "14:38",
+              "departure": "14:39"
+            },
+            "新鹿沼": {
+              "arrival": "14:53",
+              "departure": "14:54"
+            },
+            "下今市": {
+              "arrival": "15:10",
+              "departure": "15:14"
+            },
+            "新高徳": {
+              "arrival": "15:29",
+              "departure": "15:33"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "15:39",
+              "departure": "15:40"
+            },
+            "鬼怒川温泉": {
+              "arrival": "15:43",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティきぬ127号"
+        },
+        {
+          "train_number": "1129",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "鬼怒川温泉",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "14:00"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "14:03",
+              "departure": "14:03"
+            },
+            "北千住": {
+              "arrival": "14:11",
+              "departure": "14:12"
+            },
+            "春日部": {
+              "arrival": "14:32",
+              "departure": "14:33"
+            },
+            "栃木": {
+              "arrival": "15:08",
+              "departure": "15:09"
+            },
+            "新鹿沼": {
+              "arrival": "15:23",
+              "departure": "15:24"
+            },
+            "下今市": {
+              "arrival": "15:40",
+              "departure": "15:44"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "16:01",
+              "departure": "16:01"
+            },
+            "鬼怒川温泉": {
+              "arrival": "16:04",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "スペーシアX9号"
+        },
+        {
+          "train_number": "1131",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "会津田島",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "14:30"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "14:33",
+              "departure": "14:33"
+            },
+            "北千住": {
+              "arrival": "14:41",
+              "departure": "14:42"
+            },
+            "春日部": {
+              "arrival": "15:02",
+              "departure": "15:03"
+            },
+            "栃木": {
+              "arrival": "15:37",
+              "departure": "15:38"
+            },
+            "新鹿沼": {
+              "arrival": "15:52",
+              "departure": "15:53"
+            },
+            "下今市": {
+              "arrival": "16:09",
+              "departure": "16:13"
+            },
+            "新高徳": {
+              "arrival": "16:32",
+              "departure": "16:32"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "16:37",
+              "departure": "16:37"
+            },
+            "鬼怒川温泉": {
+              "arrival": "16:40",
+              "departure": "16:41"
+            },
+            "鬼怒川公園": {
+              "arrival": "16:45",
+              "departure": "16:45"
+            },
+            "新藤原": {
+              "arrival": "16:49",
+              "departure": "16:51"
+            },
+            "龍王峡": {
+              "arrival": "16:53",
+              "departure": "16:53"
+            },
+            "川治温泉": {
+              "arrival": "16:57",
+              "departure": "16:57"
+            },
+            "川治湯元": {
+              "arrival": "16:59",
+              "departure": "16:59"
+            },
+            "湯西川温泉": {
+              "arrival": "17:04",
+              "departure": "17:04"
+            },
+            "中三依温泉": {
+              "arrival": "17:11",
+              "departure": "17:11"
+            },
+            "上三依塩原温泉口": {
+              "arrival": "17:15",
+              "departure": "17:16"
+            },
+            "会津高原尾瀬口": {
+              "arrival": "17:25",
+              "departure": "17:25"
+            },
+            "会津田島": {
+              "arrival": "17:42",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティ会津131号"
+        },
+        {
+          "train_number": "1139",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "鬼怒川温泉",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "17:00"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "17:03",
+              "departure": "17:03"
+            },
+            "北千住": {
+              "arrival": "17:11",
+              "departure": "17:13"
+            },
+            "春日部": {
+              "arrival": "17:33",
+              "departure": "17:35"
+            },
+            "栃木": {
+              "arrival": "18:09",
+              "departure": "18:10"
+            },
+            "新鹿沼": {
+              "arrival": "18:25",
+              "departure": "18:25"
+            },
+            "下今市": {
+              "arrival": "18:41",
+              "departure": "18:42"
+            },
+            "新高徳": {
+              "arrival": "18:53",
+              "departure": "18:54"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "19:01",
+              "departure": "19:01"
+            },
+            "鬼怒川温泉": {
+              "arrival": "19:04",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "きぬ139号"
+        },
+        {
+          "train_number": "1141",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "鬼怒川温泉",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "17:59"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "18:02",
+              "departure": "18:02"
+            },
+            "曳舟": {
+              "arrival": "18:04",
+              "departure": "18:05"
+            },
+            "北千住": {
+              "arrival": "18:11",
+              "departure": "18:13"
+            },
+            "春日部": {
+              "arrival": "18:33",
+              "departure": "18:35"
+            },
+            "杉戸高野台": {
+              "arrival": "18:42",
+              "departure": "18:43"
+            },
+            "南栗橋": {
+              "arrival": "18:48",
+              "departure": "18:48"
+            },
+            "栃木": {
+              "arrival": "19:12",
+              "departure": "19:12"
+            },
+            "新鹿沼": {
+              "arrival": "19:27",
+              "departure": "19:27"
+            },
+            "下今市": {
+              "arrival": "19:43",
+              "departure": "19:48"
+            },
+            "新高徳": {
+              "arrival": "20:01",
+              "departure": "20:02"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "20:06",
+              "departure": "20:07"
+            },
+            "鬼怒川温泉": {
+              "arrival": "20:10",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "きぬ141号"
         }
       ]
     },
@@ -60945,6 +62923,3178 @@
           },
           "train_name": "リバティりょうもう43号",
           "through_service_id": "tobu-liberty-ryomo-43"
+        },
+        {
+          "train_number": "1502",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "館林",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "館林": {
+              "arrival": null,
+              "departure": "05:26"
+            },
+            "羽生": {
+              "arrival": "05:32",
+              "departure": "05:33"
+            },
+            "加須": {
+              "arrival": "05:38",
+              "departure": "05:39"
+            },
+            "久喜": {
+              "arrival": "05:47",
+              "departure": "05:48"
+            },
+            "東武動物公園": {
+              "arrival": "05:53",
+              "departure": "05:54"
+            },
+            "北千住": {
+              "arrival": "06:23",
+              "departure": "06:24"
+            },
+            "曳舟": {
+              "arrival": "06:30",
+              "departure": "06:31"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "06:33",
+              "departure": "06:33"
+            },
+            "浅草": {
+              "arrival": "06:36",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう2号"
+        },
+        {
+          "train_number": "1404",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "太田",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "太田": {
+              "arrival": null,
+              "departure": "05:42"
+            },
+            "足利市": {
+              "arrival": "05:49",
+              "departure": "05:52"
+            },
+            "館林": {
+              "arrival": "06:03",
+              "departure": "06:05"
+            },
+            "羽生": {
+              "arrival": "06:11",
+              "departure": "06:12"
+            },
+            "加須": {
+              "arrival": "06:18",
+              "departure": "06:19"
+            },
+            "久喜": {
+              "arrival": "06:27",
+              "departure": "06:29"
+            },
+            "東武動物公園": {
+              "arrival": "06:34",
+              "departure": "06:36"
+            },
+            "北千住": {
+              "arrival": "07:07",
+              "departure": "07:08"
+            },
+            "曳舟": {
+              "arrival": "07:15",
+              "departure": "07:16"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "07:18",
+              "departure": "07:18"
+            },
+            "浅草": {
+              "arrival": "07:21",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう4号"
+        },
+        {
+          "train_number": "1310",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "伊勢崎",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "伊勢崎": {
+              "arrival": null,
+              "departure": "07:22"
+            },
+            "新伊勢崎": {
+              "arrival": "07:25",
+              "departure": "07:25"
+            },
+            "境町": {
+              "arrival": "07:32",
+              "departure": "07:33"
+            },
+            "木崎": {
+              "arrival": "07:39",
+              "departure": "07:40"
+            },
+            "太田": {
+              "arrival": "07:47",
+              "departure": "07:48"
+            },
+            "足利市": {
+              "arrival": "07:55",
+              "departure": "07:57"
+            },
+            "館林": {
+              "arrival": "08:09",
+              "departure": "08:13"
+            },
+            "羽生": {
+              "arrival": "08:20",
+              "departure": "08:20"
+            },
+            "加須": {
+              "arrival": "08:26",
+              "departure": "08:26"
+            },
+            "久喜": {
+              "arrival": "08:34",
+              "departure": "08:35"
+            },
+            "東武動物公園": {
+              "arrival": "08:41",
+              "departure": "08:42"
+            },
+            "北千住": {
+              "arrival": "09:10",
+              "departure": "09:11"
+            },
+            "曳舟": {
+              "arrival": "09:17",
+              "departure": "09:18"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "09:20",
+              "departure": "09:21"
+            },
+            "浅草": {
+              "arrival": "09:24",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう10号"
+        },
+        {
+          "train_number": "1432",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "太田",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "太田": {
+              "arrival": null,
+              "departure": "15:55"
+            },
+            "足利市": {
+              "arrival": "16:02",
+              "departure": "16:04"
+            },
+            "館林": {
+              "arrival": "16:17",
+              "departure": "16:17"
+            },
+            "羽生": {
+              "arrival": "16:25",
+              "departure": "16:25"
+            },
+            "加須": {
+              "arrival": "16:31",
+              "departure": "16:31"
+            },
+            "久喜": {
+              "arrival": "16:39",
+              "departure": "16:40"
+            },
+            "東武動物公園": {
+              "arrival": "16:46",
+              "departure": "16:46"
+            },
+            "北千住": {
+              "arrival": "17:12",
+              "departure": "17:13"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "17:20",
+              "departure": "17:22"
+            },
+            "浅草": {
+              "arrival": "17:25",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう32号"
+        },
+        {
+          "train_number": "1436",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "太田",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "太田": {
+              "arrival": null,
+              "departure": "16:57"
+            },
+            "足利市": {
+              "arrival": "17:04",
+              "departure": "17:04"
+            },
+            "館林": {
+              "arrival": "17:16",
+              "departure": "17:17"
+            },
+            "羽生": {
+              "arrival": "17:24",
+              "departure": "17:24"
+            },
+            "加須": {
+              "arrival": "17:30",
+              "departure": "17:30"
+            },
+            "久喜": {
+              "arrival": "17:38",
+              "departure": "17:40"
+            },
+            "東武動物公園": {
+              "arrival": "17:45",
+              "departure": "17:46"
+            },
+            "北千住": {
+              "arrival": "18:12",
+              "departure": "18:13"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "18:21",
+              "departure": "18:22"
+            },
+            "浅草": {
+              "arrival": "18:25",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう36号"
+        },
+        {
+          "train_number": "1440",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "太田",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "太田": {
+              "arrival": null,
+              "departure": "17:56"
+            },
+            "足利市": {
+              "arrival": "18:04",
+              "departure": "18:06"
+            },
+            "館林": {
+              "arrival": "18:17",
+              "departure": "18:18"
+            },
+            "羽生": {
+              "arrival": "18:24",
+              "departure": "18:25"
+            },
+            "加須": {
+              "arrival": "18:30",
+              "departure": "18:31"
+            },
+            "久喜": {
+              "arrival": "18:39",
+              "departure": "18:40"
+            },
+            "東武動物公園": {
+              "arrival": "18:46",
+              "departure": "18:46"
+            },
+            "北千住": {
+              "arrival": "19:12",
+              "departure": "19:13"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "19:21",
+              "departure": "19:22"
+            },
+            "浅草": {
+              "arrival": "19:25",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう40号"
+        },
+        {
+          "train_number": "1444",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "上り",
+          "origin": "太田",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "太田": {
+              "arrival": null,
+              "departure": "18:54"
+            },
+            "足利市": {
+              "arrival": "19:01",
+              "departure": "19:02"
+            },
+            "館林": {
+              "arrival": "19:15",
+              "departure": "19:18"
+            },
+            "羽生": {
+              "arrival": "19:24",
+              "departure": "19:25"
+            },
+            "加須": {
+              "arrival": "19:30",
+              "departure": "19:31"
+            },
+            "久喜": {
+              "arrival": "19:39",
+              "departure": "19:40"
+            },
+            "東武動物公園": {
+              "arrival": "19:46",
+              "departure": "19:46"
+            },
+            "北千住": {
+              "arrival": "20:12",
+              "departure": "20:13"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "20:21",
+              "departure": "20:22"
+            },
+            "浅草": {
+              "arrival": "20:25",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう44号"
+        },
+        {
+          "train_number": "1448",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "太田",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "太田": {
+              "arrival": null,
+              "departure": "19:56"
+            },
+            "足利市": {
+              "arrival": "20:03",
+              "departure": "20:04"
+            },
+            "館林": {
+              "arrival": "20:16",
+              "departure": "20:18"
+            },
+            "羽生": {
+              "arrival": "20:24",
+              "departure": "20:25"
+            },
+            "加須": {
+              "arrival": "20:30",
+              "departure": "20:31"
+            },
+            "久喜": {
+              "arrival": "20:39",
+              "departure": "20:40"
+            },
+            "東武動物公園": {
+              "arrival": "20:46",
+              "departure": "20:46"
+            },
+            "北千住": {
+              "arrival": "21:12",
+              "departure": "21:13"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "21:21",
+              "departure": "21:22"
+            },
+            "浅草": {
+              "arrival": "21:25",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう48号"
+        },
+        {
+          "train_number": "1409",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "太田",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "10:20"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "10:23",
+              "departure": "10:23"
+            },
+            "北千住": {
+              "arrival": "10:31",
+              "departure": "10:32"
+            },
+            "東武動物公園": {
+              "arrival": "10:58",
+              "departure": "10:59"
+            },
+            "久喜": {
+              "arrival": "11:04",
+              "departure": "11:05"
+            },
+            "館林": {
+              "arrival": "11:23",
+              "departure": "11:26"
+            },
+            "足利市": {
+              "arrival": "11:37",
+              "departure": "11:38"
+            },
+            "太田": {
+              "arrival": "11:45",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう9号"
+        },
+        {
+          "train_number": "1421",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "太田",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "15:20"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "15:23",
+              "departure": "15:23"
+            },
+            "北千住": {
+              "arrival": "15:31",
+              "departure": "15:32"
+            },
+            "東武動物公園": {
+              "arrival": "15:58",
+              "departure": "15:59"
+            },
+            "久喜": {
+              "arrival": "16:04",
+              "departure": "16:05"
+            },
+            "加須": {
+              "arrival": "16:13",
+              "departure": "16:13"
+            },
+            "羽生": {
+              "arrival": "16:19",
+              "departure": "16:19"
+            },
+            "館林": {
+              "arrival": "16:26",
+              "departure": "16:26"
+            },
+            "足利市": {
+              "arrival": "16:36",
+              "departure": "16:37"
+            },
+            "太田": {
+              "arrival": "16:44",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう21号"
+        },
+        {
+          "train_number": "1425",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "太田",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "16:20"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "16:23",
+              "departure": "16:23"
+            },
+            "北千住": {
+              "arrival": "16:31",
+              "departure": "16:32"
+            },
+            "東武動物公園": {
+              "arrival": "16:58",
+              "departure": "16:58"
+            },
+            "久喜": {
+              "arrival": "17:04",
+              "departure": "17:04"
+            },
+            "加須": {
+              "arrival": "17:12",
+              "departure": "17:13"
+            },
+            "羽生": {
+              "arrival": "17:18",
+              "departure": "17:19"
+            },
+            "館林": {
+              "arrival": "17:25",
+              "departure": "17:26"
+            },
+            "足利市": {
+              "arrival": "17:37",
+              "departure": "17:38"
+            },
+            "太田": {
+              "arrival": "17:46",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう25号"
+        },
+        {
+          "train_number": "1429",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "太田",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "17:09"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "17:12",
+              "departure": "17:12"
+            },
+            "曳舟": {
+              "arrival": "17:14",
+              "departure": "17:15"
+            },
+            "北千住": {
+              "arrival": "17:21",
+              "departure": "17:23"
+            },
+            "東武動物公園": {
+              "arrival": "17:50",
+              "departure": "17:50"
+            },
+            "久喜": {
+              "arrival": "17:56",
+              "departure": "17:57"
+            },
+            "加須": {
+              "arrival": "18:05",
+              "departure": "18:05"
+            },
+            "羽生": {
+              "arrival": "18:11",
+              "departure": "18:11"
+            },
+            "館林": {
+              "arrival": "18:18",
+              "departure": "18:19"
+            },
+            "足利市": {
+              "arrival": "18:29",
+              "departure": "18:34"
+            },
+            "太田": {
+              "arrival": "18:44",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう29号"
+        },
+        {
+          "train_number": "1433",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "太田",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "18:09"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "18:12",
+              "departure": "18:12"
+            },
+            "曳舟": {
+              "arrival": "18:14",
+              "departure": "18:15"
+            },
+            "北千住": {
+              "arrival": "18:21",
+              "departure": "18:23"
+            },
+            "東武動物公園": {
+              "arrival": "18:49",
+              "departure": "18:50"
+            },
+            "久喜": {
+              "arrival": "18:56",
+              "departure": "18:57"
+            },
+            "加須": {
+              "arrival": "19:05",
+              "departure": "19:05"
+            },
+            "羽生": {
+              "arrival": "19:11",
+              "departure": "19:11"
+            },
+            "館林": {
+              "arrival": "19:17",
+              "departure": "19:20"
+            },
+            "足利市": {
+              "arrival": "19:35",
+              "departure": "19:36"
+            },
+            "太田": {
+              "arrival": "19:44",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう33号"
+        },
+        {
+          "train_number": "1339",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "伊勢崎",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "19:39"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "19:42",
+              "departure": "19:42"
+            },
+            "曳舟": {
+              "arrival": "19:44",
+              "departure": "19:45"
+            },
+            "北千住": {
+              "arrival": "19:51",
+              "departure": "19:53"
+            },
+            "東武動物公園": {
+              "arrival": "20:19",
+              "departure": "20:20"
+            },
+            "久喜": {
+              "arrival": "20:25",
+              "departure": "20:26"
+            },
+            "加須": {
+              "arrival": "20:34",
+              "departure": "20:35"
+            },
+            "羽生": {
+              "arrival": "20:40",
+              "departure": "20:41"
+            },
+            "館林": {
+              "arrival": "20:47",
+              "departure": "20:51"
+            },
+            "足利市": {
+              "arrival": "21:01",
+              "departure": "21:02"
+            },
+            "太田": {
+              "arrival": "21:09",
+              "departure": "21:15"
+            },
+            "木崎": {
+              "arrival": "21:20",
+              "departure": "21:21"
+            },
+            "境町": {
+              "arrival": "21:26",
+              "departure": "21:27"
+            },
+            "新伊勢崎": {
+              "arrival": "21:35",
+              "departure": "21:35"
+            },
+            "伊勢崎": {
+              "arrival": "21:38",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう39号"
+        },
+        {
+          "train_number": "1447",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "太田",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "21:39"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "21:42",
+              "departure": "21:42"
+            },
+            "曳舟": {
+              "arrival": "21:44",
+              "departure": "21:45"
+            },
+            "北千住": {
+              "arrival": "21:51",
+              "departure": "21:53"
+            },
+            "東武動物公園": {
+              "arrival": "22:19",
+              "departure": "22:20"
+            },
+            "久喜": {
+              "arrival": "22:25",
+              "departure": "22:26"
+            },
+            "加須": {
+              "arrival": "22:34",
+              "departure": "22:35"
+            },
+            "羽生": {
+              "arrival": "22:40",
+              "departure": "22:41"
+            },
+            "館林": {
+              "arrival": "22:47",
+              "departure": "22:48"
+            },
+            "足利市": {
+              "arrival": "23:00",
+              "departure": "23:01"
+            },
+            "太田": {
+              "arrival": "23:08",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう47号"
+        },
+        {
+          "train_number": "1549",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "館林",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "22:19"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "22:22",
+              "departure": "22:22"
+            },
+            "曳舟": {
+              "arrival": "22:24",
+              "departure": "22:25"
+            },
+            "北千住": {
+              "arrival": "22:31",
+              "departure": "22:33"
+            },
+            "東武動物公園": {
+              "arrival": "22:59",
+              "departure": "23:00"
+            },
+            "久喜": {
+              "arrival": "23:05",
+              "departure": "23:06"
+            },
+            "加須": {
+              "arrival": "23:14",
+              "departure": "23:15"
+            },
+            "羽生": {
+              "arrival": "23:20",
+              "departure": "23:21"
+            },
+            "館林": {
+              "arrival": "23:27",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう49号"
+        },
+        {
+          "train_number": "1806",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "06:10"
+            },
+            "相老": {
+              "arrival": "06:14",
+              "departure": "06:14"
+            },
+            "新桐生": {
+              "arrival": "06:18",
+              "departure": "06:20"
+            },
+            "藪塚": {
+              "arrival": "06:26",
+              "departure": "06:26"
+            },
+            "太田": {
+              "arrival": "06:35",
+              "departure": "06:36"
+            },
+            "足利市": {
+              "arrival": "06:43",
+              "departure": "06:44"
+            },
+            "館林": {
+              "arrival": "06:54",
+              "departure": "06:58"
+            },
+            "羽生": {
+              "arrival": "07:05",
+              "departure": "07:05"
+            },
+            "加須": {
+              "arrival": "07:11",
+              "departure": "07:12"
+            },
+            "久喜": {
+              "arrival": "07:20",
+              "departure": "07:21"
+            },
+            "東武動物公園": {
+              "arrival": "07:28",
+              "departure": "07:29"
+            },
+            "北千住": {
+              "arrival": "08:02",
+              "departure": "08:03"
+            },
+            "曳舟": {
+              "arrival": "08:10",
+              "departure": "08:11"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "08:13",
+              "departure": "08:14"
+            },
+            "浅草": {
+              "arrival": "08:17",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう6号"
+        },
+        {
+          "train_number": "1808",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "06:56"
+            },
+            "相老": {
+              "arrival": "07:00",
+              "departure": "07:00"
+            },
+            "新桐生": {
+              "arrival": "07:04",
+              "departure": "07:05"
+            },
+            "藪塚": {
+              "arrival": "07:10",
+              "departure": "07:10"
+            },
+            "太田": {
+              "arrival": "07:19",
+              "departure": "07:26"
+            },
+            "足利市": {
+              "arrival": "07:33",
+              "departure": "07:34"
+            },
+            "館林": {
+              "arrival": "07:45",
+              "departure": "07:45"
+            },
+            "羽生": {
+              "arrival": "07:52",
+              "departure": "07:52"
+            },
+            "加須": {
+              "arrival": "07:58",
+              "departure": "07:58"
+            },
+            "久喜": {
+              "arrival": "08:07",
+              "departure": "08:07"
+            },
+            "東武動物公園": {
+              "arrival": "08:13",
+              "departure": "08:14"
+            },
+            "北千住": {
+              "arrival": "08:45",
+              "departure": "08:47"
+            },
+            "曳舟": {
+              "arrival": "08:53",
+              "departure": "08:54"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "08:56",
+              "departure": "08:56"
+            },
+            "浅草": {
+              "arrival": "08:59",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう8号"
+        },
+        {
+          "train_number": "1814",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "08:05"
+            },
+            "相老": {
+              "arrival": "08:08",
+              "departure": "08:09"
+            },
+            "新桐生": {
+              "arrival": "08:13",
+              "departure": "08:15"
+            },
+            "藪塚": {
+              "arrival": "08:20",
+              "departure": "08:20"
+            },
+            "太田": {
+              "arrival": "08:32",
+              "departure": "08:36"
+            },
+            "足利市": {
+              "arrival": "08:44",
+              "departure": "08:44"
+            },
+            "館林": {
+              "arrival": "08:57",
+              "departure": "08:59"
+            },
+            "久喜": {
+              "arrival": "09:17",
+              "departure": "09:18"
+            },
+            "東武動物公園": {
+              "arrival": "09:24",
+              "departure": "09:25"
+            },
+            "北千住": {
+              "arrival": "09:52",
+              "departure": "09:53"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "10:02",
+              "departure": "10:03"
+            },
+            "浅草": {
+              "arrival": "10:06",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう14号"
+        },
+        {
+          "train_number": "1816",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "08:35"
+            },
+            "相老": {
+              "arrival": "08:38",
+              "departure": "08:39"
+            },
+            "新桐生": {
+              "arrival": "08:43",
+              "departure": "08:43"
+            },
+            "藪塚": {
+              "arrival": "08:49",
+              "departure": "08:50"
+            },
+            "太田": {
+              "arrival": "08:59",
+              "departure": "09:00"
+            },
+            "足利市": {
+              "arrival": "09:07",
+              "departure": "09:10"
+            },
+            "館林": {
+              "arrival": "09:20",
+              "departure": "09:21"
+            },
+            "久喜": {
+              "arrival": "09:39",
+              "departure": "09:40"
+            },
+            "東武動物公園": {
+              "arrival": "09:46",
+              "departure": "09:46"
+            },
+            "北千住": {
+              "arrival": "10:12",
+              "departure": "10:13"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "10:21",
+              "departure": "10:22"
+            },
+            "浅草": {
+              "arrival": "10:25",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう16号"
+        },
+        {
+          "train_number": "1818",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "09:06"
+            },
+            "相老": {
+              "arrival": "09:10",
+              "departure": "09:10"
+            },
+            "新桐生": {
+              "arrival": "09:14",
+              "departure": "09:15"
+            },
+            "藪塚": {
+              "arrival": "09:20",
+              "departure": "09:22"
+            },
+            "太田": {
+              "arrival": "09:31",
+              "departure": "09:31"
+            },
+            "足利市": {
+              "arrival": "09:39",
+              "departure": "09:40"
+            },
+            "館林": {
+              "arrival": "09:50",
+              "departure": "09:51"
+            },
+            "久喜": {
+              "arrival": "10:09",
+              "departure": "10:10"
+            },
+            "東武動物公園": {
+              "arrival": "10:16",
+              "departure": "10:16"
+            },
+            "北千住": {
+              "arrival": "10:42",
+              "departure": "10:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "10:50",
+              "departure": "10:52"
+            },
+            "浅草": {
+              "arrival": "10:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう18号"
+        },
+        {
+          "train_number": "1820",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "10:00"
+            },
+            "相老": {
+              "arrival": "10:04",
+              "departure": "10:04"
+            },
+            "新桐生": {
+              "arrival": "10:08",
+              "departure": "10:09"
+            },
+            "藪塚": {
+              "arrival": "10:14",
+              "departure": "10:14"
+            },
+            "太田": {
+              "arrival": "10:26",
+              "departure": "10:29"
+            },
+            "足利市": {
+              "arrival": "10:36",
+              "departure": "10:37"
+            },
+            "館林": {
+              "arrival": "10:49",
+              "departure": "10:51"
+            },
+            "久喜": {
+              "arrival": "11:09",
+              "departure": "11:10"
+            },
+            "東武動物公園": {
+              "arrival": "11:15",
+              "departure": "11:16"
+            },
+            "北千住": {
+              "arrival": "11:42",
+              "departure": "11:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "11:50",
+              "departure": "11:52"
+            },
+            "浅草": {
+              "arrival": "11:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう20号"
+        },
+        {
+          "train_number": "1822",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "11:03"
+            },
+            "相老": {
+              "arrival": "11:07",
+              "departure": "11:07"
+            },
+            "新桐生": {
+              "arrival": "11:11",
+              "departure": "11:12"
+            },
+            "藪塚": {
+              "arrival": "11:18",
+              "departure": "11:19"
+            },
+            "太田": {
+              "arrival": "11:28",
+              "departure": "11:29"
+            },
+            "足利市": {
+              "arrival": "11:37",
+              "departure": "11:38"
+            },
+            "館林": {
+              "arrival": "11:50",
+              "departure": "11:51"
+            },
+            "久喜": {
+              "arrival": "12:09",
+              "departure": "12:10"
+            },
+            "東武動物公園": {
+              "arrival": "12:15",
+              "departure": "12:16"
+            },
+            "北千住": {
+              "arrival": "12:42",
+              "departure": "12:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "12:50",
+              "departure": "12:52"
+            },
+            "浅草": {
+              "arrival": "12:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう22号"
+        },
+        {
+          "train_number": "1824",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "12:03"
+            },
+            "相老": {
+              "arrival": "12:07",
+              "departure": "12:07"
+            },
+            "新桐生": {
+              "arrival": "12:12",
+              "departure": "12:14"
+            },
+            "藪塚": {
+              "arrival": "12:19",
+              "departure": "12:19"
+            },
+            "太田": {
+              "arrival": "12:28",
+              "departure": "12:30"
+            },
+            "足利市": {
+              "arrival": "12:37",
+              "departure": "12:39"
+            },
+            "館林": {
+              "arrival": "12:50",
+              "departure": "12:51"
+            },
+            "久喜": {
+              "arrival": "13:09",
+              "departure": "13:10"
+            },
+            "東武動物公園": {
+              "arrival": "13:15",
+              "departure": "13:16"
+            },
+            "北千住": {
+              "arrival": "13:42",
+              "departure": "13:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "13:50",
+              "departure": "13:52"
+            },
+            "浅草": {
+              "arrival": "13:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう24号"
+        },
+        {
+          "train_number": "1826",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "13:03"
+            },
+            "相老": {
+              "arrival": "13:07",
+              "departure": "13:08"
+            },
+            "新桐生": {
+              "arrival": "13:13",
+              "departure": "13:14"
+            },
+            "藪塚": {
+              "arrival": "13:19",
+              "departure": "13:19"
+            },
+            "太田": {
+              "arrival": "13:28",
+              "departure": "13:30"
+            },
+            "足利市": {
+              "arrival": "13:37",
+              "departure": "13:39"
+            },
+            "館林": {
+              "arrival": "13:49",
+              "departure": "13:51"
+            },
+            "久喜": {
+              "arrival": "14:09",
+              "departure": "14:10"
+            },
+            "東武動物公園": {
+              "arrival": "14:15",
+              "departure": "14:16"
+            },
+            "北千住": {
+              "arrival": "14:42",
+              "departure": "14:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "14:50",
+              "departure": "14:52"
+            },
+            "浅草": {
+              "arrival": "14:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう26号"
+        },
+        {
+          "train_number": "1828",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "14:03"
+            },
+            "相老": {
+              "arrival": "14:07",
+              "departure": "14:07"
+            },
+            "新桐生": {
+              "arrival": "14:12",
+              "departure": "14:14"
+            },
+            "藪塚": {
+              "arrival": "14:19",
+              "departure": "14:19"
+            },
+            "太田": {
+              "arrival": "14:28",
+              "departure": "14:30"
+            },
+            "足利市": {
+              "arrival": "14:38",
+              "departure": "14:39"
+            },
+            "館林": {
+              "arrival": "14:50",
+              "departure": "14:51"
+            },
+            "久喜": {
+              "arrival": "15:09",
+              "departure": "15:10"
+            },
+            "東武動物公園": {
+              "arrival": "15:15",
+              "departure": "15:16"
+            },
+            "北千住": {
+              "arrival": "15:42",
+              "departure": "15:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "15:50",
+              "departure": "15:52"
+            },
+            "浅草": {
+              "arrival": "15:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう28号"
+        },
+        {
+          "train_number": "1830",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "15:03"
+            },
+            "相老": {
+              "arrival": "15:07",
+              "departure": "15:07"
+            },
+            "新桐生": {
+              "arrival": "15:12",
+              "departure": "15:13"
+            },
+            "藪塚": {
+              "arrival": "15:18",
+              "departure": "15:18"
+            },
+            "太田": {
+              "arrival": "15:27",
+              "departure": "15:28"
+            },
+            "足利市": {
+              "arrival": "15:36",
+              "departure": "15:38"
+            },
+            "館林": {
+              "arrival": "15:48",
+              "departure": "15:51"
+            },
+            "久喜": {
+              "arrival": "16:09",
+              "departure": "16:10"
+            },
+            "東武動物公園": {
+              "arrival": "16:15",
+              "departure": "16:16"
+            },
+            "北千住": {
+              "arrival": "16:42",
+              "departure": "16:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "16:50",
+              "departure": "16:52"
+            },
+            "浅草": {
+              "arrival": "16:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう30号"
+        },
+        {
+          "train_number": "1834",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "15:57"
+            },
+            "相老": {
+              "arrival": "16:01",
+              "departure": "16:02"
+            },
+            "新桐生": {
+              "arrival": "16:05",
+              "departure": "16:06"
+            },
+            "藪塚": {
+              "arrival": "16:12",
+              "departure": "16:15"
+            },
+            "太田": {
+              "arrival": "16:24",
+              "departure": "16:25"
+            },
+            "足利市": {
+              "arrival": "16:33",
+              "departure": "16:37"
+            },
+            "館林": {
+              "arrival": "16:47",
+              "departure": "16:48"
+            },
+            "羽生": {
+              "arrival": "16:54",
+              "departure": "16:55"
+            },
+            "加須": {
+              "arrival": "17:00",
+              "departure": "17:01"
+            },
+            "久喜": {
+              "arrival": "17:09",
+              "departure": "17:10"
+            },
+            "東武動物公園": {
+              "arrival": "17:16",
+              "departure": "17:16"
+            },
+            "北千住": {
+              "arrival": "17:42",
+              "departure": "17:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "17:50",
+              "departure": "17:52"
+            },
+            "浅草": {
+              "arrival": "17:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう34号"
+        },
+        {
+          "train_number": "1838",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "17:00"
+            },
+            "相老": {
+              "arrival": "17:04",
+              "departure": "17:04"
+            },
+            "新桐生": {
+              "arrival": "17:08",
+              "departure": "17:09"
+            },
+            "藪塚": {
+              "arrival": "17:14",
+              "departure": "17:14"
+            },
+            "太田": {
+              "arrival": "17:27",
+              "departure": "17:28"
+            },
+            "足利市": {
+              "arrival": "17:36",
+              "departure": "17:37"
+            },
+            "館林": {
+              "arrival": "17:47",
+              "departure": "17:48"
+            },
+            "羽生": {
+              "arrival": "17:54",
+              "departure": "17:55"
+            },
+            "加須": {
+              "arrival": "18:00",
+              "departure": "18:01"
+            },
+            "久喜": {
+              "arrival": "18:09",
+              "departure": "18:10"
+            },
+            "東武動物公園": {
+              "arrival": "18:16",
+              "departure": "18:16"
+            },
+            "北千住": {
+              "arrival": "18:42",
+              "departure": "18:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "18:51",
+              "departure": "18:52"
+            },
+            "浅草": {
+              "arrival": "18:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう38号"
+        },
+        {
+          "train_number": "1842",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "18:00"
+            },
+            "相老": {
+              "arrival": "18:03",
+              "departure": "18:04"
+            },
+            "新桐生": {
+              "arrival": "18:08",
+              "departure": "18:08"
+            },
+            "藪塚": {
+              "arrival": "18:14",
+              "departure": "18:14"
+            },
+            "太田": {
+              "arrival": "18:25",
+              "departure": "18:26"
+            },
+            "足利市": {
+              "arrival": "18:33",
+              "departure": "18:34"
+            },
+            "館林": {
+              "arrival": "18:45",
+              "departure": "18:48"
+            },
+            "羽生": {
+              "arrival": "18:54",
+              "departure": "18:55"
+            },
+            "加須": {
+              "arrival": "19:00",
+              "departure": "19:01"
+            },
+            "久喜": {
+              "arrival": "19:09",
+              "departure": "19:10"
+            },
+            "東武動物公園": {
+              "arrival": "19:15",
+              "departure": "19:16"
+            },
+            "北千住": {
+              "arrival": "19:42",
+              "departure": "19:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "19:51",
+              "departure": "19:52"
+            },
+            "浅草": {
+              "arrival": "19:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう42号"
+        },
+        {
+          "train_number": "1846",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "19:00"
+            },
+            "相老": {
+              "arrival": "19:03",
+              "departure": "19:04"
+            },
+            "新桐生": {
+              "arrival": "19:08",
+              "departure": "19:09"
+            },
+            "藪塚": {
+              "arrival": "19:14",
+              "departure": "19:14"
+            },
+            "太田": {
+              "arrival": "19:23",
+              "departure": "19:25"
+            },
+            "足利市": {
+              "arrival": "19:32",
+              "departure": "19:35"
+            },
+            "館林": {
+              "arrival": "19:46",
+              "departure": "19:48"
+            },
+            "羽生": {
+              "arrival": "19:54",
+              "departure": "19:55"
+            },
+            "加須": {
+              "arrival": "20:00",
+              "departure": "20:01"
+            },
+            "久喜": {
+              "arrival": "20:09",
+              "departure": "20:10"
+            },
+            "東武動物公園": {
+              "arrival": "20:16",
+              "departure": "20:16"
+            },
+            "北千住": {
+              "arrival": "20:42",
+              "departure": "20:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "20:51",
+              "departure": "20:52"
+            },
+            "浅草": {
+              "arrival": "20:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう46号"
+        },
+        {
+          "train_number": "1850",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "上り",
+          "origin": "赤城",
+          "destination": "浅草",
+          "note": "",
+          "stops": {
+            "赤城": {
+              "arrival": null,
+              "departure": "19:56"
+            },
+            "相老": {
+              "arrival": "20:00",
+              "departure": "20:00"
+            },
+            "新桐生": {
+              "arrival": "20:04",
+              "departure": "20:05"
+            },
+            "藪塚": {
+              "arrival": "20:10",
+              "departure": "20:10"
+            },
+            "太田": {
+              "arrival": "20:21",
+              "departure": "20:25"
+            },
+            "足利市": {
+              "arrival": "20:33",
+              "departure": "20:34"
+            },
+            "館林": {
+              "arrival": "20:47",
+              "departure": "20:48"
+            },
+            "羽生": {
+              "arrival": "20:54",
+              "departure": "20:55"
+            },
+            "加須": {
+              "arrival": "21:00",
+              "departure": "21:01"
+            },
+            "久喜": {
+              "arrival": "21:09",
+              "departure": "21:10"
+            },
+            "東武動物公園": {
+              "arrival": "21:16",
+              "departure": "21:16"
+            },
+            "北千住": {
+              "arrival": "21:42",
+              "departure": "21:43"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "21:51",
+              "departure": "21:52"
+            },
+            "浅草": {
+              "arrival": "21:55",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう50号"
+        },
+        {
+          "train_number": "1801",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "06:48"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "06:51",
+              "departure": "06:51"
+            },
+            "北千住": {
+              "arrival": "07:00",
+              "departure": "07:01"
+            },
+            "東武動物公園": {
+              "arrival": "07:28",
+              "departure": "07:29"
+            },
+            "久喜": {
+              "arrival": "07:34",
+              "departure": "07:35"
+            },
+            "館林": {
+              "arrival": "07:53",
+              "departure": "07:56"
+            },
+            "足利市": {
+              "arrival": "08:10",
+              "departure": "08:12"
+            },
+            "太田": {
+              "arrival": "08:22",
+              "departure": "08:24"
+            },
+            "藪塚": {
+              "arrival": "08:34",
+              "departure": "08:35"
+            },
+            "新桐生": {
+              "arrival": "08:40",
+              "departure": "08:43"
+            },
+            "相老": {
+              "arrival": "08:47",
+              "departure": "08:47"
+            },
+            "赤城": {
+              "arrival": "08:51",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう1号"
+        },
+        {
+          "train_number": "1803",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "07:40"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "07:43",
+              "departure": "07:43"
+            },
+            "北千住": {
+              "arrival": "07:52",
+              "departure": "07:53"
+            },
+            "東武動物公園": {
+              "arrival": "08:19",
+              "departure": "08:20"
+            },
+            "久喜": {
+              "arrival": "08:25",
+              "departure": "08:26"
+            },
+            "館林": {
+              "arrival": "08:46",
+              "departure": "08:50"
+            },
+            "足利市": {
+              "arrival": "09:01",
+              "departure": "09:01"
+            },
+            "太田": {
+              "arrival": "09:11",
+              "departure": "09:12"
+            },
+            "藪塚": {
+              "arrival": "09:21",
+              "departure": "09:22"
+            },
+            "新桐生": {
+              "arrival": "09:27",
+              "departure": "09:28"
+            },
+            "相老": {
+              "arrival": "09:32",
+              "departure": "09:33"
+            },
+            "赤城": {
+              "arrival": "09:37",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう3号"
+        },
+        {
+          "train_number": "1805",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "08:40"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "08:43",
+              "departure": "08:43"
+            },
+            "北千住": {
+              "arrival": "08:52",
+              "departure": "08:53"
+            },
+            "東武動物公園": {
+              "arrival": "09:19",
+              "departure": "09:20"
+            },
+            "久喜": {
+              "arrival": "09:26",
+              "departure": "09:26"
+            },
+            "館林": {
+              "arrival": "09:45",
+              "departure": "09:51"
+            },
+            "足利市": {
+              "arrival": "10:03",
+              "departure": "10:04"
+            },
+            "太田": {
+              "arrival": "10:11",
+              "departure": "10:14"
+            },
+            "藪塚": {
+              "arrival": "10:23",
+              "departure": "10:24"
+            },
+            "新桐生": {
+              "arrival": "10:29",
+              "departure": "10:30"
+            },
+            "相老": {
+              "arrival": "10:34",
+              "departure": "10:35"
+            },
+            "赤城": {
+              "arrival": "10:39",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう5号"
+        },
+        {
+          "train_number": "1807",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "09:40"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "09:43",
+              "departure": "09:43"
+            },
+            "北千住": {
+              "arrival": "09:52",
+              "departure": "09:53"
+            },
+            "東武動物公園": {
+              "arrival": "10:19",
+              "departure": "10:20"
+            },
+            "久喜": {
+              "arrival": "10:26",
+              "departure": "10:27"
+            },
+            "館林": {
+              "arrival": "10:45",
+              "departure": "10:50"
+            },
+            "足利市": {
+              "arrival": "11:00",
+              "departure": "11:02"
+            },
+            "太田": {
+              "arrival": "11:09",
+              "departure": "11:10"
+            },
+            "藪塚": {
+              "arrival": "11:19",
+              "departure": "11:19"
+            },
+            "新桐生": {
+              "arrival": "11:25",
+              "departure": "11:25"
+            },
+            "相老": {
+              "arrival": "11:29",
+              "departure": "11:30"
+            },
+            "赤城": {
+              "arrival": "11:34",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう7号"
+        },
+        {
+          "train_number": "1811",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "10:50"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "10:53",
+              "departure": "10:53"
+            },
+            "北千住": {
+              "arrival": "11:01",
+              "departure": "11:02"
+            },
+            "東武動物公園": {
+              "arrival": "11:28",
+              "departure": "11:29"
+            },
+            "久喜": {
+              "arrival": "11:34",
+              "departure": "11:35"
+            },
+            "館林": {
+              "arrival": "11:53",
+              "departure": "11:56"
+            },
+            "足利市": {
+              "arrival": "12:06",
+              "departure": "12:07"
+            },
+            "太田": {
+              "arrival": "12:14",
+              "departure": "12:15"
+            },
+            "藪塚": {
+              "arrival": "12:27",
+              "departure": "12:27"
+            },
+            "新桐生": {
+              "arrival": "12:32",
+              "departure": "12:33"
+            },
+            "相老": {
+              "arrival": "12:38",
+              "departure": "12:38"
+            },
+            "赤城": {
+              "arrival": "12:42",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう11号"
+        },
+        {
+          "train_number": "1813",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "11:50"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "11:53",
+              "departure": "11:53"
+            },
+            "北千住": {
+              "arrival": "12:01",
+              "departure": "12:02"
+            },
+            "東武動物公園": {
+              "arrival": "12:28",
+              "departure": "12:29"
+            },
+            "久喜": {
+              "arrival": "12:34",
+              "departure": "12:35"
+            },
+            "館林": {
+              "arrival": "12:53",
+              "departure": "12:56"
+            },
+            "足利市": {
+              "arrival": "13:06",
+              "departure": "13:07"
+            },
+            "太田": {
+              "arrival": "13:14",
+              "departure": "13:15"
+            },
+            "藪塚": {
+              "arrival": "13:27",
+              "departure": "13:27"
+            },
+            "新桐生": {
+              "arrival": "13:32",
+              "departure": "13:33"
+            },
+            "相老": {
+              "arrival": "13:38",
+              "departure": "13:38"
+            },
+            "赤城": {
+              "arrival": "13:42",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう13号"
+        },
+        {
+          "train_number": "1815",
+          "type": "特急",
+          "cars": "3両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "12:50"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "12:53",
+              "departure": "12:53"
+            },
+            "北千住": {
+              "arrival": "13:01",
+              "departure": "13:02"
+            },
+            "東武動物公園": {
+              "arrival": "13:28",
+              "departure": "13:29"
+            },
+            "久喜": {
+              "arrival": "13:34",
+              "departure": "13:35"
+            },
+            "館林": {
+              "arrival": "13:53",
+              "departure": "13:56"
+            },
+            "足利市": {
+              "arrival": "14:06",
+              "departure": "14:07"
+            },
+            "太田": {
+              "arrival": "14:14",
+              "departure": "14:15"
+            },
+            "藪塚": {
+              "arrival": "14:27",
+              "departure": "14:27"
+            },
+            "新桐生": {
+              "arrival": "14:32",
+              "departure": "14:33"
+            },
+            "相老": {
+              "arrival": "14:38",
+              "departure": "14:38"
+            },
+            "赤城": {
+              "arrival": "14:42",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう15号"
+        },
+        {
+          "train_number": "1817",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "13:50"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "13:53",
+              "departure": "13:53"
+            },
+            "北千住": {
+              "arrival": "14:01",
+              "departure": "14:02"
+            },
+            "東武動物公園": {
+              "arrival": "14:28",
+              "departure": "14:29"
+            },
+            "久喜": {
+              "arrival": "14:34",
+              "departure": "14:35"
+            },
+            "館林": {
+              "arrival": "14:53",
+              "departure": "14:54"
+            },
+            "足利市": {
+              "arrival": "15:04",
+              "departure": "15:05"
+            },
+            "太田": {
+              "arrival": "15:12",
+              "departure": "15:13"
+            },
+            "藪塚": {
+              "arrival": "15:26",
+              "departure": "15:26"
+            },
+            "新桐生": {
+              "arrival": "15:32",
+              "departure": "15:33"
+            },
+            "相老": {
+              "arrival": "15:37",
+              "departure": "15:38"
+            },
+            "赤城": {
+              "arrival": "15:42",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう17号"
+        },
+        {
+          "train_number": "1819",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "14:50"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "14:53",
+              "departure": "14:53"
+            },
+            "北千住": {
+              "arrival": "15:01",
+              "departure": "15:02"
+            },
+            "東武動物公園": {
+              "arrival": "15:28",
+              "departure": "15:29"
+            },
+            "久喜": {
+              "arrival": "15:34",
+              "departure": "15:35"
+            },
+            "館林": {
+              "arrival": "15:53",
+              "departure": "15:54"
+            },
+            "足利市": {
+              "arrival": "16:04",
+              "departure": "16:05"
+            },
+            "太田": {
+              "arrival": "16:14",
+              "departure": "16:15"
+            },
+            "藪塚": {
+              "arrival": "16:28",
+              "departure": "16:29"
+            },
+            "新桐生": {
+              "arrival": "16:34",
+              "departure": "16:35"
+            },
+            "相老": {
+              "arrival": "16:39",
+              "departure": "16:39"
+            },
+            "赤城": {
+              "arrival": "16:43",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう19号"
+        },
+        {
+          "train_number": "1823",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "15:50"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "15:53",
+              "departure": "15:53"
+            },
+            "北千住": {
+              "arrival": "16:01",
+              "departure": "16:02"
+            },
+            "東武動物公園": {
+              "arrival": "16:28",
+              "departure": "16:28"
+            },
+            "久喜": {
+              "arrival": "16:34",
+              "departure": "16:34"
+            },
+            "加須": {
+              "arrival": "16:42",
+              "departure": "16:43"
+            },
+            "羽生": {
+              "arrival": "16:48",
+              "departure": "16:49"
+            },
+            "館林": {
+              "arrival": "16:56",
+              "departure": "16:58"
+            },
+            "足利市": {
+              "arrival": "17:11",
+              "departure": "17:12"
+            },
+            "太田": {
+              "arrival": "17:19",
+              "departure": "17:20"
+            },
+            "藪塚": {
+              "arrival": "17:29",
+              "departure": "17:30"
+            },
+            "新桐生": {
+              "arrival": "17:35",
+              "departure": "17:36"
+            },
+            "相老": {
+              "arrival": "17:40",
+              "departure": "17:40"
+            },
+            "赤城": {
+              "arrival": "17:44",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう23号"
+        },
+        {
+          "train_number": "1827",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "16:50"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "16:53",
+              "departure": "16:53"
+            },
+            "北千住": {
+              "arrival": "17:01",
+              "departure": "17:02"
+            },
+            "東武動物公園": {
+              "arrival": "17:28",
+              "departure": "17:29"
+            },
+            "久喜": {
+              "arrival": "17:34",
+              "departure": "17:34"
+            },
+            "加須": {
+              "arrival": "17:42",
+              "departure": "17:43"
+            },
+            "羽生": {
+              "arrival": "17:48",
+              "departure": "17:49"
+            },
+            "館林": {
+              "arrival": "17:55",
+              "departure": "17:56"
+            },
+            "足利市": {
+              "arrival": "18:06",
+              "departure": "18:08"
+            },
+            "太田": {
+              "arrival": "18:15",
+              "departure": "18:18"
+            },
+            "藪塚": {
+              "arrival": "18:28",
+              "departure": "18:28"
+            },
+            "新桐生": {
+              "arrival": "18:34",
+              "departure": "18:34"
+            },
+            "相老": {
+              "arrival": "18:38",
+              "departure": "18:39"
+            },
+            "赤城": {
+              "arrival": "18:43",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう27号"
+        },
+        {
+          "train_number": "1831",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "17:39"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "17:42",
+              "departure": "17:42"
+            },
+            "曳舟": {
+              "arrival": "17:44",
+              "departure": "17:45"
+            },
+            "北千住": {
+              "arrival": "17:51",
+              "departure": "17:53"
+            },
+            "東武動物公園": {
+              "arrival": "18:19",
+              "departure": "18:20"
+            },
+            "久喜": {
+              "arrival": "18:26",
+              "departure": "18:27"
+            },
+            "加須": {
+              "arrival": "18:35",
+              "departure": "18:35"
+            },
+            "羽生": {
+              "arrival": "18:41",
+              "departure": "18:42"
+            },
+            "館林": {
+              "arrival": "18:48",
+              "departure": "18:49"
+            },
+            "足利市": {
+              "arrival": "19:00",
+              "departure": "19:02"
+            },
+            "太田": {
+              "arrival": "19:11",
+              "departure": "19:12"
+            },
+            "藪塚": {
+              "arrival": "19:27",
+              "departure": "19:27"
+            },
+            "新桐生": {
+              "arrival": "19:33",
+              "departure": "19:33"
+            },
+            "相老": {
+              "arrival": "19:37",
+              "departure": "19:38"
+            },
+            "赤城": {
+              "arrival": "19:42",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう31号"
+        },
+        {
+          "train_number": "1835",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "18:39"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "18:42",
+              "departure": "18:42"
+            },
+            "曳舟": {
+              "arrival": "18:44",
+              "departure": "18:45"
+            },
+            "北千住": {
+              "arrival": "18:51",
+              "departure": "18:53"
+            },
+            "東武動物公園": {
+              "arrival": "19:19",
+              "departure": "19:20"
+            },
+            "久喜": {
+              "arrival": "19:26",
+              "departure": "19:27"
+            },
+            "加須": {
+              "arrival": "19:35",
+              "departure": "19:35"
+            },
+            "羽生": {
+              "arrival": "19:41",
+              "departure": "19:41"
+            },
+            "館林": {
+              "arrival": "19:47",
+              "departure": "19:49"
+            },
+            "足利市": {
+              "arrival": "20:02",
+              "departure": "20:04"
+            },
+            "太田": {
+              "arrival": "20:11",
+              "departure": "20:12"
+            },
+            "藪塚": {
+              "arrival": "20:26",
+              "departure": "20:26"
+            },
+            "新桐生": {
+              "arrival": "20:32",
+              "departure": "20:32"
+            },
+            "相老": {
+              "arrival": "20:36",
+              "departure": "20:37"
+            },
+            "赤城": {
+              "arrival": "20:41",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう35号"
+        },
+        {
+          "train_number": "1837",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "19:09"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "19:12",
+              "departure": "19:12"
+            },
+            "曳舟": {
+              "arrival": "19:14",
+              "departure": "19:15"
+            },
+            "北千住": {
+              "arrival": "19:21",
+              "departure": "19:23"
+            },
+            "東武動物公園": {
+              "arrival": "19:49",
+              "departure": "19:50"
+            },
+            "久喜": {
+              "arrival": "19:56",
+              "departure": "19:57"
+            },
+            "加須": {
+              "arrival": "20:05",
+              "departure": "20:05"
+            },
+            "羽生": {
+              "arrival": "20:11",
+              "departure": "20:11"
+            },
+            "館林": {
+              "arrival": "20:17",
+              "departure": "20:20"
+            },
+            "足利市": {
+              "arrival": "20:32",
+              "departure": "20:33"
+            },
+            "太田": {
+              "arrival": "20:40",
+              "departure": "20:44"
+            },
+            "藪塚": {
+              "arrival": "20:54",
+              "departure": "20:56"
+            },
+            "新桐生": {
+              "arrival": "21:01",
+              "departure": "21:02"
+            },
+            "相老": {
+              "arrival": "21:06",
+              "departure": "21:06"
+            },
+            "赤城": {
+              "arrival": "21:10",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう37号"
+        },
+        {
+          "train_number": "1841",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "20:09"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "20:12",
+              "departure": "20:12"
+            },
+            "曳舟": {
+              "arrival": "20:14",
+              "departure": "20:15"
+            },
+            "北千住": {
+              "arrival": "20:21",
+              "departure": "20:23"
+            },
+            "東武動物公園": {
+              "arrival": "20:49",
+              "departure": "20:50"
+            },
+            "久喜": {
+              "arrival": "20:56",
+              "departure": "20:57"
+            },
+            "加須": {
+              "arrival": "21:05",
+              "departure": "21:05"
+            },
+            "羽生": {
+              "arrival": "21:11",
+              "departure": "21:11"
+            },
+            "館林": {
+              "arrival": "21:17",
+              "departure": "21:18"
+            },
+            "足利市": {
+              "arrival": "21:32",
+              "departure": "21:33"
+            },
+            "太田": {
+              "arrival": "21:40",
+              "departure": "21:41"
+            },
+            "藪塚": {
+              "arrival": "21:52",
+              "departure": "21:53"
+            },
+            "新桐生": {
+              "arrival": "21:58",
+              "departure": "21:59"
+            },
+            "相老": {
+              "arrival": "22:03",
+              "departure": "22:03"
+            },
+            "赤城": {
+              "arrival": "22:07",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "りょうもう41号"
+        },
+        {
+          "train_number": "1845",
+          "type": "特急",
+          "cars": "6両",
+          "direction": "下り",
+          "origin": "浅草",
+          "destination": "赤城",
+          "note": "",
+          "stops": {
+            "浅草": {
+              "arrival": null,
+              "departure": "21:09"
+            },
+            "とうきょうスカイツリー": {
+              "arrival": "21:12",
+              "departure": "21:12"
+            },
+            "曳舟": {
+              "arrival": "21:14",
+              "departure": "21:15"
+            },
+            "北千住": {
+              "arrival": "21:21",
+              "departure": "21:23"
+            },
+            "東武動物公園": {
+              "arrival": "21:49",
+              "departure": "21:50"
+            },
+            "久喜": {
+              "arrival": "21:55",
+              "departure": "21:56"
+            },
+            "加須": {
+              "arrival": "22:04",
+              "departure": "22:05"
+            },
+            "羽生": {
+              "arrival": "22:10",
+              "departure": "22:11"
+            },
+            "館林": {
+              "arrival": "22:17",
+              "departure": "22:18"
+            },
+            "足利市": {
+              "arrival": "22:28",
+              "departure": "22:29"
+            },
+            "太田": {
+              "arrival": "22:36",
+              "departure": "22:37"
+            },
+            "藪塚": {
+              "arrival": "22:46",
+              "departure": "22:47"
+            },
+            "新桐生": {
+              "arrival": "22:53",
+              "departure": "22:53"
+            },
+            "相老": {
+              "arrival": "22:57",
+              "departure": "22:58"
+            },
+            "赤城": {
+              "arrival": "23:02",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "リバティりょうもう45号"
         }
       ]
     },
