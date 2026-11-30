@@ -36,9 +36,17 @@
       <span class="setting-description">時刻表ページのMy駅表示で使用します。</span>
       <span class="setting-toggle-icon" aria-hidden="true"></span>
     </summary>
-    <div class="setting-options setting-choice-list" role="radiogroup" aria-label="My駅">
-      <label class="choice-option"><input type="radio" name="my_station" value="" {% if my_station == '' %}checked{% endif %}><span>選択しない</span></label>
-      {% for name in station_options %}<label class="choice-option"><input type="radio" name="my_station" value="{{ name }}" {% if name == my_station %}checked{% endif %}><span>{{ name }}</span></label>{% endfor %}
+    <div class="setting-options setting-choice-list" role="radiogroup" aria-label="My駅" id="myStationOptions">
+      <label class="choice-option"><input type="radio" name="my_station_choice" value="" data-route="" {% if not my_station %}checked{% endif %}><span>選択しない</span></label>
+      {% for route_key, stations in station_options_by_route.items() %}
+        <div class="my-station-route-options" data-route="{{ route_key }}" {% if route_key != my_route %}hidden{% endif %}>
+          {% for name in stations %}
+            <label class="choice-option"><input type="radio" name="my_station_choice_{{ route_key }}" value="{{ name }}" {% if route_key == my_route and name == my_station %}checked{% endif %}><span>{{ name }}</span></label>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <input type="hidden" name="my_station" id="myStationValue" value="{{ my_station }}">
+      <p id="myStationUnavailable" class="setting-description" {% if my_route in station_options_by_route %}hidden{% endif %}>この路線ではMy駅を選択できません。</p>
     </div>
   </details>
 
@@ -83,6 +91,56 @@
     <a class="back-link settings-action-button" href="{{ url_for('admin_dashboard') }}">管理者用ページ</a>
   </div>
 </form>
+
+<script>
+(() => {
+  const routeRadios = document.querySelectorAll('input[name="my_route"]');
+  const stationGroups = document.querySelectorAll('.my-station-route-options');
+  const stationValue = document.getElementById('myStationValue');
+  const unavailable = document.getElementById('myStationUnavailable');
+  const form = document.querySelector('.settings-form');
+
+  function updateMyStations() {
+    const selectedRoute = document.querySelector('input[name="my_route"]:checked')?.value || '';
+    let activeGroup = null;
+    stationGroups.forEach(group => {
+      const active = group.dataset.route === selectedRoute;
+      group.hidden = !active;
+      if (active) activeGroup = group;
+    });
+    const hasStations = !!activeGroup;
+    if (unavailable) unavailable.hidden = hasStations;
+
+    // 路線変更後、その路線に存在しない駅が選択されていれば選択解除。
+    const selected = activeGroup?.querySelector('input[type="radio"]:checked');
+    if (!selected) stationValue.value = '';
+    else stationValue.value = selected.value;
+  }
+
+  routeRadios.forEach(radio => radio.addEventListener('change', () => {
+    // My路線を変更したら、前の路線で選んだMy駅はいったん解除する。
+    document.querySelectorAll('.my-station-route-options input[type="radio"]').forEach(input => { input.checked = false; });
+    const noneOption = document.querySelector('input[name="my_station_choice"][value=""]');
+    if (noneOption) noneOption.checked = true;
+    stationValue.value = '';
+    updateMyStations();
+  }));
+  document.querySelectorAll('.my-station-route-options input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', () => { stationValue.value = radio.checked ? radio.value : ''; });
+  });
+  document.querySelector('input[name="my_station_choice"][value=""]')?.addEventListener('change', () => {
+    document.querySelectorAll('.my-station-route-options input[type="radio"]').forEach(input => { input.checked = false; });
+    stationValue.value = '';
+  });
+  form?.addEventListener('submit', () => {
+    const selectedRoute = document.querySelector('input[name="my_route"]:checked')?.value || '';
+    const activeGroup = document.querySelector('.my-station-route-options[data-route="' + CSS.escape(selectedRoute) + '"]');
+    const selected = activeGroup?.querySelector('input[type="radio"]:checked');
+    stationValue.value = selected ? selected.value : '';
+  });
+  updateMyStations();
+})();
+</script>
 
 <style>
   /* 保存ボタンと管理者用ボタンを、常に同じ幅で横並びにする */
