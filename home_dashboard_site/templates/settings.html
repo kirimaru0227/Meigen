@@ -41,7 +41,7 @@
       {% for route_key, stations in station_options_by_route.items() %}
         <div class="my-station-route-options" data-route="{{ route_key }}" {% if route_key != my_route %}hidden{% endif %}>
           {% for name in stations %}
-            <label class="choice-option"><input type="radio" name="my_station_choice_{{ route_key }}" value="{{ name }}" {% if route_key == my_route and name == my_station %}checked{% endif %}><span>{{ name }}</span></label>
+            <label class="choice-option"><input type="radio" name="my_station_choice" value="{{ name }}" {% if route_key == my_route and name == my_station %}checked{% endif %}><span>{{ name }}</span></label>
           {% endfor %}
         </div>
       {% endfor %}
