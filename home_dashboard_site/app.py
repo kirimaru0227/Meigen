@@ -1177,7 +1177,13 @@ TIMETABLE_LINE_CONFIG["tobu_utsunomiya"]["stations"].setdefault("国谷", {})["�
 # 設定ページのMy駅候補。My路線に対応する駅だけを表示する。
 # 駅時刻表ページがない鬼怒川線と、駅データのない東北新幹線は候補を持たない。
 MY_STATION_OPTIONS_BY_ROUTE = {
-    route_id: list(TIMETABLE_LINE_CONFIG[route_id].get("stations", {}).keys())
+    route_id: [
+        station for station in TIMETABLE_LINE_CONFIG[route_id].get("stations", {}).keys()
+        if not (route_id == "ueno_tokyo" and station in {
+            "岡本", "宝積寺", "氏家", "蒲須坂", "片岡",
+            "矢板", "野崎", "西那須野", "那須塩原", "黒磯",
+        })
+    ]
     for route_id in ROUTE_OPTIONS
     if route_id in TIMETABLE_LINE_CONFIG and route_id != "tobu_kinugawa"
 }
