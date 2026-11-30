@@ -1418,6 +1418,14 @@ def timetable_page():
                         train_direction = "下り" if ordered_indices[-1] > ordered_indices[0] else "上り"
             if train_direction != direction:
                 continue
+            # 東武日光線・新栃木駅の下りは、東武日光・鬼怒川方面の列車だけを表示する。
+            # 東武宇都宮線の列車は、同じデータに登録されていても日光線側には表示しない。
+            if (line_id == "tobu_nikko" and source_line_id == "tobu_nikko"
+                    and source_station == "新栃木" and direction == "下り"
+                    and full_service_destination(train) not in {
+                        "東武日光", "鬼怒川温泉", "新藤原", "会津田島", "会津高原尾瀬口"
+                    }):
+                continue
             # 下今市駅の上りには東武日光方面から到着する列車を表示するが、
             # 東武日光から鬼怒川温泉・新藤原方面へ直通する列車は表示対象外とする。
             # これらは下今市で進行方向を変えず鬼怒川線へ直通するため、
@@ -1522,9 +1530,10 @@ def timetable_page():
             # 鬼怒川線特急の下りも、日光線と共用する区間の停車駅に表示する。
             # 下今市駅下りは既存の表示対象外ルールを collect_direction 側で維持する。
             direction_sources["下り"].append(("tobu_kinugawa", station))
-        # 東武宇都宮線の新栃木駅上りには、東武日光線から来る上り列車も併せて表示する。
-        if line_id == "tobu_utsunomiya" and station == "新栃木":
-            direction_sources["上り"].append(("tobu_nikko", station))
+        # 新栃木駅の上りは、日光線・宇都宮線の両方の列車を両路線の時刻表に表示する。
+        if line_id in {"tobu_nikko", "tobu_utsunomiya"} and station == "新栃木":
+            other_line_id = "tobu_utsunomiya" if line_id == "tobu_nikko" else "tobu_nikko"
+            direction_sources["上り"].append((other_line_id, station))
         # 浅草方面へ直通する日光線・鬼怒川線・伊勢崎線の特急は、
         # 東武動物公園～浅草間ではスカイツリーラインの駅時刻表にも集約する。
         if line_id == "tobu_skytree" and station in SKYTREE_STATIONS:
@@ -1558,7 +1567,7 @@ def timetable_page():
             # 新栃木駅では宇都宮線側・日光線側の両方に同じ直通列車が登録されるため、
             # 同一列車番号・同一時刻の重複だけを除いて表示する。
             if (
-                (line_id == "tobu_utsunomiya" and station == "新栃木" and direction == "上り")
+                (line_id in {"tobu_nikko", "tobu_utsunomiya"} and station == "新栃木" and direction == "上り")
                 or (line_id in {"tobu_skytree", "tobu_isesaki"} and station == "東武動物公園" and direction == "上り")
             ):
                 unique_trains = []

@@ -57584,31 +57584,31 @@
               "departure": "23:57"
             },
             "柳生": {
-              "arrival": "00:00",
-              "departure": "00:01"
+              "arrival": "24:00",
+              "departure": "24:01"
             },
             "板倉東洋大前": {
-              "arrival": "00:03",
-              "departure": "00:04"
+              "arrival": "24:03",
+              "departure": "24:04"
             },
             "藤岡": {
-              "arrival": "00:07",
-              "departure": "00:08"
+              "arrival": "24:07",
+              "departure": "24:08"
             },
             "静和": {
-              "arrival": "00:14",
-              "departure": "00:15"
+              "arrival": "24:14",
+              "departure": "24:15"
             },
             "新大平下": {
-              "arrival": "00:18",
-              "departure": "00:18"
+              "arrival": "24:18",
+              "departure": "24:18"
             },
             "栃木": {
-              "arrival": "00:22",
-              "departure": "00:23"
+              "arrival": "24:22",
+              "departure": "24:23"
             },
             "新栃木": {
-              "arrival": "00:26",
+              "arrival": "24:26",
               "departure": null
             }
           },
@@ -71120,11 +71120,11 @@
               "departure": "23:57"
             },
             "多田": {
-              "arrival": "00:00",
-              "departure": "00:00"
+              "arrival": "24:00",
+              "departure": "24:00"
             },
             "葛生": {
-              "arrival": "00:04",
+              "arrival": "24:04",
               "departure": null
             }
           }
