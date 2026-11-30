@@ -413,6 +413,7 @@ OPERATION_SOURCE_URLS = {
     "shonan_shinjuku": "https://transit.yahoo.co.jp/diainfo/25/0",
     "ryomo": "https://transit.yahoo.co.jp/diainfo/168/0",
     "tobu_nikko": "https://transit.yahoo.co.jp/diainfo/80/0",
+    "tobu_skytree": "https://transit.yahoo.co.jp/diainfo/77/0",
     "tobu_utsunomiya": "https://transit.yahoo.co.jp/diainfo/169/0",
     "tobu_isesaki": "https://transit.yahoo.co.jp/diainfo/639/0",
     "tobu_sano": "https://transit.yahoo.co.jp/diainfo/172/0",
@@ -433,6 +434,7 @@ OPERATION_ROUTE_MATCHES = {
         "東武日光線[南栗橋〜東武日光]",
         "東武日光線",
     ),
+    "tobu_skytree": ("東武スカイツリーライン",),
     "tobu_utsunomiya": ("東武宇都宮線",),
     "tobu_isesaki": (
         "東武伊勢崎線[久喜～伊勢崎]",
@@ -2476,6 +2478,52 @@ def _parse_operation_page(soup, route_key):
     heading_text = _normalise_route_name(
         heading.get_text(" ", strip=True)
     )
+
+    # Renderなどで路線個別ページではなく関東の一覧ページが返された場合、
+    # 東武スカイツリーラインの行から運行情報を取得する。
+    if (
+        route_key == "tobu_skytree"
+        and heading_text == _normalise_route_name("運行情報 関東")
+    ):
+        target_name = _normalise_route_name("東武スカイツリーライン")
+        target_link = None
+
+        for link in soup.find_all("a"):
+            link_text = _normalise_route_name(
+                link.get_text(" ", strip=True)
+            )
+            if link_text == target_name:
+                target_link = link
+                break
+
+        if target_link is None:
+            raise ValueError(
+                "関東の運行情報一覧に東武スカイツリーラインが見つかりません"
+            )
+
+        route_row = target_link.find_parent("tr")
+        if route_row is None:
+            raise ValueError(
+                "関東の運行情報一覧から東武スカイツリーラインの行を取得できません"
+            )
+
+        row_text = _normalise_text(
+            route_row.get_text(" ", strip=True)
+        )
+        status, status_index = _find_status(row_text)
+
+        if not status:
+            raise ValueError(
+                "関東の運行情報一覧から東武スカイツリーラインの状態を判定できません: "
+                + row_text[:200]
+            )
+
+        detail = _extract_detail(row_text, status, status_index)
+        print(
+            f"[運行情報解析・一覧ページ] {route_label}: "
+            f"status={status!r}, detail={detail[:200]!r}"
+        )
+        return status, detail
 
     candidates = OPERATION_ROUTE_MATCHES.get(
         route_key,
