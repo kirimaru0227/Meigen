@@ -2043,13 +2043,19 @@ def train_detail(train_number, line_id):
             and back_station in combined_stops):
         display_line_id = "tobu_skytree"
 
-    # 東武日光線から東武宇都宮へ直通する列車は、
-    # 新栃木駅上りから開いた場合も東武日光線のオレンジ色で表示する。
-    is_nikko_to_utsunomiya = (
-        str(train.get("destination", "")).strip() == "東武宇都宮"
-        and str(train.get("origin", "")).strip() in NIKKO_STATIONS
+    # 新栃木駅上りから開いた列車は、東武日光線の区間を走る場合、
+    # 東武日光線の路線名・オレンジ色で表示する。
+    # 東武宇都宮線内だけで完結する列車は、従来どおり宇都宮線表示を維持する。
+    has_nikko_section = any(
+        station_name in NIKKO_STATIONS
+        and station_name not in UTSUNOMIYA_TOHBU_STATIONS
+        for station_name in combined_stops
     )
-    if is_nikko_to_utsunomiya and back_station == "新栃木":
+    is_nikko_route_train = (
+        line_id == "tobu_nikko"
+        or has_nikko_section
+    )
+    if back_station == "新栃木" and is_nikko_route_train:
         display_line_id = "tobu_nikko"
 
     # 特急は列車名の前に「特急」を付けて表示する。
