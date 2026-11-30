@@ -57568,7 +57568,7 @@
           "cars": "4両",
           "direction": "下り",
           "origin": "南栗橋",
-          "destination": "東武日光",
+          "destination": "新栃木",
           "note": "",
           "stops": {
             "南栗橋": {
@@ -57772,6 +57772,2622 @@
           "excluded_dates": [],
           "train_name": "きぬがわ 3号",
           "through_service_id": "limited-きぬがわ 3号"
+        },
+        {
+          "train_number": "401N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "04:59"
+            },
+            "野州平川": {
+              "arrival": "05:02",
+              "departure": "05:02"
+            },
+            "野州大塚": {
+              "arrival": "05:04",
+              "departure": "05:05"
+            },
+            "壬生": {
+              "arrival": "05:09",
+              "departure": "05:09"
+            },
+            "国谷": {
+              "arrival": "05:13",
+              "departure": "05:14"
+            },
+            "おもちゃのまち": {
+              "arrival": "05:16",
+              "departure": "05:17"
+            },
+            "安塚": {
+              "arrival": "05:19",
+              "departure": "05:20"
+            },
+            "西川田": {
+              "arrival": "05:24",
+              "departure": "05:24"
+            },
+            "江曽島": {
+              "arrival": "05:27",
+              "departure": "05:27"
+            },
+            "南宇都宮": {
+              "arrival": "05:30",
+              "departure": "05:30"
+            },
+            "東武宇都宮": {
+              "arrival": "05:33",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "403N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "05:30"
+            },
+            "新栃木": {
+              "arrival": "05:33",
+              "departure": "05:35"
+            },
+            "野州平川": {
+              "arrival": "05:38",
+              "departure": "05:38"
+            },
+            "野州大塚": {
+              "arrival": "05:41",
+              "departure": "05:41"
+            },
+            "壬生": {
+              "arrival": "05:45",
+              "departure": "05:45"
+            },
+            "国谷": {
+              "arrival": "05:49",
+              "departure": "05:50"
+            },
+            "おもちゃのまち": {
+              "arrival": "05:53",
+              "departure": "05:54"
+            },
+            "安塚": {
+              "arrival": "05:56",
+              "departure": "05:57"
+            },
+            "西川田": {
+              "arrival": "06:01",
+              "departure": "06:01"
+            },
+            "江曽島": {
+              "arrival": "06:04",
+              "departure": "06:04"
+            },
+            "南宇都宮": {
+              "arrival": "06:07",
+              "departure": "06:08"
+            },
+            "東武宇都宮": {
+              "arrival": "06:11",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "405N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "05:57"
+            },
+            "野州平川": {
+              "arrival": "06:00",
+              "departure": "06:00"
+            },
+            "野州大塚": {
+              "arrival": "06:03",
+              "departure": "06:05"
+            },
+            "壬生": {
+              "arrival": "06:08",
+              "departure": "06:09"
+            },
+            "国谷": {
+              "arrival": "06:13",
+              "departure": "06:13"
+            },
+            "おもちゃのまち": {
+              "arrival": "06:16",
+              "departure": "06:16"
+            },
+            "安塚": {
+              "arrival": "06:19",
+              "departure": "06:19"
+            },
+            "西川田": {
+              "arrival": "06:23",
+              "departure": "06:23"
+            },
+            "江曽島": {
+              "arrival": "06:27",
+              "departure": "06:27"
+            },
+            "南宇都宮": {
+              "arrival": "06:30",
+              "departure": "06:30"
+            },
+            "東武宇都宮": {
+              "arrival": "06:33",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "407N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "06:17"
+            },
+            "野州平川": {
+              "arrival": "06:20",
+              "departure": "06:20"
+            },
+            "野州大塚": {
+              "arrival": "06:23",
+              "departure": "06:23"
+            },
+            "壬生": {
+              "arrival": "06:27",
+              "departure": "06:29"
+            },
+            "国谷": {
+              "arrival": "06:33",
+              "departure": "06:34"
+            },
+            "おもちゃのまち": {
+              "arrival": "06:37",
+              "departure": "06:37"
+            },
+            "安塚": {
+              "arrival": "06:40",
+              "departure": "06:40"
+            },
+            "西川田": {
+              "arrival": "06:44",
+              "departure": "06:46"
+            },
+            "江曽島": {
+              "arrival": "06:49",
+              "departure": "06:50"
+            },
+            "南宇都宮": {
+              "arrival": "06:52",
+              "departure": "06:53"
+            },
+            "東武宇都宮": {
+              "arrival": "06:56",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "409N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "06:36"
+            },
+            "新栃木": {
+              "arrival": "06:39",
+              "departure": "06:40"
+            },
+            "野州平川": {
+              "arrival": "06:43",
+              "departure": "06:43"
+            },
+            "野州大塚": {
+              "arrival": "06:46",
+              "departure": "06:48"
+            },
+            "壬生": {
+              "arrival": "06:51",
+              "departure": "06:52"
+            },
+            "国谷": {
+              "arrival": "06:56",
+              "departure": "06:57"
+            },
+            "おもちゃのまち": {
+              "arrival": "06:59",
+              "departure": "07:00"
+            },
+            "安塚": {
+              "arrival": "07:02",
+              "departure": "07:03"
+            },
+            "西川田": {
+              "arrival": "07:06",
+              "departure": "07:07"
+            },
+            "江曽島": {
+              "arrival": "07:10",
+              "departure": "07:10"
+            },
+            "南宇都宮": {
+              "arrival": "07:13",
+              "departure": "07:13"
+            },
+            "東武宇都宮": {
+              "arrival": "07:16",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "411N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "06:54"
+            },
+            "新栃木": {
+              "arrival": "06:57",
+              "departure": "06:58"
+            },
+            "野州平川": {
+              "arrival": "07:01",
+              "departure": "07:02"
+            },
+            "野州大塚": {
+              "arrival": "07:05",
+              "departure": "07:05"
+            },
+            "壬生": {
+              "arrival": "07:09",
+              "departure": "07:09"
+            },
+            "国谷": {
+              "arrival": "07:13",
+              "departure": "07:14"
+            },
+            "おもちゃのまち": {
+              "arrival": "07:17",
+              "departure": "07:19"
+            },
+            "安塚": {
+              "arrival": "07:22",
+              "departure": "07:22"
+            },
+            "西川田": {
+              "arrival": "07:26",
+              "departure": "07:27"
+            },
+            "江曽島": {
+              "arrival": "07:29",
+              "departure": "07:30"
+            },
+            "南宇都宮": {
+              "arrival": "07:32",
+              "departure": "07:33"
+            },
+            "東武宇都宮": {
+              "arrival": "07:36",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "413N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "07:16"
+            },
+            "野州平川": {
+              "arrival": "07:19",
+              "departure": "07:20"
+            },
+            "野州大塚": {
+              "arrival": "07:22",
+              "departure": "07:22"
+            },
+            "壬生": {
+              "arrival": "07:27",
+              "departure": "07:27"
+            },
+            "国谷": {
+              "arrival": "07:31",
+              "departure": "07:32"
+            },
+            "おもちゃのまち": {
+              "arrival": "07:34",
+              "departure": "07:35"
+            },
+            "安塚": {
+              "arrival": "07:37",
+              "departure": "07:38"
+            },
+            "西川田": {
+              "arrival": "07:42",
+              "departure": "07:42"
+            },
+            "江曽島": {
+              "arrival": "07:45",
+              "departure": "07:47"
+            },
+            "南宇都宮": {
+              "arrival": "07:49",
+              "departure": "07:50"
+            },
+            "東武宇都宮": {
+              "arrival": "07:53",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "415N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "07:24"
+            },
+            "新栃木": {
+              "arrival": "07:27",
+              "departure": "07:39"
+            },
+            "野州平川": {
+              "arrival": "07:42",
+              "departure": "07:42"
+            },
+            "野州大塚": {
+              "arrival": "07:45",
+              "departure": "07:45"
+            },
+            "壬生": {
+              "arrival": "07:49",
+              "departure": "07:49"
+            },
+            "国谷": {
+              "arrival": "07:53",
+              "departure": "07:54"
+            },
+            "おもちゃのまち": {
+              "arrival": "07:57",
+              "departure": "07:57"
+            },
+            "安塚": {
+              "arrival": "08:00",
+              "departure": "08:00"
+            },
+            "西川田": {
+              "arrival": "08:04",
+              "departure": "08:05"
+            },
+            "江曽島": {
+              "arrival": "08:07",
+              "departure": "08:08"
+            },
+            "南宇都宮": {
+              "arrival": "08:10",
+              "departure": "08:11"
+            },
+            "東武宇都宮": {
+              "arrival": "08:14",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "417N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "07:48"
+            },
+            "新栃木": {
+              "arrival": "07:51",
+              "departure": "07:52"
+            },
+            "野州平川": {
+              "arrival": "07:56",
+              "departure": "07:56"
+            },
+            "野州大塚": {
+              "arrival": "07:59",
+              "departure": "07:59"
+            },
+            "壬生": {
+              "arrival": "08:03",
+              "departure": "08:04"
+            },
+            "国谷": {
+              "arrival": "08:08",
+              "departure": "08:09"
+            },
+            "おもちゃのまち": {
+              "arrival": "08:11",
+              "departure": "08:12"
+            },
+            "安塚": {
+              "arrival": "08:15",
+              "departure": "08:15"
+            },
+            "西川田": {
+              "arrival": "08:19",
+              "departure": "08:20"
+            },
+            "江曽島": {
+              "arrival": "08:23",
+              "departure": "08:24"
+            },
+            "南宇都宮": {
+              "arrival": "08:27",
+              "departure": "08:27"
+            },
+            "東武宇都宮": {
+              "arrival": "08:30",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "419N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "08:02"
+            },
+            "新栃木": {
+              "arrival": "08:05",
+              "departure": "08:06"
+            },
+            "野州平川": {
+              "arrival": "08:10",
+              "departure": "08:11"
+            },
+            "野州大塚": {
+              "arrival": "08:14",
+              "departure": "08:14"
+            },
+            "壬生": {
+              "arrival": "08:18",
+              "departure": "08:18"
+            },
+            "国谷": {
+              "arrival": "08:23",
+              "departure": "08:23"
+            },
+            "おもちゃのまち": {
+              "arrival": "08:26",
+              "departure": "08:26"
+            },
+            "安塚": {
+              "arrival": "08:29",
+              "departure": "08:31"
+            },
+            "西川田": {
+              "arrival": "08:35",
+              "departure": "08:35"
+            },
+            "江曽島": {
+              "arrival": "08:39",
+              "departure": "08:41"
+            },
+            "南宇都宮": {
+              "arrival": "08:44",
+              "departure": "08:44"
+            },
+            "東武宇都宮": {
+              "arrival": "08:47",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "421N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "08:19"
+            },
+            "新栃木": {
+              "arrival": "08:22",
+              "departure": "08:23"
+            },
+            "野州平川": {
+              "arrival": "08:26",
+              "departure": "08:26"
+            },
+            "野州大塚": {
+              "arrival": "08:29",
+              "departure": "08:30"
+            },
+            "壬生": {
+              "arrival": "08:34",
+              "departure": "08:35"
+            },
+            "国谷": {
+              "arrival": "08:39",
+              "departure": "08:39"
+            },
+            "おもちゃのまち": {
+              "arrival": "08:42",
+              "departure": "08:42"
+            },
+            "安塚": {
+              "arrival": "08:45",
+              "departure": "08:48"
+            },
+            "西川田": {
+              "arrival": "08:52",
+              "departure": "08:52"
+            },
+            "江曽島": {
+              "arrival": "08:56",
+              "departure": "08:58"
+            },
+            "南宇都宮": {
+              "arrival": "09:01",
+              "departure": "09:01"
+            },
+            "東武宇都宮": {
+              "arrival": "09:04",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "423N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "08:50"
+            },
+            "新栃木": {
+              "arrival": "08:53",
+              "departure": "08:54"
+            },
+            "野州平川": {
+              "arrival": "08:57",
+              "departure": "08:58"
+            },
+            "野州大塚": {
+              "arrival": "09:01",
+              "departure": "09:02"
+            },
+            "壬生": {
+              "arrival": "09:06",
+              "departure": "09:06"
+            },
+            "国谷": {
+              "arrival": "09:11",
+              "departure": "09:11"
+            },
+            "おもちゃのまち": {
+              "arrival": "09:14",
+              "departure": "09:14"
+            },
+            "安塚": {
+              "arrival": "09:17",
+              "departure": "09:17"
+            },
+            "西川田": {
+              "arrival": "09:21",
+              "departure": "09:22"
+            },
+            "江曽島": {
+              "arrival": "09:24",
+              "departure": "09:25"
+            },
+            "南宇都宮": {
+              "arrival": "09:27",
+              "departure": "09:28"
+            },
+            "東武宇都宮": {
+              "arrival": "09:31",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "425N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "09:33"
+            },
+            "新栃木": {
+              "arrival": "09:37",
+              "departure": "09:38"
+            },
+            "野州平川": {
+              "arrival": "09:41",
+              "departure": "09:41"
+            },
+            "野州大塚": {
+              "arrival": "09:44",
+              "departure": "09:45"
+            },
+            "壬生": {
+              "arrival": "09:49",
+              "departure": "09:49"
+            },
+            "国谷": {
+              "arrival": "09:53",
+              "departure": "09:53"
+            },
+            "おもちゃのまち": {
+              "arrival": "09:56",
+              "departure": "09:56"
+            },
+            "安塚": {
+              "arrival": "09:59",
+              "departure": "09:59"
+            },
+            "西川田": {
+              "arrival": "10:03",
+              "departure": "10:04"
+            },
+            "江曽島": {
+              "arrival": "10:06",
+              "departure": "10:07"
+            },
+            "南宇都宮": {
+              "arrival": "10:09",
+              "departure": "10:10"
+            },
+            "東武宇都宮": {
+              "arrival": "10:13",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "427N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "09:57"
+            },
+            "野州平川": {
+              "arrival": "10:00",
+              "departure": "10:00"
+            },
+            "野州大塚": {
+              "arrival": "10:03",
+              "departure": "10:03"
+            },
+            "壬生": {
+              "arrival": "10:07",
+              "departure": "10:08"
+            },
+            "国谷": {
+              "arrival": "10:13",
+              "departure": "10:13"
+            },
+            "おもちゃのまち": {
+              "arrival": "10:16",
+              "departure": "10:16"
+            },
+            "安塚": {
+              "arrival": "10:19",
+              "departure": "10:19"
+            },
+            "西川田": {
+              "arrival": "10:23",
+              "departure": "10:24"
+            },
+            "江曽島": {
+              "arrival": "10:27",
+              "departure": "10:27"
+            },
+            "南宇都宮": {
+              "arrival": "10:30",
+              "departure": "10:30"
+            },
+            "東武宇都宮": {
+              "arrival": "10:33",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "429N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "10:17"
+            },
+            "新栃木": {
+              "arrival": "10:20",
+              "departure": "10:21"
+            },
+            "野州平川": {
+              "arrival": "10:25",
+              "departure": "10:25"
+            },
+            "野州大塚": {
+              "arrival": "10:27",
+              "departure": "10:28"
+            },
+            "壬生": {
+              "arrival": "10:32",
+              "departure": "10:32"
+            },
+            "国谷": {
+              "arrival": "10:36",
+              "departure": "10:36"
+            },
+            "おもちゃのまち": {
+              "arrival": "10:39",
+              "departure": "10:39"
+            },
+            "安塚": {
+              "arrival": "10:42",
+              "departure": "10:42"
+            },
+            "西川田": {
+              "arrival": "10:46",
+              "departure": "10:47"
+            },
+            "江曽島": {
+              "arrival": "10:49",
+              "departure": "10:50"
+            },
+            "南宇都宮": {
+              "arrival": "10:53",
+              "departure": "10:53"
+            },
+            "東武宇都宮": {
+              "arrival": "10:56",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "431N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "11:02"
+            },
+            "野州平川": {
+              "arrival": "11:05",
+              "departure": "11:05"
+            },
+            "野州大塚": {
+              "arrival": "11:08",
+              "departure": "11:08"
+            },
+            "壬生": {
+              "arrival": "11:12",
+              "departure": "11:13"
+            },
+            "国谷": {
+              "arrival": "11:17",
+              "departure": "11:17"
+            },
+            "おもちゃのまち": {
+              "arrival": "11:20",
+              "departure": "11:20"
+            },
+            "安塚": {
+              "arrival": "11:23",
+              "departure": "11:23"
+            },
+            "西川田": {
+              "arrival": "11:27",
+              "departure": "11:28"
+            },
+            "江曽島": {
+              "arrival": "11:31",
+              "departure": "11:32"
+            },
+            "南宇都宮": {
+              "arrival": "11:34",
+              "departure": "11:35"
+            },
+            "東武宇都宮": {
+              "arrival": "11:38",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "433N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "11:22"
+            },
+            "新栃木": {
+              "arrival": "11:25",
+              "departure": "11:26"
+            },
+            "野州平川": {
+              "arrival": "11:29",
+              "departure": "11:29"
+            },
+            "野州大塚": {
+              "arrival": "11:32",
+              "departure": "11:32"
+            },
+            "壬生": {
+              "arrival": "11:36",
+              "departure": "11:36"
+            },
+            "国谷": {
+              "arrival": "11:41",
+              "departure": "11:41"
+            },
+            "おもちゃのまち": {
+              "arrival": "11:44",
+              "departure": "11:44"
+            },
+            "安塚": {
+              "arrival": "11:47",
+              "departure": "11:47"
+            },
+            "西川田": {
+              "arrival": "11:51",
+              "departure": "11:52"
+            },
+            "江曽島": {
+              "arrival": "11:55",
+              "departure": "11:56"
+            },
+            "南宇都宮": {
+              "arrival": "11:58",
+              "departure": "11:59"
+            },
+            "東武宇都宮": {
+              "arrival": "12:02",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "435N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "11:52"
+            },
+            "新栃木": {
+              "arrival": "11:55",
+              "departure": "11:57"
+            },
+            "野州平川": {
+              "arrival": "12:00",
+              "departure": "12:00"
+            },
+            "野州大塚": {
+              "arrival": "12:03",
+              "departure": "12:03"
+            },
+            "壬生": {
+              "arrival": "12:07",
+              "departure": "12:07"
+            },
+            "国谷": {
+              "arrival": "12:12",
+              "departure": "12:12"
+            },
+            "おもちゃのまち": {
+              "arrival": "12:15",
+              "departure": "12:15"
+            },
+            "安塚": {
+              "arrival": "12:18",
+              "departure": "12:18"
+            },
+            "西川田": {
+              "arrival": "12:22",
+              "departure": "12:22"
+            },
+            "江曽島": {
+              "arrival": "12:26",
+              "departure": "12:26"
+            },
+            "南宇都宮": {
+              "arrival": "12:29",
+              "departure": "12:29"
+            },
+            "東武宇都宮": {
+              "arrival": "12:32",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "437N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "12:20"
+            },
+            "野州平川": {
+              "arrival": "12:23",
+              "departure": "12:24"
+            },
+            "野州大塚": {
+              "arrival": "12:26",
+              "departure": "12:27"
+            },
+            "壬生": {
+              "arrival": "12:30",
+              "departure": "12:31"
+            },
+            "国谷": {
+              "arrival": "12:35",
+              "departure": "12:35"
+            },
+            "おもちゃのまち": {
+              "arrival": "12:38",
+              "departure": "12:39"
+            },
+            "安塚": {
+              "arrival": "12:42",
+              "departure": "12:42"
+            },
+            "西川田": {
+              "arrival": "12:46",
+              "departure": "12:46"
+            },
+            "江曽島": {
+              "arrival": "12:49",
+              "departure": "12:50"
+            },
+            "南宇都宮": {
+              "arrival": "12:53",
+              "departure": "12:53"
+            },
+            "東武宇都宮": {
+              "arrival": "12:56",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "439N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "12:59"
+            },
+            "野州平川": {
+              "arrival": "13:02",
+              "departure": "13:03"
+            },
+            "野州大塚": {
+              "arrival": "13:05",
+              "departure": "13:06"
+            },
+            "壬生": {
+              "arrival": "13:10",
+              "departure": "13:12"
+            },
+            "国谷": {
+              "arrival": "13:16",
+              "departure": "13:17"
+            },
+            "おもちゃのまち": {
+              "arrival": "13:19",
+              "departure": "13:20"
+            },
+            "安塚": {
+              "arrival": "13:22",
+              "departure": "13:23"
+            },
+            "西川田": {
+              "arrival": "13:27",
+              "departure": "13:28"
+            },
+            "江曽島": {
+              "arrival": "13:31",
+              "departure": "13:32"
+            },
+            "南宇都宮": {
+              "arrival": "13:34",
+              "departure": "13:35"
+            },
+            "東武宇都宮": {
+              "arrival": "13:38",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "441N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "13:14"
+            },
+            "新栃木": {
+              "arrival": "13:17",
+              "departure": "13:19"
+            },
+            "野州平川": {
+              "arrival": "13:22",
+              "departure": "13:23"
+            },
+            "野州大塚": {
+              "arrival": "13:25",
+              "departure": "13:26"
+            },
+            "壬生": {
+              "arrival": "13:29",
+              "departure": "13:30"
+            },
+            "国谷": {
+              "arrival": "13:34",
+              "departure": "13:34"
+            },
+            "おもちゃのまち": {
+              "arrival": "13:37",
+              "departure": "13:39"
+            },
+            "安塚": {
+              "arrival": "13:42",
+              "departure": "13:42"
+            },
+            "西川田": {
+              "arrival": "13:46",
+              "departure": "13:46"
+            },
+            "江曽島": {
+              "arrival": "13:49",
+              "departure": "13:50"
+            },
+            "南宇都宮": {
+              "arrival": "13:53",
+              "departure": "13:53"
+            },
+            "東武宇都宮": {
+              "arrival": "13:56",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "443N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "13:48"
+            },
+            "野州平川": {
+              "arrival": "13:51",
+              "departure": "13:52"
+            },
+            "野州大塚": {
+              "arrival": "13:54",
+              "departure": "13:55"
+            },
+            "壬生": {
+              "arrival": "13:58",
+              "departure": "13:59"
+            },
+            "国谷": {
+              "arrival": "14:03",
+              "departure": "14:03"
+            },
+            "おもちゃのまち": {
+              "arrival": "14:06",
+              "departure": "14:09"
+            },
+            "安塚": {
+              "arrival": "14:12",
+              "departure": "14:12"
+            },
+            "西川田": {
+              "arrival": "14:16",
+              "departure": "14:16"
+            },
+            "江曽島": {
+              "arrival": "14:19",
+              "departure": "14:20"
+            },
+            "南宇都宮": {
+              "arrival": "14:23",
+              "departure": "14:23"
+            },
+            "東武宇都宮": {
+              "arrival": "14:26",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "445N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "14:16"
+            },
+            "新栃木": {
+              "arrival": "14:19",
+              "departure": "14:20"
+            },
+            "野州平川": {
+              "arrival": "14:24",
+              "departure": "14:24"
+            },
+            "野州大塚": {
+              "arrival": "14:27",
+              "departure": "14:27"
+            },
+            "壬生": {
+              "arrival": "14:31",
+              "departure": "14:31"
+            },
+            "国谷": {
+              "arrival": "14:35",
+              "departure": "14:36"
+            },
+            "おもちゃのまち": {
+              "arrival": "14:38",
+              "departure": "14:39"
+            },
+            "安塚": {
+              "arrival": "14:42",
+              "departure": "14:42"
+            },
+            "西川田": {
+              "arrival": "14:46",
+              "departure": "14:46"
+            },
+            "江曽島": {
+              "arrival": "14:49",
+              "departure": "14:50"
+            },
+            "南宇都宮": {
+              "arrival": "14:53",
+              "departure": "14:53"
+            },
+            "東武宇都宮": {
+              "arrival": "14:56",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "447N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "14:49"
+            },
+            "野州平川": {
+              "arrival": "14:52",
+              "departure": "14:53"
+            },
+            "野州大塚": {
+              "arrival": "14:55",
+              "departure": "14:56"
+            },
+            "壬生": {
+              "arrival": "14:59",
+              "departure": "15:00"
+            },
+            "国谷": {
+              "arrival": "15:04",
+              "departure": "15:04"
+            },
+            "おもちゃのまち": {
+              "arrival": "15:07",
+              "departure": "15:08"
+            },
+            "安塚": {
+              "arrival": "15:10",
+              "departure": "15:11"
+            },
+            "西川田": {
+              "arrival": "15:15",
+              "departure": "15:18"
+            },
+            "江曽島": {
+              "arrival": "15:21",
+              "departure": "15:21"
+            },
+            "南宇都宮": {
+              "arrival": "15:24",
+              "departure": "15:24"
+            },
+            "東武宇都宮": {
+              "arrival": "15:27",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "449N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "15:14"
+            },
+            "新栃木": {
+              "arrival": "15:17",
+              "departure": "15:19"
+            },
+            "野州平川": {
+              "arrival": "15:22",
+              "departure": "15:23"
+            },
+            "野州大塚": {
+              "arrival": "15:25",
+              "departure": "15:26"
+            },
+            "壬生": {
+              "arrival": "15:30",
+              "departure": "15:32"
+            },
+            "国谷": {
+              "arrival": "15:36",
+              "departure": "15:37"
+            },
+            "おもちゃのまち": {
+              "arrival": "15:39",
+              "departure": "15:40"
+            },
+            "安塚": {
+              "arrival": "15:42",
+              "departure": "15:43"
+            },
+            "西川田": {
+              "arrival": "15:47",
+              "departure": "15:47"
+            },
+            "江曽島": {
+              "arrival": "15:50",
+              "departure": "15:51"
+            },
+            "南宇都宮": {
+              "arrival": "15:53",
+              "departure": "15:54"
+            },
+            "東武宇都宮": {
+              "arrival": "15:57",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "451N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "15:40"
+            },
+            "新栃木": {
+              "arrival": "15:43",
+              "departure": "15:44"
+            },
+            "野州平川": {
+              "arrival": "15:47",
+              "departure": "15:48"
+            },
+            "野州大塚": {
+              "arrival": "15:50",
+              "departure": "15:51"
+            },
+            "壬生": {
+              "arrival": "15:54",
+              "departure": "15:55"
+            },
+            "国谷": {
+              "arrival": "15:59",
+              "departure": "16:00"
+            },
+            "おもちゃのまち": {
+              "arrival": "16:02",
+              "departure": "16:03"
+            },
+            "安塚": {
+              "arrival": "16:05",
+              "departure": "16:06"
+            },
+            "西川田": {
+              "arrival": "16:10",
+              "departure": "16:10"
+            },
+            "江曽島": {
+              "arrival": "16:13",
+              "departure": "16:14"
+            },
+            "南宇都宮": {
+              "arrival": "16:16",
+              "departure": "16:17"
+            },
+            "東武宇都宮": {
+              "arrival": "16:20",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "453N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "16:01"
+            },
+            "野州平川": {
+              "arrival": "16:04",
+              "departure": "16:05"
+            },
+            "野州大塚": {
+              "arrival": "16:07",
+              "departure": "16:08"
+            },
+            "壬生": {
+              "arrival": "16:12",
+              "departure": "16:12"
+            },
+            "国谷": {
+              "arrival": "16:16",
+              "departure": "16:16"
+            },
+            "おもちゃのまち": {
+              "arrival": "16:19",
+              "departure": "16:19"
+            },
+            "安塚": {
+              "arrival": "16:22",
+              "departure": "16:22"
+            },
+            "西川田": {
+              "arrival": "16:26",
+              "departure": "16:27"
+            },
+            "江曽島": {
+              "arrival": "16:30",
+              "departure": "16:31"
+            },
+            "南宇都宮": {
+              "arrival": "16:34",
+              "departure": "16:34"
+            },
+            "東武宇都宮": {
+              "arrival": "16:37",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "455N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "16:15"
+            },
+            "新栃木": {
+              "arrival": "16:18",
+              "departure": "16:22"
+            },
+            "野州平川": {
+              "arrival": "16:25",
+              "departure": "16:25"
+            },
+            "野州大塚": {
+              "arrival": "16:28",
+              "departure": "16:29"
+            },
+            "壬生": {
+              "arrival": "16:33",
+              "departure": "16:34"
+            },
+            "国谷": {
+              "arrival": "16:37",
+              "departure": "16:38"
+            },
+            "おもちゃのまち": {
+              "arrival": "16:41",
+              "departure": "16:41"
+            },
+            "安塚": {
+              "arrival": "16:44",
+              "departure": "16:44"
+            },
+            "西川田": {
+              "arrival": "16:48",
+              "departure": "16:49"
+            },
+            "江曽島": {
+              "arrival": "16:52",
+              "departure": "16:53"
+            },
+            "南宇都宮": {
+              "arrival": "16:55",
+              "departure": "16:56"
+            },
+            "東武宇都宮": {
+              "arrival": "16:59",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "457N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "16:46"
+            },
+            "野州平川": {
+              "arrival": "16:49",
+              "departure": "16:49"
+            },
+            "野州大塚": {
+              "arrival": "16:52",
+              "departure": "16:53"
+            },
+            "壬生": {
+              "arrival": "16:56",
+              "departure": "16:57"
+            },
+            "国谷": {
+              "arrival": "17:01",
+              "departure": "17:01"
+            },
+            "おもちゃのまち": {
+              "arrival": "17:04",
+              "departure": "17:04"
+            },
+            "安塚": {
+              "arrival": "17:07",
+              "departure": "17:07"
+            },
+            "西川田": {
+              "arrival": "17:11",
+              "departure": "17:12"
+            },
+            "江曽島": {
+              "arrival": "17:14",
+              "departure": "17:15"
+            },
+            "南宇都宮": {
+              "arrival": "17:17",
+              "departure": "17:18"
+            },
+            "東武宇都宮": {
+              "arrival": "17:21",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "459N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "16:59"
+            },
+            "新栃木": {
+              "arrival": "17:02",
+              "departure": "17:04"
+            },
+            "野州平川": {
+              "arrival": "17:07",
+              "departure": "17:07"
+            },
+            "野州大塚": {
+              "arrival": "17:10",
+              "departure": "17:10"
+            },
+            "壬生": {
+              "arrival": "17:14",
+              "departure": "17:17"
+            },
+            "国谷": {
+              "arrival": "17:21",
+              "departure": "17:21"
+            },
+            "おもちゃのまち": {
+              "arrival": "17:24",
+              "departure": "17:25"
+            },
+            "安塚": {
+              "arrival": "17:27",
+              "departure": "17:28"
+            },
+            "西川田": {
+              "arrival": "17:32",
+              "departure": "17:34"
+            },
+            "江曽島": {
+              "arrival": "17:37",
+              "departure": "17:37"
+            },
+            "南宇都宮": {
+              "arrival": "17:40",
+              "departure": "17:40"
+            },
+            "東武宇都宮": {
+              "arrival": "17:43",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "461N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "17:29"
+            },
+            "野州平川": {
+              "arrival": "17:32",
+              "departure": "17:32"
+            },
+            "野州大塚": {
+              "arrival": "17:35",
+              "departure": "17:36"
+            },
+            "壬生": {
+              "arrival": "17:39",
+              "departure": "17:40"
+            },
+            "国谷": {
+              "arrival": "17:44",
+              "departure": "17:45"
+            },
+            "おもちゃのまち": {
+              "arrival": "17:47",
+              "departure": "17:48"
+            },
+            "安塚": {
+              "arrival": "17:50",
+              "departure": "17:51"
+            },
+            "西川田": {
+              "arrival": "17:55",
+              "departure": "17:56"
+            },
+            "江曽島": {
+              "arrival": "17:59",
+              "departure": "18:00"
+            },
+            "南宇都宮": {
+              "arrival": "18:02",
+              "departure": "18:03"
+            },
+            "東武宇都宮": {
+              "arrival": "18:06",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "463N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "17:50"
+            },
+            "野州平川": {
+              "arrival": "17:53",
+              "departure": "17:55"
+            },
+            "野州大塚": {
+              "arrival": "17:58",
+              "departure": "17:58"
+            },
+            "壬生": {
+              "arrival": "18:02",
+              "departure": "18:02"
+            },
+            "国谷": {
+              "arrival": "18:07",
+              "departure": "18:07"
+            },
+            "おもちゃのまち": {
+              "arrival": "18:10",
+              "departure": "18:10"
+            },
+            "安塚": {
+              "arrival": "18:13",
+              "departure": "18:13"
+            },
+            "西川田": {
+              "arrival": "18:17",
+              "departure": "18:19"
+            },
+            "江曽島": {
+              "arrival": "18:22",
+              "departure": "18:22"
+            },
+            "南宇都宮": {
+              "arrival": "18:25",
+              "departure": "18:25"
+            },
+            "東武宇都宮": {
+              "arrival": "18:28",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "465N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "18:05"
+            },
+            "新栃木": {
+              "arrival": "18:09",
+              "departure": "18:10"
+            },
+            "野州平川": {
+              "arrival": "18:13",
+              "departure": "18:13"
+            },
+            "野州大塚": {
+              "arrival": "18:16",
+              "departure": "18:16"
+            },
+            "壬生": {
+              "arrival": "18:20",
+              "departure": "18:21"
+            },
+            "国谷": {
+              "arrival": "18:24",
+              "departure": "18:25"
+            },
+            "おもちゃのまち": {
+              "arrival": "18:27",
+              "departure": "18:28"
+            },
+            "安塚": {
+              "arrival": "18:30",
+              "departure": "18:31"
+            },
+            "西川田": {
+              "arrival": "18:35",
+              "departure": "18:35"
+            },
+            "江曽島": {
+              "arrival": "18:38",
+              "departure": "18:39"
+            },
+            "南宇都宮": {
+              "arrival": "18:42",
+              "departure": "18:42"
+            },
+            "東武宇都宮": {
+              "arrival": "18:45",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "467N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "18:30"
+            },
+            "野州平川": {
+              "arrival": "18:33",
+              "departure": "18:34"
+            },
+            "野州大塚": {
+              "arrival": "18:36",
+              "departure": "18:38"
+            },
+            "壬生": {
+              "arrival": "18:42",
+              "departure": "18:42"
+            },
+            "国谷": {
+              "arrival": "18:46",
+              "departure": "18:46"
+            },
+            "おもちゃのまち": {
+              "arrival": "18:49",
+              "departure": "18:50"
+            },
+            "安塚": {
+              "arrival": "18:52",
+              "departure": "18:53"
+            },
+            "西川田": {
+              "arrival": "18:57",
+              "departure": "18:57"
+            },
+            "江曽島": {
+              "arrival": "19:00",
+              "departure": "19:00"
+            },
+            "南宇都宮": {
+              "arrival": "19:03",
+              "departure": "19:03"
+            },
+            "東武宇都宮": {
+              "arrival": "19:06",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "469N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "18:47"
+            },
+            "新栃木": {
+              "arrival": "18:50",
+              "departure": "18:51"
+            },
+            "野州平川": {
+              "arrival": "18:54",
+              "departure": "18:55"
+            },
+            "野州大塚": {
+              "arrival": "18:58",
+              "departure": "19:00"
+            },
+            "壬生": {
+              "arrival": "19:04",
+              "departure": "19:04"
+            },
+            "国谷": {
+              "arrival": "19:08",
+              "departure": "19:09"
+            },
+            "おもちゃのまち": {
+              "arrival": "19:11",
+              "departure": "19:12"
+            },
+            "安塚": {
+              "arrival": "19:14",
+              "departure": "19:15"
+            },
+            "西川田": {
+              "arrival": "19:19",
+              "departure": "19:20"
+            },
+            "江曽島": {
+              "arrival": "19:23",
+              "departure": "19:24"
+            },
+            "南宇都宮": {
+              "arrival": "19:26",
+              "departure": "19:27"
+            },
+            "東武宇都宮": {
+              "arrival": "19:30",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "471N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "19:16"
+            },
+            "新栃木": {
+              "arrival": "19:19",
+              "departure": "19:20"
+            },
+            "野州平川": {
+              "arrival": "19:23",
+              "departure": "19:25"
+            },
+            "野州大塚": {
+              "arrival": "19:28",
+              "departure": "19:28"
+            },
+            "壬生": {
+              "arrival": "19:32",
+              "departure": "19:34"
+            },
+            "国谷": {
+              "arrival": "19:38",
+              "departure": "19:39"
+            },
+            "おもちゃのまち": {
+              "arrival": "19:41",
+              "departure": "19:42"
+            },
+            "安塚": {
+              "arrival": "19:45",
+              "departure": "19:47"
+            },
+            "西川田": {
+              "arrival": "19:51",
+              "departure": "19:51"
+            },
+            "江曽島": {
+              "arrival": "19:54",
+              "departure": "19:54"
+            },
+            "南宇都宮": {
+              "arrival": "19:57",
+              "departure": "19:57"
+            },
+            "東武宇都宮": {
+              "arrival": "20:00",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "473N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "19:45"
+            },
+            "野州平川": {
+              "arrival": "19:48",
+              "departure": "19:49"
+            },
+            "野州大塚": {
+              "arrival": "19:51",
+              "departure": "19:52"
+            },
+            "壬生": {
+              "arrival": "19:56",
+              "departure": "19:57"
+            },
+            "国谷": {
+              "arrival": "20:01",
+              "departure": "20:01"
+            },
+            "おもちゃのまち": {
+              "arrival": "20:04",
+              "departure": "20:04"
+            },
+            "安塚": {
+              "arrival": "20:07",
+              "departure": "20:07"
+            },
+            "西川田": {
+              "arrival": "20:11",
+              "departure": "20:12"
+            },
+            "江曽島": {
+              "arrival": "20:15",
+              "departure": "20:15"
+            },
+            "南宇都宮": {
+              "arrival": "20:18",
+              "departure": "20:18"
+            },
+            "東武宇都宮": {
+              "arrival": "20:21",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "475N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "19:49"
+            },
+            "新栃木": {
+              "arrival": "19:52",
+              "departure": "20:01"
+            },
+            "野州平川": {
+              "arrival": "20:05",
+              "departure": "20:05"
+            },
+            "野州大塚": {
+              "arrival": "20:08",
+              "departure": "20:08"
+            },
+            "壬生": {
+              "arrival": "20:12",
+              "departure": "20:12"
+            },
+            "国谷": {
+              "arrival": "20:16",
+              "departure": "20:17"
+            },
+            "おもちゃのまち": {
+              "arrival": "20:19",
+              "departure": "20:20"
+            },
+            "安塚": {
+              "arrival": "20:23",
+              "departure": "20:23"
+            },
+            "西川田": {
+              "arrival": "20:27",
+              "departure": "20:27"
+            },
+            "江曽島": {
+              "arrival": "20:30",
+              "departure": "20:31"
+            },
+            "南宇都宮": {
+              "arrival": "20:33",
+              "departure": "20:34"
+            },
+            "東武宇都宮": {
+              "arrival": "20:37",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "477N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "20:23"
+            },
+            "野州平川": {
+              "arrival": "20:26",
+              "departure": "20:27"
+            },
+            "野州大塚": {
+              "arrival": "20:29",
+              "departure": "20:30"
+            },
+            "壬生": {
+              "arrival": "20:34",
+              "departure": "20:34"
+            },
+            "国谷": {
+              "arrival": "20:38",
+              "departure": "20:39"
+            },
+            "おもちゃのまち": {
+              "arrival": "20:41",
+              "departure": "20:42"
+            },
+            "安塚": {
+              "arrival": "20:44",
+              "departure": "20:45"
+            },
+            "西川田": {
+              "arrival": "20:48",
+              "departure": "20:49"
+            },
+            "江曽島": {
+              "arrival": "20:52",
+              "departure": "20:52"
+            },
+            "南宇都宮": {
+              "arrival": "20:55",
+              "departure": "20:55"
+            },
+            "東武宇都宮": {
+              "arrival": "20:58",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "479N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "新栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "新栃木": {
+              "arrival": null,
+              "departure": "20:54"
+            },
+            "野州平川": {
+              "arrival": "20:57",
+              "departure": "20:57"
+            },
+            "野州大塚": {
+              "arrival": "20:59",
+              "departure": "21:00"
+            },
+            "壬生": {
+              "arrival": "21:04",
+              "departure": "21:04"
+            },
+            "国谷": {
+              "arrival": "21:08",
+              "departure": "21:08"
+            },
+            "おもちゃのまち": {
+              "arrival": "21:11",
+              "departure": "21:11"
+            },
+            "安塚": {
+              "arrival": "21:14",
+              "departure": "21:16"
+            },
+            "西川田": {
+              "arrival": "21:20",
+              "departure": "21:20"
+            },
+            "江曽島": {
+              "arrival": "21:23",
+              "departure": "21:23"
+            },
+            "南宇都宮": {
+              "arrival": "21:26",
+              "departure": "21:26"
+            },
+            "東武宇都宮": {
+              "arrival": "21:29",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "481N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "21:28"
+            },
+            "新栃木": {
+              "arrival": "21:31",
+              "departure": "21:32"
+            },
+            "野州平川": {
+              "arrival": "21:36",
+              "departure": "21:36"
+            },
+            "野州大塚": {
+              "arrival": "21:39",
+              "departure": "21:39"
+            },
+            "壬生": {
+              "arrival": "21:43",
+              "departure": "21:43"
+            },
+            "国谷": {
+              "arrival": "21:47",
+              "departure": "21:48"
+            },
+            "おもちゃのまち": {
+              "arrival": "21:50",
+              "departure": "21:51"
+            },
+            "安塚": {
+              "arrival": "21:53",
+              "departure": "21:54"
+            },
+            "西川田": {
+              "arrival": "21:57",
+              "departure": "21:58"
+            },
+            "江曽島": {
+              "arrival": "22:01",
+              "departure": "22:01"
+            },
+            "南宇都宮": {
+              "arrival": "22:04",
+              "departure": "22:04"
+            },
+            "東武宇都宮": {
+              "arrival": "22:07",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
+        },
+        {
+          "train_number": "483N",
+          "type": "普通",
+          "cars": "4両",
+          "direction": "下り",
+          "origin": "栃木",
+          "destination": "東武宇都宮",
+          "note": "",
+          "stops": {
+            "栃木": {
+              "arrival": null,
+              "departure": "22:17"
+            },
+            "新栃木": {
+              "arrival": "22:20",
+              "departure": "22:21"
+            },
+            "野州平川": {
+              "arrival": "22:24",
+              "departure": "22:24"
+            },
+            "野州大塚": {
+              "arrival": "22:27",
+              "departure": "22:27"
+            },
+            "壬生": {
+              "arrival": "22:31",
+              "departure": "22:31"
+            },
+            "国谷": {
+              "arrival": "22:36",
+              "departure": "22:36"
+            },
+            "おもちゃのまち": {
+              "arrival": "22:39",
+              "departure": "22:39"
+            },
+            "安塚": {
+              "arrival": "22:42",
+              "departure": "22:42"
+            },
+            "西川田": {
+              "arrival": "22:46",
+              "departure": "22:46"
+            },
+            "江曽島": {
+              "arrival": "22:49",
+              "departure": "22:50"
+            },
+            "南宇都宮": {
+              "arrival": "22:52",
+              "departure": "22:53"
+            },
+            "東武宇都宮": {
+              "arrival": "22:56",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": []
         }
       ]
     },
