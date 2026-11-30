@@ -46,7 +46,7 @@
         </div>
       {% endfor %}
       <input type="hidden" name="my_station" id="myStationValue" value="{{ my_station }}">
-      <p id="myStationUnavailable" class="setting-description" {% if my_route in station_options_by_route %}hidden{% endif %}>この路線ではMy駅を選択できません。</p>
+      <p id="myStationUnavailable" class="setting-description" {% if station_options_by_route.get(my_route) %}hidden{% endif %}>この路線ではMy駅を選択できません。</p>
     </div>
   </details>
 
@@ -108,7 +108,7 @@
       group.hidden = !active;
       if (active) activeGroup = group;
     });
-    const hasStations = !!activeGroup;
+    const hasStations = !!activeGroup && !!activeGroup.querySelector('input[type="radio"]');
     if (unavailable) unavailable.hidden = hasStations;
 
     // 路線変更後、その路線に存在しない駅が選択されていれば選択解除。
@@ -143,6 +143,7 @@
 </script>
 
 <style>
+[hidden] { display: none !important; }
   /* My駅の駅候補グループをレイアウト上フラットにし、「選択しない」も
      各駅と同じ選択肢サイズ・配置にする。 */
   #myStationOptions .my-station-route-options {
