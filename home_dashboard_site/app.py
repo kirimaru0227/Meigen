@@ -380,10 +380,11 @@ def save_special_schedule(data):
 
 ROUTE_OPTIONS = {
     "tohoku_shinkansen": "東北新幹線",
+    "ryomo": "両毛線",
     "utsunomiya": "JR宇都宮線",
     "ueno_tokyo": "上野東京ライン",
     "shonan_shinjuku": "湘南新宿ライン",
-    "ryomo": "両毛線",
+    "tobu_skytree": "東武スカイツリーライン",
     "tobu_nikko": "東武日光線",
     "tobu_utsunomiya": "東武宇都宮線",
     "tobu_isesaki": "東武伊勢崎線",
