@@ -143,6 +143,15 @@
 </script>
 
 <style>
+  /* My駅の駅候補グループをレイアウト上フラットにし、「選択しない」も
+     各駅と同じ選択肢サイズ・配置にする。 */
+  #myStationOptions .my-station-route-options {
+    display: contents;
+  }
+  #myStationOptions .my-station-route-options[hidden] {
+    display: none;
+  }
+
   /* 保存ボタンと管理者用ボタンを、常に同じ幅で横並びにする */
   .settings-form .settings-actions {
     display: flex !important;
