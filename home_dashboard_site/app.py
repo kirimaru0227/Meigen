@@ -1555,6 +1555,16 @@ def timetable_page():
             combined = []
             for section in sections:
                 combined.extend(section["trains"])
+            # 東武日光線・新栃木駅の下りには、東武日光線（南栗橋・栃木・新栃木始発）
+            # の東武宇都宮行列車を表示しない。上りや東武宇都宮線側の表示には影響させない。
+            if line_id == "tobu_nikko" and station == "新栃木" and direction == "下り":
+                combined = [
+                    item for item in combined
+                    if not (
+                        item.get("source_line_id") == "tobu_nikko"
+                        and str(item.get("destination", "")).strip() == "東武宇都宮"
+                    )
+                ]
             # 新栃木駅では宇都宮線側・日光線側の両方に同じ直通列車が登録されるため、
             # 同一列車番号・同一時刻の重複だけを除いて表示する。
             if (
