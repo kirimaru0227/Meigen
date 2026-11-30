@@ -1174,14 +1174,15 @@ TIMETABLE_LINE_CONFIG["tobu_utsunomiya"]["stations"].setdefault("国谷", {})["�
 }
 
 
-# 設定ページの「自分の駅」で選択できる駅。
-# 時刻表に登録されている駅名を路線横断で集め、重複は1つにまとめる。
-# 鬼怒川線は駅時刻表ページを設けていないため選択肢から除外する。
+# 設定ページのMy駅候補。My路線に対応する駅だけを表示する。
+# 駅時刻表ページがない鬼怒川線と、駅データのない東北新幹線は候補を持たない。
+MY_STATION_OPTIONS_BY_ROUTE = {
+    route_id: list(TIMETABLE_LINE_CONFIG[route_id].get("stations", {}).keys())
+    for route_id in ROUTE_OPTIONS
+    if route_id in TIMETABLE_LINE_CONFIG and route_id != "tobu_kinugawa"
+}
 MY_STATION_OPTIONS = list(dict.fromkeys(
-    station_name
-    for line_id, line_config in TIMETABLE_LINE_CONFIG.items()
-    if line_id != "tobu_kinugawa"
-    for station_name in line_config.get("stations", {}).keys()
+    station for stations in MY_STATION_OPTIONS_BY_ROUTE.values() for station in stations
 ))
 
 
@@ -2061,7 +2062,9 @@ def settings():
             appearance = "system"
         if calendar_layout not in ("scroll", "compact"):
             calendar_layout = "scroll"
-        if my_station not in MY_STATION_OPTIONS:
+        # My駅は、選択されたMy路線に所属する駅だけ保存する。
+        route_station_options = MY_STATION_OPTIONS_BY_ROUTE.get(my_route, [])
+        if my_station not in route_station_options:
             my_station = ""
 
         response = make_response(redirect(url_for("settings")))
@@ -2095,8 +2098,12 @@ def settings():
         route_options=ROUTE_OPTIONS,
         weather_place=selected_weather_place(),
         weather_options=WEATHER_OPTIONS,
-        my_station=request.cookies.get("myHomeStation", "") if request.cookies.get("myHomeStation", "") in MY_STATION_OPTIONS else "",
-        station_options=MY_STATION_OPTIONS,
+        my_station=(
+            request.cookies.get("myHomeStation", "")
+            if request.cookies.get("myHomeStation", "") in MY_STATION_OPTIONS_BY_ROUTE.get(selected_route(), [])
+            else ""
+        ),
+        station_options_by_route=MY_STATION_OPTIONS_BY_ROUTE,
         appearance=selected_appearance(),
         calendar_layout=request.cookies.get("myHomeCalendarLayout", "scroll")
             if request.cookies.get("myHomeCalendarLayout", "scroll") in ("scroll", "compact")
