@@ -48662,7 +48662,7 @@
         {
           "train_number": "101N",
           "type": "普通",
-          "cars": "",
+          "cars": "4両",
           "direction": "下り",
           "origin": "南栗橋",
           "destination": "新藤原",
@@ -50755,7 +50755,7 @@
         {
           "train_number": "103N",
           "type": "普通",
-          "cars": "",
+          "cars": "4両",
           "direction": "下り",
           "origin": "南栗橋",
           "destination": "新藤原",
@@ -60388,6 +60388,66 @@
           ],
           "operating_dates": [],
           "excluded_dates": []
+        },
+        {
+          "train_number": "316N",
+          "type": "普通",
+          "cars": "4両",
+          "note": "",
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "through_service_id": "tobu-nikko-kinugawa-316N",
+          "direction": "下り",
+          "origin": "下今市",
+          "destination": "東武日光",
+          "stops": {
+            "下今市": {
+              "arrival": "11:02",
+              "departure": "11:08"
+            },
+            "上今市": {
+              "arrival": "11:10",
+              "departure": "11:10"
+            },
+            "東武日光": {
+              "arrival": "11:17",
+              "departure": null
+            }
+          }
+        },
+        {
+          "train_number": "338N",
+          "type": "普通",
+          "cars": "4両",
+          "note": "",
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "through_service_id": "tobu-nikko-kinugawa-338N",
+          "direction": "下り",
+          "origin": "下今市",
+          "destination": "東武日光",
+          "stops": {
+            "下今市": {
+              "arrival": "22:01",
+              "departure": "22:07"
+            },
+            "上今市": {
+              "arrival": "22:09",
+              "departure": "22:09"
+            },
+            "東武日光": {
+              "arrival": "22:16",
+              "departure": null
+            }
+          }
         }
       ]
     },
@@ -62614,6 +62674,114 @@
           "excluded_dates": [],
           "train_name": "",
           "through_service_id": "tobu-nikko-kinugawa-720N-337N"
+        },
+        {
+          "train_number": "316N",
+          "type": "普通",
+          "cars": "4両",
+          "note": "",
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "through_service_id": "tobu-nikko-kinugawa-316N",
+          "direction": "上り",
+          "origin": "新藤原",
+          "destination": "下今市",
+          "stops": {
+            "新藤原": {
+              "arrival": null,
+              "departure": "10:28"
+            },
+            "鬼怒川公園": {
+              "arrival": "10:32",
+              "departure": "10:33"
+            },
+            "鬼怒川温泉": {
+              "arrival": "10:36",
+              "departure": "10:37"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "10:40",
+              "departure": "10:41"
+            },
+            "小佐越": {
+              "arrival": "10:42",
+              "departure": "10:42"
+            },
+            "新高徳": {
+              "arrival": "10:46",
+              "departure": "10:49"
+            },
+            "大桑": {
+              "arrival": "10:54",
+              "departure": "10:55"
+            },
+            "大谷向": {
+              "arrival": "10:59",
+              "departure": "11:00"
+            },
+            "下今市": {
+              "arrival": "11:02",
+              "departure": "11:08"
+            }
+          }
+        },
+        {
+          "train_number": "338N",
+          "type": "普通",
+          "cars": "4両",
+          "note": "",
+          "operating_days": [
+            "毎日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "through_service_id": "tobu-nikko-kinugawa-338N",
+          "direction": "上り",
+          "origin": "新藤原",
+          "destination": "下今市",
+          "stops": {
+            "新藤原": {
+              "arrival": null,
+              "departure": "21:30"
+            },
+            "鬼怒川公園": {
+              "arrival": "21:34",
+              "departure": "21:35"
+            },
+            "鬼怒川温泉": {
+              "arrival": "21:38",
+              "departure": "21:39"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "21:42",
+              "departure": "21:42"
+            },
+            "小佐越": {
+              "arrival": "21:43",
+              "departure": "21:44"
+            },
+            "新高徳": {
+              "arrival": "21:48",
+              "departure": "21:48"
+            },
+            "大桑": {
+              "arrival": "21:53",
+              "departure": "21:54"
+            },
+            "大谷向": {
+              "arrival": "21:58",
+              "departure": "21:59"
+            },
+            "下今市": {
+              "arrival": "22:01",
+              "departure": "22:07"
+            }
+          }
         }
       ]
     },

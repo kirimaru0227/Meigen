@@ -1386,7 +1386,9 @@ def timetable_page():
             train_direction = train.get("direction")
             # 東武日光⇔鬼怒川方面の直通列車は、東武日光線内では
             # 東武日光・上今市から下今市方面へ向かう上り列車として扱う。
-            if source_line_id == "tobu_nikko" and str(train.get("through_service_id", "")).startswith("tobu-nikko-kinugawa-"):
+            if (source_line_id == "tobu_nikko"
+                    and str(train.get("through_service_id", "")).startswith("tobu-nikko-kinugawa-")
+                    and train.get("origin") == "東武日光"):
                 train_direction = "上り"
             # 湘南新宿ラインの特急は、行先で南行・北行を明示的に判定する。
             # 新宿行（東武日光・鬼怒川温泉発）は南行、
