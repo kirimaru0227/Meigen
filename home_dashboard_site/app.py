@@ -1948,9 +1948,17 @@ def train_detail(train_number, line_id):
     stops = []
     for name, times in ordered_stops:
         service_id = str(train.get("through_service_id", ""))
-        if service_id.startswith("tobu-utsunomiya-"):
-            # 東武宇都宮線から東武日光線へ直通する列車。
-            # 新栃木は開いた列車時刻表の路線を優先し、栃木以遠は東武日光線へリンクする。
+        is_nikko_to_utsunomiya = (
+            line_id == "tobu_nikko"
+            and str(train.get("destination", "")).strip() == "東武宇都宮"
+        )
+        is_tobu_through_train = (
+            service_id.startswith("tobu-utsunomiya-")
+            or is_nikko_to_utsunomiya
+        )
+        if is_tobu_through_train:
+            # 東武日光線・東武宇都宮線の直通列車は、各区間の駅ページへリンクする。
+            # 新栃木は開いた列車時刻表の路線を優先する。
             if name == "新栃木":
                 stop_line_id = line_id if line_id in {"tobu_utsunomiya", "tobu_nikko"} else "tobu_utsunomiya"
             elif name in NIKKO_STATIONS:
@@ -2034,6 +2042,15 @@ def train_detail(train_number, line_id):
     if (train.get("type") == "特急" and back_station in SKYTREE_STATIONS
             and back_station in combined_stops):
         display_line_id = "tobu_skytree"
+
+    # 東武日光線から東武宇都宮へ直通する列車は、
+    # 新栃木駅上りから開いた場合も東武日光線のオレンジ色で表示する。
+    is_nikko_to_utsunomiya = (
+        str(train.get("destination", "")).strip() == "東武宇都宮"
+        and str(train.get("origin", "")).strip() in NIKKO_STATIONS
+    )
+    if is_nikko_to_utsunomiya and back_station == "新栃木":
+        display_line_id = "tobu_nikko"
 
     # 特急は列車名の前に「特急」を付けて表示する。
     if train.get("type") == "特急" and train.get("train_name"):
