@@ -5,8 +5,16 @@
     "word": "驚く",
     "reading": "おどろく",
     "translations": [
-      "気づく",
-      "目を覚ます"
+      {
+        "text": "(はっと)気づく",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "(ふと)目を覚ます",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -15,8 +23,26 @@
     "word": "ののしる",
     "reading": "",
     "translations": [
-      "大騒ぎする",
-      "評判になる"
+      {
+        "text": "大騒ぎする",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "大声で騒ぐ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "評判になる",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "うわさになる",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -25,8 +51,16 @@
     "word": "念ず",
     "reading": "ねんず",
     "translations": [
-      "祈る",
-      "がまんする"
+      {
+        "text": "(心の中で)祈る",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "がまんする",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -35,10 +69,31 @@
     "word": "覚ゆ",
     "reading": "おぼゆ",
     "translations": [
-      "思われる",
-      "似る",
-      "思い出される",
-      "思われる"
+      {
+        "text": "(自然に)思われる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "似る",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "似ている",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "思い出される",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "(人から)思われる",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -47,8 +102,21 @@
     "word": "忍ぶ",
     "reading": "しのぶ",
     "translations": [
-      "がまんする",
-      "人目を避ける"
+      {
+        "text": "がまんする",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "恋心を包み隠す",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "人目を避ける",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
@@ -57,7 +125,16 @@
     "word": "眺む",
     "reading": "ながむ",
     "translations": [
-      "もの思いに沈む"
+      {
+        "text": "もの思いに沈む",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "(もの思いに沈んで)ぼんやり見る",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -66,9 +143,41 @@
     "word": "見ゆ",
     "reading": "みゆ",
     "translations": [
-      "見える",
-      "姿を見せる",
-      "見られる"
+      {
+        "text": "見える",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "思われる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "姿を見せる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "現れる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "見られる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "見せる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "結婚する",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -77,7 +186,16 @@
     "word": "あふ",
     "reading": "",
     "translations": [
-      "結婚する"
+      {
+        "text": "結婚する",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "男女が契る",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -86,8 +204,21 @@
     "word": "居る",
     "reading": "ゐる",
     "translations": [
-      "座る",
-      "～ている"
+      {
+        "text": "座る",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "動かずにいる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "～ている",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
@@ -96,9 +227,31 @@
     "word": "歩く",
     "reading": "ありく",
     "translations": [
-      "動き回る",
-      "～(して)まわる",
-      "～(し)続ける"
+      {
+        "text": "動き回る",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "出歩く",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "外出する",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "～(して)まわる",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "～(し)続ける",
+        "stars": 1,
+        "important": true
+      }
     ]
   },
   {
@@ -107,8 +260,29 @@
     "word": "飽く",
     "reading": "あく",
     "translations": [
-      "満足する",
-      "満ち足りない"
+      {
+        "text": "満足する",
+        "stars": 2,
+        "important": true
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "page": 35,
+    "word": "飽かず",
+    "reading": "あかず",
+    "translations": [
+      {
+        "text": "満ち足りない",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "いやにならない",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -117,8 +291,16 @@
     "word": "うつくし",
     "reading": "",
     "translations": [
-      "かわいらしい",
-      "立派だ"
+      {
+        "text": "かわいらしい",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "立派だ",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
@@ -127,8 +309,16 @@
     "word": "かなし",
     "reading": "",
     "translations": [
-      "いとしい",
-      "かわいい"
+      {
+        "text": "いとしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "かわいい",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -137,8 +327,31 @@
     "word": "いみじ",
     "reading": "",
     "translations": [
-      "とてもすばらしい",
-      "とてもかなしい"
+      {
+        "text": "とてもすばらしい",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "とてもうれしい",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "とても悲しい",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "ひどい",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "大変だ",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -147,7 +360,16 @@
     "word": "いみじく･いみじう",
     "reading": "",
     "translations": [
-      "とても"
+      {
+        "text": "とても",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "たいそう",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -156,9 +378,31 @@
     "word": "をかし",
     "reading": "",
     "translations": [
-      "趣がある",
-      "美しい",
-      "滑稽だ"
+      {
+        "text": "趣がある",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "おもしろい",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "美しい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "かわいい",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "滑稽だ",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -167,7 +411,11 @@
     "word": "よし",
     "reading": "",
     "translations": [
-      "よい"
+      {
+        "text": "よい",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
@@ -176,7 +424,11 @@
     "word": "よき人",
     "reading": "",
     "translations": [
-      "身分が高く教養がある"
+      {
+        "text": "身分が高く教養がある",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
@@ -185,8 +437,26 @@
     "word": "奇し･怪し",
     "reading": "あやし",
     "translations": [
-      "不思議だ",
-      "けしからん"
+      {
+        "text": "不思議だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "変だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "けしからん",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "よくない",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -195,8 +465,26 @@
     "word": "賤し",
     "reading": "あやし",
     "translations": [
-      "身分が低い",
-      "粗末だ"
+      {
+        "text": "身分が低い",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "卑しい",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "粗末だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "みすぼらしい",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -205,9 +493,31 @@
     "word": "大人し",
     "reading": "おとなし",
     "translations": [
-      "大人らしい",
-      "年配だ",
-      "思慮分別がある"
+      {
+        "text": "大人らしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "大人びている",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "年配だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "(年長で)主だっている",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "(年配で)思慮分別がある",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -216,9 +526,21 @@
     "word": "ゆかし",
     "reading": "",
     "translations": [
-      "見たい",
-      "聞きたい",
-      "知りたい"
+      {
+        "text": "見たい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "聞きたい",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "知りたい",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -227,9 +549,36 @@
     "word": "おぼつかなし",
     "reading": "",
     "translations": [
-      "ぼんやりしている",
-      "気がかりだ",
-      "待ち遠しい"
+      {
+        "text": "ぼんやりしている",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "はっきりしない",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "気がかりだ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "不安だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "待ち遠しい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "もどかしい",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -238,8 +587,21 @@
     "word": "有り難し",
     "reading": "ありがたし",
     "translations": [
-      "めったにない",
-      "(めったいにないほど)立派だ"
+      {
+        "text": "めったにない",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "(めったいにないほど)立派だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "すぐれている",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -248,7 +610,16 @@
     "word": "めでたし",
     "reading": "",
     "translations": [
-      "すばらしい"
+      {
+        "text": "すばらしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "立派だ",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -257,7 +628,16 @@
     "word": "口惜し",
     "reading": "くちをし",
     "translations": [
-      "残念だ"
+      {
+        "text": "残念だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "期待はずれだ",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -266,7 +646,16 @@
     "word": "憂し",
     "reading": "うし",
     "translations": [
-      "つらい"
+      {
+        "text": "つらい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "いやだ",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -275,8 +664,26 @@
     "word": "侘びし",
     "reading": "わびし",
     "translations": [
-      "つらい",
-      "興ざめだ"
+      {
+        "text": "つらい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "困ったことだ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "興ざめだ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "もの足りない",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -285,7 +692,11 @@
     "word": "あはれなり",
     "reading": "",
     "translations": [
-      "心底しみじみと感じられる"
+      {
+        "text": "心底しみじみと感じられる",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
@@ -294,8 +705,21 @@
     "word": "疎かなり",
     "reading": "おろかなり",
     "translations": [
-      "おろそかだ",
-      "(～という)言葉では言い尽くせない"
+      {
+        "text": "おろそかだ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "いい加減だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "(～という)言葉では言い尽くせない",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -304,8 +728,26 @@
     "word": "懇ろなり",
     "reading": "ねんごろなり",
     "translations": [
-      "熱心だ",
-      "親しい"
+      {
+        "text": "熱心だ",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "丁寧だ",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "親しい",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "親密だ",
+        "stars": 1,
+        "important": false
+      }
     ]
   },
   {
@@ -314,8 +756,26 @@
     "word": "徒然なり",
     "reading": "つれづれなり",
     "translations": [
-      "(することもなく)退屈だ",
-      "しんみりともの寂しい"
+      {
+        "text": "(することもなく)退屈だ",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "所在ない",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "手持ちぶさただ",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "(一人もの思いに沈み)しんみりともの寂しい",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
@@ -324,8 +784,21 @@
     "word": "徒らなり",
     "reading": "いたづらなり",
     "translations": [
-      "むだだ",
-      "手持ちぶさたで暇だ"
+      {
+        "text": "むだだ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "役に立たない",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "手持ちぶさたで暇だ",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -334,7 +807,16 @@
     "word": "年ごろ",
     "reading": "としごろ",
     "translations": [
-      "長年"
+      {
+        "text": "長年",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "数年(の間)",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -343,7 +825,16 @@
     "word": "形･容貌",
     "reading": "かたち",
     "translations": [
-      "容貌"
+      {
+        "text": "容貌",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "人の姿",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -352,8 +843,21 @@
     "word": "影",
     "reading": "かげ",
     "translations": [
-      "光",
-      "姿"
+      {
+        "text": "光",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "姿",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "影",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
@@ -362,7 +866,21 @@
     "word": "本意",
     "reading": "ほい",
     "translations": [
-      "かねてからの願い"
+      {
+        "text": "かねてからの願い",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "本来の目的",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "宿願",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -371,8 +889,26 @@
     "word": "物語",
     "reading": "ものがたり",
     "translations": [
-      "話",
-      "物語"
+      {
+        "text": "話",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "雑談",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "世間話",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "物語",
+        "stars": 1,
+        "important": true
+      }
     ]
   },
   {
@@ -381,9 +917,26 @@
     "word": "文･書",
     "reading": "ふみ",
     "translations": [
-      "手紙",
-      "漢詩",
-      "漢籍"
+      {
+        "text": "手紙",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "漢詩",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "漢籍",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "学問",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -392,10 +945,76 @@
     "word": "程",
     "reading": "ほど",
     "translations": [
-      "時",
-      "あたり",
-      "身分",
-      "様子"
+      {
+        "text": "時",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "時分",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "間",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "あたり",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "距離(道のり)",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "長さ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "広さ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "身分",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "身のほど(分際)",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "年齢",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "間柄",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "様子",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "程度",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "ほど",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -404,9 +1023,36 @@
     "word": "情け",
     "reading": "なさけ",
     "translations": [
-      "思いやり",
-      "男女間の情愛",
-      "情趣を解する心"
+      {
+        "text": "思いやり",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "人情",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "男女間の情愛",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "恋情",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "情趣を解する心",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "風流心",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -415,9 +1061,31 @@
     "word": "契り",
     "reading": "ちぎり",
     "translations": [
-      "約束",
-      "宿縁",
-      "逢瀬"
+      {
+        "text": "約束",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "前世からの因縁",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "宿縁",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "男女の仲",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "逢瀬",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -426,9 +1094,36 @@
     "word": "気色",
     "reading": "けしき",
     "translations": [
-      "様子",
-      "機嫌",
-      "思い"
+      {
+        "text": "様子",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "そぶり",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "機嫌",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "顔色",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "思い",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "意向",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -437,8 +1132,31 @@
     "word": "いと",
     "reading": "",
     "translations": [
-      "とても",
-      "たいして(～ない)"
+      {
+        "text": "とても",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "たいそう",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "実に",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "たいして(～ない)",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "それほど(～ない)",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -447,7 +1165,16 @@
     "word": "あまた",
     "reading": "",
     "translations": [
-      "たくさん"
+      {
+        "text": "たくさん",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "数多く",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
@@ -456,7 +1183,16 @@
     "word": "げに",
     "reading": "",
     "translations": [
-      "なるほど"
+      {
+        "text": "なるほど",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "本当に",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -465,7 +1201,11 @@
     "word": "なほ",
     "reading": "",
     "translations": [
-      "やはり"
+      {
+        "text": "やはり",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
@@ -474,8 +1214,16 @@
     "word": "やがて",
     "reading": "",
     "translations": [
-      "そのまま",
-      "すぐに"
+      {
+        "text": "そのまま",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "すぐに",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -484,7 +1232,16 @@
     "word": "やうやう",
     "reading": "",
     "translations": [
-      "だんだん"
+      {
+        "text": "だんだん",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "しだいに",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -493,7 +1250,11 @@
     "word": "え～打消",
     "reading": "",
     "translations": [
-      "～できない"
+      {
+        "text": "～できない",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
@@ -502,7 +1263,16 @@
     "word": "な～そ",
     "reading": "",
     "translations": [
-      "～(する)な"
+      {
+        "text": "～(する)な",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "～(し)てくれるな",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -511,7 +1281,16 @@
     "word": "さらに～打消",
     "reading": "",
     "translations": [
-      "まったく～ない"
+      {
+        "text": "まったく～ない",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "決して～ない",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
@@ -520,702 +1299,1583 @@
     "word": "いかで･いかでか",
     "reading": "",
     "translations": [
-      "どうして(～か)",
-      "どうして(～か、いや～ない)",
-      "どうにかして(～したい･～てほしい･～よう)"
+      {
+        "text": "どうして(～か)",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "どうして(～か、いや～ない)",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "どうにかして(～したい･～てほしい･～よう)",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
     "number": 51,
-    "page": "",
-    "word": "にほふ",
-    "reading": "",
+    "page": 74,
+    "word": "匂ふ",
+    "reading": "にほふ",
     "translations": [
-      "美しく照り映える",
-      "美しく輝く"
+      {
+        "text": "美しく照り映える",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "美しく輝く",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 52,
-    "page": "",
-    "word": "うつろふ",
-    "reading": "",
+    "page": 74,
+    "word": "移ろふ",
+    "reading": "うつろふ",
     "translations": [
-      "色が変わる",
-      "(色が変わり)紅葉する",
-      "(葉や花が)散る",
-      "(心が)移る",
-      "心変わりする"
+      {
+        "text": "色が変わる",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "(色が変わり)紅葉する",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "(葉や花が)散る",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "(心が)移る",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "心変わりする",
+        "stars": 1,
+        "important": false
+      }
     ]
   },
   {
     "number": 53,
-    "page": "",
-    "word": "いぬ",
-    "reading": "",
+    "page": 75,
+    "word": "往ぬ･去ぬ",
+    "reading": "いぬ",
     "translations": [
-      "行く",
-      "去る",
-      "(時が)過ぎ去る"
+      {
+        "text": "行く",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "去る",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "(時が)過ぎ去る",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
     "number": 54,
-    "page": "",
-    "word": "あそぶ",
-    "reading": "",
+    "page": 76,
+    "word": "遊ぶ",
+    "reading": "あそぶ",
     "translations": [
-      "管弦を楽しむ"
+      {
+        "text": "管弦を楽しむ",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "管弦の遊びをする",
+        "stars": 1,
+        "important": false
+      }
     ]
   },
   {
     "number": 55,
-    "page": "",
-    "word": "めづ",
-    "reading": "",
+    "page": 76,
+    "word": "愛づ",
+    "reading": "めづ",
     "translations": [
-      "感嘆する",
-      "ほめる",
-      "たたえる",
-      "愛する",
-      "かわいがる",
-      "好む"
+      {
+        "text": "感嘆する",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "ほめる",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "たたえる",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "愛する",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "かわいがる",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "好む",
+        "stars": 1,
+        "important": false
+      }
     ]
   },
   {
     "number": 56,
-    "page": "",
-    "word": "ならふ",
-    "reading": "",
+    "page": 77,
+    "word": "慣らふ･馴らふ",
+    "reading": "ならふ",
     "translations": [
-      "慣れる",
-      "習慣となる",
-      "親しむ",
-      "なじむ"
+      {
+        "text": "慣れる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "習慣となる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "親しむ",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "なじむ",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 57,
-    "page": "",
+    "page": 78,
     "word": "かしづく",
     "reading": "",
     "translations": [
-      "大切に養育する",
-      "大切に世話をする"
+      {
+        "text": "大切に養育する",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "大切に世話をする",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
     "number": 58,
-    "page": "",
-    "word": "たのむ(四段活用)",
-    "reading": "",
+    "page": 78,
+    "word": "たのむ",
+    "reading": "(四段活用)",
     "translations": [
-      "あてにする",
-      "期待する"
+      {
+        "text": "あてにする",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "期待する",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 58,
-    "page": "",
-    "word": "たのむ(下二段活用)",
-    "reading": "",
+    "page": 78,
+    "word": "たのむ",
+    "reading": "(下二段活用)",
     "translations": [
-      "あてにさせる",
-      "期待させる"
+      {
+        "text": "あてにさせる",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "期待させる",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 59,
-    "page": "",
-    "word": "まもる",
-    "reading": "",
+    "page": 79,
+    "word": "守る",
+    "reading": "まもる",
     "translations": [
-      "見つめる",
-      "見守る"
+      {
+        "text": "見つめる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "見守る",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 60,
-    "page": "",
-    "word": "きこゆ",
-    "reading": "",
+    "page": 80,
+    "word": "聞こゆ",
+    "reading": "きこゆ",
     "translations": [
-      "聞こえる",
-      "(自然に)耳に入る",
-      "世間に知られる",
-      "うわさされる",
-      "評判になる",
-      "理解できる",
-      "意味が分かる"
+      {
+        "text": "聞こえる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "(自然に)耳に入る",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "世間に知られる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "うわさされる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "評判になる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "理解できる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "意味が分かる",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 61,
-    "page": "",
+    "page": 80,
     "word": "おこす",
     "reading": "",
     "translations": [
-      "よこす",
-      "送ってくる"
+      {
+        "text": "よこす",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "送ってくる",
+        "stars": 1,
+        "important": false
+      }
     ]
   },
   {
     "number": 62,
-    "page": "",
-    "word": "まうく",
-    "reading": "",
+    "page": 81,
+    "word": "設く",
+    "reading": "まうく",
     "translations": [
-      "準備する",
-      "用意する"
+      {
+        "text": "準備する",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "用意する",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 63,
-    "page": "",
-    "word": "いらふ",
-    "reading": "",
+    "page": 82,
+    "word": "答ふ",
+    "reading": "いらふ",
     "translations": [
-      "答える",
-      "返事する"
+      {
+        "text": "答える",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "返事をする",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 64,
-    "page": "",
-    "word": "わたる",
-    "reading": "",
+    "page": 82,
+    "word": "渡る",
+    "reading": "わたる",
     "translations": [
-      "行く",
-      "来る",
-      "通う",
-      "ずっと(～する)",
-      "一面に(～する)"
+      {
+        "text": "行く",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "来る",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "通う",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "ずっと(～する)",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "一面に(～する)",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
     "number": 64,
-    "page": "",
-    "word": "わたらせたまふ",
-    "reading": "",
+    "page": 82,
+    "word": "わたらせ給ふ",
+    "reading": "わたらせたまふ",
     "translations": [
-      "いらっしゃる"
+      {
+        "text": "いらっしゃる",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 65,
-    "page": "",
-    "word": "ぐす",
-    "reading": "",
+    "page": 83,
+    "word": "具す",
+    "reading": "ぐす",
     "translations": [
-      "(引き)連れる",
-      "つき従える",
-      "つき従う",
-      "連れ立つ",
-      "添える",
-      "備える",
-      "備わる"
+      {
+        "text": "(引き)連れる",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "つき従える",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "つき従う",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "連れ立つ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "添える",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "備える",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "備わる",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 66,
-    "page": "",
-    "word": "とぶらふ",
-    "reading": "",
+    "page": 84,
+    "word": "訪ふ･弔ふ",
+    "reading": "とぶらふ",
     "translations": [
-      "訪れる",
-      "訪ねる",
-      "見舞う",
-      "安否を尋ねる",
-      "弔問する",
-      "供養する"
+      {
+        "text": "訪れる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "訪ねる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "見舞う",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "安否を尋ねる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "弔問する",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "供養する",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
     "number": 67,
-    "page": "",
-    "word": "ものす",
-    "reading": "",
+    "page": 85,
+    "word": "物す",
+    "reading": "ものす",
     "translations": [
-      "いる",
-      "ある",
-      "行く",
-      "来る",
-      "何かをする"
+      {
+        "text": "いる",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "ある",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "行く",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "来る",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "何かをする",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 67,
-    "page": "",
+    "page": 85,
     "word": "～ものしたまふ",
     "reading": "",
     "translations": [
-      "～(て)いらっしゃる"
+      {
+        "text": "～(て)いらっしゃる",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 68,
-    "page": "",
+    "page": 86,
     "word": "わななく",
     "reading": "",
     "translations": [
-      "ふるえる"
+      {
+        "text": "ふるえる",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
     "number": 69,
-    "page": "",
+    "page": 86,
     "word": "わづらふ",
     "reading": "",
     "translations": [
-      "思い悩む",
-      "病気になる",
-      "苦労する",
-      "難儀する"
+      {
+        "text": "思い悩む",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "病気になる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "苦労する",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "難儀する",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 69,
-    "page": "",
-    "word": "わづらふ(補助動詞)",
-    "reading": "",
+    "page": 86,
+    "word": "わづらふ",
+    "reading": "(補助動詞)",
     "translations": [
-      "～するのに困る",
-      "～しかねる"
+      {
+        "text": "～するのに困る",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "～しかねる",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 70,
-    "page": "",
-    "word": "まどふ",
-    "reading": "",
+    "page": 87,
+    "word": "惑ふ",
+    "reading": "まどふ",
     "translations": [
-      "心が乱れる",
-      "途方に暮れる",
-      "あわてる",
-      "ひどく(～する)"
+      {
+        "text": "心が乱れる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "途方に暮れる",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "あわてる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "ひどく(～する)",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
     "number": 71,
-    "page": "",
-    "word": "かづく(四段活用)",
-    "reading": "",
+    "page": 88,
+    "word": "被く",
+    "reading": "かづく\n(四段活用)",
     "translations": [
-      "(ほうびを)いただく",
-      "かぶる"
-    ]
-  },
-  {
-    "number": 71,
-    "page": "",
-    "word": "かづく(下二段活用)",
-    "reading": "",
-    "translations": [
-      "(ほうびを)与える",
-      "かぶせる"
+      {
+        "text": "(ほうびを)いただく",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "かぶる",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "(ほうびを)与える",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "かぶせる",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 72,
-    "page": "",
-    "word": "うす",
-    "reading": "",
+    "page": 88,
+    "word": "失す",
+    "reading": "うす",
     "translations": [
-      "消える",
-      "なくなる",
-      "亡くなる",
-      "死ぬ"
+      {
+        "text": "消える",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "無くなる",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "亡くなる",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "死ぬ",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 73,
-    "page": "",
-    "word": "おこなふ",
-    "reading": "",
+    "page": 89,
+    "word": "行う",
+    "reading": "おこなふ",
     "translations": [
-      "仏道の修行をする",
-      "勤行する"
+      {
+        "text": "仏道の修行をする",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "勤行する",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 74,
-    "page": "",
+    "page": 92,
     "word": "おもしろし",
     "reading": "",
     "translations": [
-      "(景色などが)すばらしい",
-      "趣がある",
-      "興趣がある",
-      "興味がある"
+      {
+        "text": "(景色などが)すばらしい",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "趣がある",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "興趣がある",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "興味深い",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 75,
-    "page": "",
+    "page": 92,
     "word": "あらまほし",
     "reading": "",
     "translations": [
-      "理想的だ",
-      "好ましい"
+      {
+        "text": "理想的だ",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "好ましい",
+        "stars": 1,
+        "important": false
+      }
     ]
   },
   {
     "number": 76,
-    "page": "",
+    "page": 93,
     "word": "やむごとなし",
     "reading": "",
     "translations": [
-      "高貴だ",
-      "尊い",
-      "大切だ",
-      "この上ない",
-      "並々でない"
+      {
+        "text": "高貴だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "尊い",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "大切だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "この上ない",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "並々でない",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 77,
-    "page": "",
+    "page": 94,
     "word": "ゆゆし",
     "reading": "",
     "translations": [
-      "不吉だ",
-      "不吉なほど美しい",
-      "恐ろしい",
-      "すばらしい",
-      "立派だ",
-      "はなはだしい",
-      "重大だ",
-      "大変だ"
+      {
+        "text": "不吉だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "不吉なほど美しい",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "恐ろしい",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "すばらしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "立派だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "はなはだしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "重大だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "大変だ",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 78,
-    "page": "",
+    "page": 95,
     "word": "畏し･恐し",
     "reading": "かしこし",
     "translations": [
-      "おそれ多い",
-      "もったいない"
+      {
+        "text": "おそれ多い",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "もったいない",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 78,
-    "page": "",
+    "page": 95,
     "word": "賢し",
     "reading": "かしこし",
     "translations": [
-      "すばらしい",
-      "立派だ",
-      "好都合だ"
+      {
+        "text": "すばらしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "立派だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "好都合だ",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 78,
-    "page": "",
-    "word": "かしこし(連用形)",
+    "page": 95,
+    "word": "かしこく",
     "reading": "",
     "translations": [
-      "非常に"
+      {
+        "text": "非常に",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
     "number": 79,
-    "page": "",
+    "page": 96,
     "word": "うるはし",
     "reading": "",
     "translations": [
-      "端正だ",
-      "きちんとしている",
-      "立派だ",
-      "親しい"
+      {
+        "text": "端正だ",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "きちんとしている",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "立派だ",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "親しい",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
     "number": 80,
-    "page": "",
+    "page": 96,
     "word": "はかなし",
     "reading": "",
     "translations": [
-      "頼りない",
-      "あっけない",
-      "むなしい",
-      "ちょっとした",
-      "とるに足らない"
+      {
+        "text": "頼りない",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "あっけない",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "むなしい",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "ちょっとした",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "とるに足らない",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 81,
-    "page": "",
+    "page": 97,
     "word": "はかばかし",
     "reading": "",
     "translations": [
-      "しっかりしている",
-      "たのもしい",
-      "はっきりしている",
-      "際だっている"
+      {
+        "text": "しっかりしている",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "頼もしい",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "はっきりしている",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "際だっている",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 82,
-    "page": "",
+    "page": 98,
     "word": "やさし",
     "reading": "",
     "translations": [
-      "優雅だ",
-      "上品だ",
-      "風流だ",
-      "けなげだ",
-      "殊勝だ",
-      "感心だ"
+      {
+        "text": "優雅だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "上品だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "風流だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "けなげだ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "殊勝だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "感心だ",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 83,
-    "page": "",
+    "page": 98,
     "word": "いはけなし",
     "reading": "",
     "translations": [
-      "幼い",
-      "あどけない"
+      {
+        "text": "幼い",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "あどけない",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 84,
-    "page": "",
+    "page": 99,
     "word": "かたはらいたし",
     "reading": "",
     "translations": [
-      "見苦しい",
-      "苦々しい",
-      "気の毒だ",
-      "心苦しい",
-      "恥ずかしい",
-      "きまりが悪い",
-      "ばかばかしい",
-      "笑止千万だ"
+      {
+        "text": "見苦しい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "苦々しい",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "気の毒だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "心苦しい",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "恥ずかしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "きまりが悪い",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "ばかばかしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "笑止千万だ",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 85,
-    "page": "",
-    "word": "こころもとなし",
-    "reading": "",
+    "page": 100,
+    "word": "心もとなし",
+    "reading": "こころもとなし",
     "translations": [
-      "待ち遠しい",
-      "じれったい",
-      "不安だ",
-      "心配だ",
-      "はっきりしない",
-      "ぼんやりしている"
+      {
+        "text": "待ち遠しい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "じれったい",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "不安だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "心配だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "はっきりしない",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "ぼんやりしている",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 86,
-    "page": "",
+    "page": 101,
     "word": "いとほし",
     "reading": "",
     "translations": [
-      "かわいそうだ",
-      "気の毒だ",
-      "かわいい",
-      "いとしい"
+      {
+        "text": "かわいそうだ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "気の毒だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "かわいい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "いとしい",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 87,
-    "page": "",
+    "page": 102,
     "word": "あさまし",
     "reading": "",
     "translations": [
-      "驚きあきれるほどだ",
-      "あきれるほどひどい",
-      "情けない",
-      "嘆かわしい"
+      {
+        "text": "驚きあきれるほどだ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "あきれるほどひどい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "情けない",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "嘆かわしい",
+        "stars": 3,
+        "important": true
+      }
     ]
   },
   {
     "number": 88,
-    "page": "",
+    "page": 103,
     "word": "いたし",
     "reading": "",
     "translations": [
-      "すばらしい"
+      {
+        "text": "すばらしい",
+        "stars": 1,
+        "important": true
+      }
     ]
   },
   {
     "number": 88,
-    "page": "",
-    "word": "いたし(打消を伴う)",
-    "reading": "",
+    "page": 103,
+    "word": "いたし",
+    "reading": "(打消を伴う)",
     "translations": [
-      "それほど(～ない)"
+      {
+        "text": "たいして(～ない)",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "それほど(～ない)",
+        "stars": 1,
+        "important": false
+      }
     ]
   },
   {
     "number": 88,
-    "page": "",
+    "page": 103,
     "word": "いたく･いたう",
     "reading": "",
     "translations": [
-      "たいそう",
-      "とても"
+      {
+        "text": "とても",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "たいそう",
+        "stars": 1,
+        "important": false
+      }
     ]
   },
   {
     "number": 89,
-    "page": "",
+    "page": 104,
     "word": "つれなし",
     "reading": "",
     "translations": [
-      "平然としている",
-      "そ知らぬふりをしている",
-      "冷淡だ",
-      "薄情だ",
-      "何の変化もない",
-      "もとのままだ"
+      {
+        "text": "平然としている",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "そ知らぬふりをしている",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "冷淡だ",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "薄情だ",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "何の変化もない",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "もとのままだ",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 90,
-    "page": "",
+    "page": 105,
     "word": "あいなし",
     "reading": "",
     "translations": [
-      "筋違いだ",
-      "具合が悪い",
-      "つまらない",
-      "おもしろくない"
+      {
+        "text": "筋違いだ",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "具合が悪い",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "つまらない",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "おもしろくない",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 90,
-    "page": "",
+    "page": 105,
     "word": "あいなく･あいなう",
     "reading": "",
     "translations": [
-      "むやみに",
-      "わけもなく"
+      {
+        "text": "むやみに",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "わけもなく",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 91,
-    "page": "",
+    "page": 106,
     "word": "あぢきなし",
     "reading": "",
     "translations": [
-      "どうにもならない",
-      "無益だ",
-      "つまらない",
-      "苦々しい"
+      {
+        "text": "どうにもならない",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "無益だ",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "つまらない",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "苦々しい",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 92,
-    "page": "",
+    "page": 106,
     "word": "さがなし",
     "reading": "",
     "translations": [
-      "性質がよくない",
-      "意地が悪い",
-      "いたずらだ"
+      {
+        "text": "性質がよくない",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "意地が悪い",
+        "stars": 1,
+        "important": false
+      },
+      {
+        "text": "いたずらだ",
+        "stars": 1,
+        "important": true
+      }
     ]
   },
   {
     "number": 93,
-    "page": "",
+    "page": 107,
     "word": "すさまじ",
     "reading": "",
     "translations": [
-      "興ざめだ",
-      "殺風景だ",
-      "荒涼としている"
+      {
+        "text": "興ざめだ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "殺風景だ",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "寒々としている",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "荒涼としている",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 94,
-    "page": "",
-    "word": "いふかいなし",
-    "reading": "",
+    "page": 108,
+    "word": "言ふ甲斐無し",
+    "reading": "いふかいなし",
     "translations": [
-      "どうしようもない",
-      "言ってもしかたがない",
-      "とるに足らない",
-      "たわいない",
-      "ひどい",
-      "ふがいない"
+      {
+        "text": "どうしようもない",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "言ってもしかたがない",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "取るに足らない",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "たわいない",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "ひどい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "ふがいない",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 95,
-    "page": "",
+    "page": 109,
     "word": "よしなし",
     "reading": "",
     "translations": [
-      "関係がない",
-      "いわれがない",
-      "理由がない",
-      "方法がない",
-      "しかたがない",
-      "つまらない",
-      "かいがない"
+      {
+        "text": "関係がない",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "いわれがない",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "理由がない",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "方法がない",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "しかたがない",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "つまらない",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "かいがない",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 96,
-    "page": "",
-    "word": "びんなし",
-    "reading": "",
+    "page": 110,
+    "word": "便無し",
+    "reading": "びんなし",
     "translations": [
-      "都合が悪い",
-      "不都合だ",
-      "困ったことだ",
-      "感心しない"
+      {
+        "text": "都合が悪い",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "不都合だ",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "困ったことだ",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "感心しない",
+        "stars": 2,
+        "important": false
+      }
     ]
   },
   {
     "number": 97,
-    "page": "",
+    "page": 110,
     "word": "さうざうし",
     "reading": "",
     "translations": [
-      "物足りない",
-      "心寂しい"
+      {
+        "text": "物足りない",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "心寂しい",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 98,
-    "page": "",
+    "page": 111,
     "word": "むつかし",
     "reading": "",
     "translations": [
-      "うっとうしい",
-      "不快だ",
-      "わずらわしい",
-      "面倒だ",
-      "むさくるしい",
-      "見苦しい"
+      {
+        "text": "うっとうしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "不快だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "わずらわしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "面倒だ",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "むさくるしい",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "見苦しい",
+        "stars": 3,
+        "important": false
+      },
+      {
+        "text": "気味が悪い",
+        "stars": 3,
+        "important": true
+      },
+      {
+        "text": "恐ろしい",
+        "stars": 3,
+        "important": false
+      }
     ]
   },
   {
     "number": 99,
-    "page": "",
-    "word": "あてなり",
-    "reading": "",
+    "page": 114,
+    "word": "貴なり",
+    "reading": "あてなり",
     "translations": [
-      "身分が高い",
-      "高貴だ",
-      "上品だ",
-      "優美だ"
+      {
+        "text": "身分が高い",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "高貴だ",
+        "stars": 2,
+        "important": false
+      },
+      {
+        "text": "上品だ",
+        "stars": 2,
+        "important": true
+      },
+      {
+        "text": "優美だ",
+        "stars": 2,
+        "important": true
+      }
     ]
   },
   {
     "number": 100,
-    "page": "",
-    "word": "きよらなり",
-    "reading": "",
+    "page": 114,
+    "word": "清らなり",
+    "reading": "きよらなり",
     "translations": [
-      "美しい",
-      "華麗だ"
+      {
+        "text": "美しい",
+        "stars": 1,
+        "important": true
+      },
+      {
+        "text": "華麗だ",
+        "stars": 1,
+        "important": false
+      }
     ]
   }
 ]
