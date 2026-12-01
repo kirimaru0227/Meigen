@@ -13,6 +13,17 @@
         <label for="question-count">問題数</label>
         <input id="question-count" type="number" min="1" step="1" value="10" inputmode="numeric">
       </div>
+      <fieldset class="quiz-range-field quiz-star-field">
+        <legend>★の数（複数選択可）</legend>
+        <label><input type="checkbox" class="quiz-star-filter" value="1" checked> ★</label>
+        <label><input type="checkbox" class="quiz-star-filter" value="2" checked> ★★</label>
+        <label><input type="checkbox" class="quiz-star-filter" value="3" checked> ★★★</label>
+      </fieldset>
+      <fieldset class="quiz-range-field">
+        <legend>出題する訳語</legend>
+        <label><input type="radio" name="quiz-translation-mode" value="all" checked> すべて</label>
+        <label><input type="radio" name="quiz-translation-mode" value="important"> 赤文字の重要単語のみ</label>
+      </fieldset>
       <fieldset class="quiz-range-field">
         <legend>出題範囲（問題番号）</legend>
         <input id="range-start" type="number" min="1" step="1" value="51" inputmode="numeric" aria-label="出題範囲の開始番号">
@@ -162,8 +173,14 @@ html[data-theme="dark"] .quiz-settings-error {
    return entries.filter(e=>e&&typeof e.word==='string'&&e.word.trim()&&Array.isArray(e.translations)&&e.translations.length&&Number(e.number)>=rangeStart&&Number(e.number)<=rangeEnd);
  }
  // 問題数の上限は、対象単語に登録された訳語の総数。
+ function selectedStars(){return [...document.querySelectorAll('.quiz-star-filter:checked')].map(x=>Number(x.value));}
+ function selectedMode(){return document.querySelector('input[name="quiz-translation-mode"]:checked')?.value||'all';}
+ function filteredEntries(rangeStart,rangeEnd){
+   const stars=selectedStars(), mode=selectedMode();
+   return getValidEntries(rangeStart,rangeEnd).map(e=>({...e,translations:e.translations.filter(t=>stars.includes(Number(t.stars))&&(mode==='all'||t.important))})).filter(e=>e.translations.length);
+ }
  function getTranslationCount(rangeStart,rangeEnd){
-   return getValidEntries(rangeStart,rangeEnd).reduce((total,e)=>total+e.translations.length,0);
+   return filteredEntries(rangeStart,rangeEnd).reduce((total,e)=>total+e.translations.length,0);
  }
  function updateQuestionCountLimit(){
    const first=Number($('range-start').value), last=Number($('range-end').value);
@@ -172,19 +189,15 @@ html[data-theme="dark"] .quiz-settings-error {
    if(max>0&&Number($('question-count').value)>max)$('question-count').value=String(max);
  }
  function makeQuestions(count,rangeStart,rangeEnd){
-   const valid=getValidEntries(rangeStart,rangeEnd);
-   // 1訳語につき1問。問題番号が同じでも単語レコードは統合しない。
-   const candidates=valid.flatMap(entry=>entry.translations.map(correct=>({entry,correct})));
-   const pool=valid.flatMap(entry=>entry.translations.map(translation=>({entry,translation})));
+   const valid=filteredEntries(rangeStart,rangeEnd);
+   const candidates=valid.flatMap(entry=>entry.translations.map(t=>({entry,correct:t.text,important:t.important})));
+   const pool=valid.flatMap(entry=>entry.translations.map(t=>({entry,translation:t.text})));
    const chosen=shuffle(candidates).slice(0,Math.min(count,candidates.length));
-   return chosen.map(({entry,correct})=>{
+   return chosen.map(({entry,correct,important})=>{
      const distractors=[];
-     shuffle(pool).forEach(item=>{
-       // 同じ単語に属する別訳語は誤答候補にしない。
-       if(item.entry!==entry&&item.translation!==correct&&distractors.length<3&&!distractors.some(x=>x.translation===item.translation))distractors.push(item);
-     });
+     shuffle(pool).forEach(item=>{if(item.entry!==entry&&item.translation!==correct&&distractors.length<3&&!distractors.some(x=>x.translation===item.translation))distractors.push(item);});
      if(distractors.length<3)return null;
-     return {word:entry.word,number:entry.number,reading:entry.reading||'',page:entry.page,correct,options:shuffle([correct,...distractors.map(x=>x.translation)])};
+     return {word:entry.word,number:entry.number,reading:entry.reading||'',page:entry.page,correct,important,options:shuffle([correct,...distractors.map(x=>x.translation)])};
    }).filter(Boolean);
  }
  function showQuestion(){
@@ -238,7 +251,7 @@ html[data-theme="dark"] .quiz-settings-error {
    showQuestion();
  });
  $('range-start').addEventListener('input',updateQuestionCountLimit);
- $('range-end').addEventListener('input',updateQuestionCountLimit);
+ $('range-end').addEventListener('input',updateQuestionCountLimit);document.querySelectorAll('.quiz-star-filter,input[name=\"quiz-translation-mode\"]').forEach(el=>el.addEventListener('change',updateQuestionCountLimit));
  $('start-kobun').addEventListener('click',()=>{const opened=$('start-kobun').getAttribute('aria-expanded')==='true';$('start-kobun').setAttribute('aria-expanded',String(!opened));$('quiz-settings').hidden=opened;if(!opened)updateQuestionCountLimit();});$('begin-quiz').addEventListener('click',start);$('retry-quiz').addEventListener('click',start);$('return-select').addEventListener('click',back);$('quit-quiz').addEventListener('click',back);$('quiz-answer').addEventListener('click',answer);$('quiz-next').addEventListener('click',()=>{index++;showQuestion();});
 })();
 </script>
