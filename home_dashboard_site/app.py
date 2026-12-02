@@ -1511,7 +1511,7 @@ def timetable_page():
                 "type": train.get("train_name") if train.get("type") == "特急" and train.get("train_name") else train.get("type", "普通"),
                 "cars": cars, "destination": destination,
                 "destination_display": destination, "destination_via": destination_via,
-                "origin": full_service_origin(train), "is_origin": full_service_origin(train) == source_station,
+                "origin": full_service_origin(train), "is_origin": (train.get("origin", "") == source_station if source_line_id == "tobu_utsunomiya" else full_service_origin(train) == source_station),
                 "note": "" if train.get("operating_dates") else train.get("note", ""),
                 "operating_days": train.get("operating_days", ["毎日"]),
                 "minutes_until": int((event_dt - now).total_seconds() // 60), "is_past": is_past, "is_stopped": is_stopped,
