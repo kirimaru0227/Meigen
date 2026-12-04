@@ -45,9 +45,9 @@
     }
     .flash-message-close {
       position: absolute;
-      top: 50%;
-      right: 10px;
-      transform: translateY(-50%);
+      top: 8px;
+      right: 8px;
+      transform: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -186,7 +186,7 @@
                 class="flash-message-close"
                 aria-label="通知を閉じる"
                 title="閉じる"
-                onclick="this.closest('.flash-message').remove();"
+                onclick="if (location.pathname === '{{ url_for('settings') }}') { const target = document.querySelector('.settings-form input[name=\'return_to\']')?.value; if (target && target.startsWith('/') && !target.startsWith('//')) { location.href = target; return; } } this.closest('.flash-message').remove();"
               >×</button>
             </div>
           {% endfor %}
