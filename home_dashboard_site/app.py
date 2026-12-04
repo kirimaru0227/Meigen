@@ -2879,6 +2879,16 @@ def operation_page():
         timetable_line_id = route_key if route_key in valid_timetable_ids else "ryomo"
     timetable_station_names = list(TIMETABLE_LINE_CONFIG[timetable_line_id]["stations"].keys())
     timetable_transfers = TIMETABLE_TRANSFER_MAP.get(timetable_line_id, {})
+
+    # 駅名から、時刻表を表示できる全路線を引けるようにする。
+    # 同じ駅に複数路線がある場合は、JavaScript側でMy路線を優先する。
+    station_route_map = {}
+    for _line_id, _line_config in TIMETABLE_LINE_CONFIG.items():
+        if _line_id == "tobu_kinugawa":
+            continue
+        for _station_name in _line_config.get("stations", {}).keys():
+            station_route_map.setdefault(_station_name, []).append(_line_id)
+
     # 運行情報ページの両毛線駅選択は、小山～小俣までに限定する。
     # 桐生以遠の駅情報は列車詳細など既存機能のため設定側に残す。
     if timetable_line_id == "ryomo" and "小俣" in timetable_station_names:
@@ -2910,6 +2920,9 @@ def operation_page():
         weather_place=selected_weather_place(),
         my_station=my_station,
         my_station_name=my_station,
+        my_station_route_ids=station_route_map.get(my_station, []),
+        station_route_map=station_route_map,
+        my_route_id=route_key,
         timetable_lines=timetable_lines,
         timetable_line_id=timetable_line_id,
         timetable_line_color=timetable_line_color,
