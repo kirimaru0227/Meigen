@@ -45,7 +45,7 @@
     }
     .flash-message-close {
       position: absolute;
-      top: 8px;
+      top: 6px;
       right: 8px;
       transform: none;
       display: inline-flex;
@@ -180,13 +180,18 @@
         <section class="flash-messages" aria-live="polite" aria-atomic="true">
           {% for category, message in messages %}
             <div class="flash-message flash-message-{{ category|e }}">
-              <span class="flash-message-text">{{ message }}</span>
+              <span class="flash-message-text">{{ message.text if category == 'settings-saved' and message is mapping else message }}</span>
               <button
                 type="button"
                 class="flash-message-close"
                 aria-label="通知を閉じる"
                 title="閉じる"
-                onclick="if (location.pathname === '{{ url_for('settings') }}') { const target = document.querySelector('.settings-form input[name=\'return_to\']')?.value; if (target && target.startsWith('/') && !target.startsWith('//')) { location.href = target; return; } } this.closest('.flash-message').remove();"
+                {% if category == 'settings-saved' and message is mapping %}
+                  data-return-to="{{ message.return_to|e }}"
+                  onclick="window.location.href = this.dataset.returnTo;"
+                {% else %}
+                  onclick="this.closest('.flash-message').remove();"
+                {% endif %}
               >×</button>
             </div>
           {% endfor %}
