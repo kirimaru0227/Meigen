@@ -12,6 +12,7 @@ import sqlite3
 import io
 import zipfile
 from pathlib import Path
+from urllib.parse import urlparse
 
 import jpholiday
 
@@ -2106,7 +2107,15 @@ def settings():
         if my_station not in route_station_options:
             my_station = ""
 
-        response = make_response(redirect(url_for("settings")))
+        # 設定画面を開く直前のページへ戻す（外部サイトへのリダイレクトは許可しない）。
+        return_to = request.form.get("return_to", "").strip()
+        if not return_to.startswith("/") or return_to.startswith("//") or "\\" in return_to:
+            return_to = url_for("home")
+        if return_to.split("?", 1)[0].rstrip("/") == url_for("settings").rstrip("/"):
+            return_to = url_for("home")
+
+        response = make_response(redirect(return_to))
+        flash("設定を保存しました", "settings-saved")
 
         cookie_options = {
             "max_age": 60 * 60 * 24 * 365,
@@ -2149,6 +2158,12 @@ def settings():
         calendar_layout=request.cookies.get("myHomeCalendarLayout", "scroll")
             if request.cookies.get("myHomeCalendarLayout", "scroll") in ("scroll", "compact")
             else "scroll",
+        return_to=(
+            (urlparse(request.referrer).path + ("?" + urlparse(request.referrer).query if urlparse(request.referrer).query else ""))
+            if request.referrer and urlparse(request.referrer).netloc == request.host
+            and urlparse(request.referrer).path.rstrip("/") != url_for("settings").rstrip("/")
+            else url_for("home")
+        ),
     )
 
 
