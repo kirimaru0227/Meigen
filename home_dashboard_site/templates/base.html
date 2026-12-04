@@ -80,6 +80,8 @@
 
 <body
   data-weather-place="{{ weather_place|default('sano') }}"
+  data-use-current-location="{{ 'true' if use_current_location|default(false) else 'false' }}"
+  data-location-purpose="{{ 'weather' if request.endpoint == 'home' else 'none' }}"
   data-appearance="{{ appearance|default('system') }}"
   data-analytics-page="{{ analytics_current_page|default('不明') }}"
 >
@@ -284,6 +286,28 @@
           keepalive: true
         }).catch(() => {});
       }, true);
+    })();
+  </script>
+  <script>
+    /* 設定で位置情報の利用が許可されている場合のみ、ホームの天気用に現在地を取得 */
+    (() => {
+      if (document.body.dataset.useCurrentLocation !== 'true') return;
+      if (document.body.dataset.locationPurpose !== 'weather') return;
+      if (!navigator.geolocation) return;
+
+      navigator.geolocation.getCurrentPosition(position => {
+        const location = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          accuracy: position.coords.accuracy
+        };
+        // 座標はCookieやサーバーには保存せず、表示中のページ内だけで共有する。
+        window.myHomeCurrentLocation = location;
+        window.dispatchEvent(new CustomEvent('myhome:location', { detail: location }));
+      }, error => {
+        console.warn('現在地を取得できませんでした:', error.message);
+        window.dispatchEvent(new CustomEvent('myhome:locationerror', { detail: { code: error.code } }));
+      }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
     })();
   </script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>

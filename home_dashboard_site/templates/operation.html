@@ -11,7 +11,7 @@
         {% set current_timetable_line.name = item.name %}
     {% endif %}
 {% endfor %}
-<div class="page-container operation-page" data-timetable-line="{{ timetable_line_id }}" data-my-route="{{ my_route_id }}" style="--timetable-line-color: {{ timetable_line_color }}; --timetable-line-text-color: {{ timetable_line_text_color }};">
+<div class="page-container operation-page" data-timetable-line="{{ timetable_line_id }}" style="--timetable-line-color: {{ timetable_line_color }}; --timetable-line-text-color: {{ timetable_line_text_color }};">
 
     <header class="page-header timetable-page-header">
         <h1 class="timetable-page-title">
@@ -348,31 +348,53 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // 設定画面で保存したMy駅を開く
-    if (myStationButton) {
-        myStationButton.addEventListener("click", () => {
-            const stationName = (myStationButton.dataset.stationName ||
-                                 myStationButton.dataset.stationId || "")
-                .trim()
-                .replace(/駅$/, "");
-            const stationRouteMap = {{ station_route_map | tojson }};
-            const routes = stationRouteMap[stationName] || [];
+if (myStationButton) {
+    myStationButton.addEventListener("click", () => {
+        const stationNames = {
+            oyama: "小山",
+            omoigawa: "思川",
+            tochigi: "栃木",
+            ohirashita: "大平下",
+            iwafune: "岩舟",
+            sano: "佐野",
+            tomita: "富田",
+            ashikaga_flower_park: "あしかがフラワーパーク",
+            ashikaga: "足利",
+            yamamae: "山前",
+            omata: "小俣"
+        };
 
-            if (!stationName || routes.length === 0) {
-                showCenteredNotice(
-                    "My駅が設定されていません。設定画面でMy駅を選択してください。",
-                    true
-                );
-                return;
-            }
+        const myStationId = myStationButton.dataset.stationId;
+        const myStationName = myStationButton.dataset.stationName;
 
-            const myRouteId = document.querySelector(".operation-page")?.dataset.myRoute || "";
-            const lineId = routes.includes(myRouteId) ? myRouteId : routes[0];
-
-            window.location.assign(
-                `/timetable?line=${encodeURIComponent(lineId)}&station=${encodeURIComponent(stationName)}`
+        // 駅ID・日本語の駅名のどちらで保存されていても対応
+        const stationName =
+            stationNames[myStationId] ||
+            stationNames[myStationName] ||
+            (
+                Object.values(stationNames).includes(myStationId)
+                    ? myStationId
+                    : null
+            ) ||
+            (
+                Object.values(stationNames).includes(myStationName)
+                    ? myStationName
+                    : null
             );
-        });
-    }
+
+        if (!stationName) {
+            showCenteredNotice(
+                "My駅が設定されていません。設定画面でMy駅を選択してください。",
+                true
+            );
+            return;
+        }
+
+        const lineId = document.querySelector('.operation-page')?.dataset.timetableLine || 'ryomo';
+        window.location.href =
+            `/timetable?line=${encodeURIComponent(lineId)}&station=${encodeURIComponent(stationName)}`;
+    });
+}
 
     const stations = [
         {id: "oyama", name: "小山駅", lat: 36.3133125, lon: 139.806244},
@@ -551,6 +573,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     button.addEventListener("click", () => {
+        const locationAllowedBySetting = document.body.dataset.useCurrentLocation === "true";
+        if (!locationAllowedBySetting) {
+            showCenteredNotice("位置情報の利用が許可されていません。設定画面で「位置情報の利用」を許可してください。");
+            return;
+        }
+
         if (!navigator.geolocation) {
             showCenteredNotice("このブラウザでは位置情報を利用できません。");
             return;
@@ -564,44 +592,29 @@ document.addEventListener("DOMContentLoaded", () => {
                 const userLat = position.coords.latitude;
                 const userLon = position.coords.longitude;
 
-                const stationRouteMap = {{ station_route_map | tojson }};
-                const myRouteId = document.querySelector(".operation-page")?.dataset.myRoute || "";
                 let nearest = null;
                 let nearestDistance = Infinity;
 
-                // My路線に限定せず、時刻表ページを持つすべての路線の駅を対象にする。
                 for (const station of stations) {
-                    const stationName = station.name.replace(/駅$/, "");
-                    const routes = stationRouteMap[stationName] || [];
-                    if (routes.length === 0) continue;
-
                     const distance = distanceInKm(
                         userLat, userLon, station.lat, station.lon
                     );
 
                     if (distance < nearestDistance) {
                         nearestDistance = distance;
-                        nearest = { ...station, stationName, routes };
+                        nearest = station;
                     }
                 }
 
-                // 近くに駅がない場合は、路線名だけの時刻表ページへ遷移させない。
-                const MAX_NEAREST_STATION_DISTANCE_KM = 10;
-                if (!nearest || nearestDistance > MAX_NEAREST_STATION_DISTANCE_KM) {
-                    showCenteredNotice("近くに駅が見つかりませんでした。駅の近くで再度お試しください。");
+                if (!nearest) {
+                    showCenteredNotice("最寄り駅を特定できませんでした。");
                     button.disabled = false;
                     return;
                 }
 
-                // 最寄り駅に複数路線がある場合、My路線が乗り入れていれば優先する。
-                const lineId = nearest.routes.includes(myRouteId)
-                    ? myRouteId
-                    : nearest.routes[0];
-
                 hideNotice();
-                window.location.assign(
-                    `/timetable?line=${encodeURIComponent(lineId)}&station=${encodeURIComponent(nearest.stationName)}`
-                );
+                const lineId = document.querySelector('.operation-page')?.dataset.timetableLine || 'ryomo';
+                window.location.href = `/timetable?line=${encodeURIComponent(lineId)}&station=${encodeURIComponent(nearest.name.replace(/駅$/, ""))}`;
             },
             error => {
                 const messages = {
