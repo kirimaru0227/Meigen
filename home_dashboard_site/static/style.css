@@ -6879,3 +6879,84 @@ html body .tt-page .tt-neighbor-panel {
         height: 24px !important;
     }
 }
+
+/* ==================================================
+   カレンダー compact表示：画面幅に応じて縦寸法も連動
+   Safari / ホーム画面アプリの表示領域・下部メニュー対応
+   ================================================== */
+@media (max-width: 900px) {
+  .calendar-card.calendar-layout-compact .calendar-day {
+    height: clamp(48px, calc((100vw - 54px) / 7 * 1.12), 112px);
+    min-height: 0 !important;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .calendar-card.calendar-layout-compact .calendar-weekday {
+    min-height: clamp(25px, calc((100vw - 54px) / 7 * .48), 36px);
+    box-sizing: border-box;
+  }
+
+  .calendar-card.calendar-layout-compact .calendar-scroll,
+  .calendar-card.calendar-layout-compact .calendar-scroll .calendar-grid {
+    max-width: 100%;
+    min-width: 0 !important;
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  html {
+    min-height: 100%;
+    min-height: 100dvh;
+  }
+
+  body {
+    min-height: 100%;
+    min-height: 100dvh;
+    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .page:has(.calendar-layout-compact) {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  /* Safari通常表示・ホーム画面アプリ表示の下部メニューを統一 */
+  .bottom-nav,
+  body.app-standalone .bottom-nav {
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: 0 !important;
+  }
+
+  .bottom-nav > .nav-item {
+    min-height: 48px !important;
+    padding: 3px 1px !important;
+  }
+
+  .calendar-card.calendar-layout-compact .calendar-day {
+    height: clamp(46px, calc((100vw - 44px) / 7 * 1.10), 66px);
+    min-height: 0 !important;
+    padding: 3px 1px !important;
+    gap: 2px !important;
+  }
+
+  .calendar-card.calendar-layout-compact .calendar-weekday {
+    min-height: 26px;
+    padding: 3px 0;
+  }
+
+  .calendar-fab {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@supports not (height: 100dvh) {
+  @media (max-width: 620px) {
+    html, body { min-height: 100vh; }
+  }
+}
+
