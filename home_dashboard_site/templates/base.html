@@ -38,6 +38,36 @@
     /* テーマ切り替えアイコンをボタンの中央に配置 */
     #themeToggle { display: inline-flex; align-items: center; justify-content: center; }
     #themeToggle #themeIcon { display: block; flex: 0 0 auto; margin: 0 auto; object-fit: contain; }
+    /* 保存完了メッセージの右上に閉じるボタンを配置 */
+    .flash-message {
+      position: relative;
+      padding-right: 42px;
+    }
+    .flash-message-close {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: .75;
+    }
+    .flash-message-close:hover {
+      background: rgba(127, 127, 127, .14);
+      opacity: 1;
+    }
     .admin-login-indicator {
       display: inline-flex;
       align-items: center;
@@ -149,7 +179,16 @@
       {% if messages %}
         <section class="flash-messages" aria-live="polite" aria-atomic="true">
           {% for category, message in messages %}
-            <div class="flash-message flash-message-{{ category|e }}">{{ message }}</div>
+            <div class="flash-message flash-message-{{ category|e }}">
+              <span class="flash-message-text">{{ message }}</span>
+              <button
+                type="button"
+                class="flash-message-close"
+                aria-label="通知を閉じる"
+                title="閉じる"
+                onclick="this.closest('.flash-message').remove();"
+              >×</button>
+            </div>
           {% endfor %}
         </section>
       {% endif %}
