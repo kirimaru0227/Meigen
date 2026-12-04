@@ -542,6 +542,43 @@ function describeWeather(code) {
 
 
 // ==================================================
+// 現在地の座標から市区町村名を取得
+// ==================================================
+
+async function getCurrentLocationName(latitude, longitude) {
+  try {
+    const endpoint =
+      `https://api.bigdatacloud.net/data/reverse-geocode-client` +
+      `?latitude=${encodeURIComponent(latitude)}` +
+      `&longitude=${encodeURIComponent(longitude)}` +
+      `&localityLanguage=ja`;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 4500);
+    let response;
+    try {
+      response = await fetch(endpoint, { cache: "no-store", signal: controller.signal });
+    } finally {
+      clearTimeout(timeoutId);
+    }
+    if (!response.ok) throw new Error(`reverse geocoding failed: HTTP ${response.status}`);
+    const data = await response.json();
+
+    const prefecture = data.principalSubdivision || "";
+    const municipality = data.city || data.locality ||
+      data.localityInfo?.administrative?.slice().reverse().find(item => item.name)?.name || "";
+    if (prefecture && municipality && prefecture !== municipality) {
+      return `${prefecture} ${municipality}`;
+    }
+    if (municipality) return municipality;
+    if (prefecture) return `${prefecture}周辺`;
+  } catch (error) {
+    console.warn("現在地の地名を取得できませんでした:", error);
+  }
+  return "現在地周辺";
+}
+
+
+// ==================================================
 // 選択した地点の天気予報を取得
 // ==================================================
 
@@ -552,10 +589,15 @@ async function loadWeather() {
   // 設定で現在地利用が有効かつ、ブラウザ側でも許可済みの場合だけ
   // ページ表示時に現在地を取得する（未許可状態で勝手に許可ダイアログを出さない）。
   const useCurrentLocation = document.body.dataset.useCurrentLocation === "true";
-  if (useCurrentLocation && navigator.geolocation && navigator.permissions?.query) {
+  if (useCurrentLocation && navigator.geolocation) {
     try {
-      const permission = await navigator.permissions.query({ name: "geolocation" });
-      if (permission.state === "granted") {
+      // Permissions API非対応ブラウザでは、設定画面で許可操作済みであることを前提に取得する。
+      let permissionState = "granted";
+      if (navigator.permissions?.query) {
+        const permission = await navigator.permissions.query({ name: "geolocation" });
+        permissionState = permission.state;
+      }
+      if (permissionState === "granted") {
         const position = await new Promise((resolve, reject) => {
           navigator.geolocation.getCurrentPosition(resolve, reject, {
             enableHighAccuracy: false,
@@ -563,10 +605,12 @@ async function loadWeather() {
             maximumAge: 300000
           });
         });
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
         place = {
-          label: "現在地",
-          lat: position.coords.latitude,
-          lon: position.coords.longitude
+          label: await getCurrentLocationName(latitude, longitude),
+          lat: latitude,
+          lon: longitude
         };
       }
     } catch (error) {
