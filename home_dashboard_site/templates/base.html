@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="{% if request.endpoint == 'timetable_page' %}width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no{% else %}width=device-width, initial-scale=1{% endif %}">
+  <meta name="viewport" content="{% if request.endpoint == 'timetable_page' %}width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover{% else %}width=device-width, initial-scale=1, viewport-fit=cover{% endif %}">
   <meta name="theme-color" content="#f5f7fb">
   <meta name="msapplication-TileColor" content="#ffffff">
   <meta name="msapplication-TileImage" content="{{ url_for('static', filename='icons/windows-tile-150.png') }}">
@@ -24,7 +24,7 @@
   >
 
   <title>{% block title %}迷言{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261108-settings-wrap-v3">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261205-calendar-responsive-v1">
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -75,36 +75,11 @@
       .admin-login-indicator { padding: 5px 7px; font-size: .68rem; gap: 4px; }
       .brand.admin-logged-in-brand > span { display: none; }
     }
-    .settings-saved-notice {
-      position: fixed;
-      z-index: 10000;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      padding: 16px 28px;
-      border-radius: 14px;
-      background: var(--card-bg, #ffffff);
-      color: var(--text-color, #222222);
-      border: 1px solid rgba(127,127,127,.28);
-      box-shadow: 0 8px 32px rgba(0,0,0,.2);
-      font-size: 1rem;
-      font-weight: 700;
-      text-align: center;
-      white-space: nowrap;
-      animation: settingsSavedFade 2.4s ease forwards;
-      pointer-events: none;
-    }
-    @keyframes settingsSavedFade {
-      0%, 72% { opacity: 1; visibility: visible; }
-      100% { opacity: 0; visibility: hidden; }
-    }
   </style>
 </head>
 
 <body
   data-weather-place="{{ weather_place|default('sano') }}"
-  data-use-current-location="{{ 'true' if use_current_location|default(false) else 'false' }}"
-  data-location-purpose="{{ 'weather' if request.endpoint == 'home' else 'none' }}"
   data-appearance="{{ appearance|default('system') }}"
   data-analytics-page="{{ analytics_current_page|default('不明') }}"
 >
@@ -172,15 +147,11 @@
   <main class="page">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
-        {% for category, message in messages %}
-          {% if category == 'settings-saved' %}
-            <div class="settings-saved-notice" role="status" aria-live="polite">{{ message }}</div>
-          {% else %}
-            <section aria-live="polite" style="margin:0 0 12px;">
-              <div style="padding:10px 12px;margin:6px 0;border-radius:10px;background:rgba(127,127,127,.14);">{{ message }}</div>
-            </section>
-          {% endif %}
-        {% endfor %}
+        <section aria-live="polite" style="margin:0 0 12px;">
+          {% for category, message in messages %}
+            <div style="padding:10px 12px;margin:6px 0;border-radius:10px;background:rgba(127,127,127,.14);">{{ message }}</div>
+          {% endfor %}
+        </section>
       {% endif %}
     {% endwith %}
     {% block content %}{% endblock %}
