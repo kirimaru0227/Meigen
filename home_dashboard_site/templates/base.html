@@ -24,7 +24,7 @@
   >
 
   <title>{% block title %}迷言{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261205-calendar-responsive-v1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261205-calendar-responsive-v2">
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -147,9 +147,9 @@
   <main class="page">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
-        <section aria-live="polite" style="margin:0 0 12px;">
+        <section class="flash-messages" aria-live="polite" aria-atomic="true">
           {% for category, message in messages %}
-            <div style="padding:10px 12px;margin:6px 0;border-radius:10px;background:rgba(127,127,127,.14);">{{ message }}</div>
+            <div class="flash-message flash-message-{{ category|e }}">{{ message }}</div>
           {% endfor %}
         </section>
       {% endif %}
