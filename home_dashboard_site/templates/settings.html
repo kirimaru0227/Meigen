@@ -7,6 +7,7 @@
 </section>
 
 <form method="post" class="settings-form">
+  <input type="hidden" name="return_to" value="{{ return_to|default(url_for('home'))|e }}">
   <details class="card settings-card setting-accordion">
     <summary>
       <span class="setting-heading">クラスの選択</span>
@@ -59,9 +60,8 @@
     <div class="setting-options setting-choice-list" role="radiogroup" aria-label="位置情報の利用">
       <label class="choice-option"><input type="radio" name="use_current_location" value="yes" {% if use_current_location %}checked{% endif %}><span>許可する</span></label>
       <label class="choice-option"><input type="radio" name="use_current_location" value="no" {% if not use_current_location %}checked{% endif %}><span>許可しない</span></label>
-      <button type="button" class="back-link settings-action-button" id="requestLocationPermission">位置情報を許可する</button>
-      <p class="setting-description" id="locationPermissionStatus" role="status" aria-live="polite">ボタンを押すとブラウザの許可画面が表示されます。一度「許可」すると、ブラウザが許可状態を記憶し、次回以降は通常確認されません。</p>
-      <p class="setting-description">ブラウザ側で「今回のみ許可」を選んだ場合や、ブラウザ設定で許可を取り消した場合は、再度許可が必要です。現在地の座標は保存しません。</p>
+      <p class="setting-description" id="locationPermissionStatus" role="status" aria-live="polite">「許可する」を選ぶと、ブラウザの位置情報許可画面が表示されます。許可後は、現在地近くの駅の検索とホーム画面の天気に現在地を使用します。</p>
+      <p class="setting-description">ブラウザ側で「今回のみ許可」を選んだ場合や、ブラウザ設定で許可を取り消した場合は、再度許可が必要です。「許可しない」を選ぶと、このサイトでは現在地を使用しません。</p>
     </div>
   </details>
 
@@ -114,39 +114,42 @@
   const stationValue = document.getElementById('myStationValue');
   const unavailable = document.getElementById('myStationUnavailable');
   const form = document.querySelector('.settings-form');
-  const locationPermissionButton = document.getElementById('requestLocationPermission');
   const locationPermissionStatus = document.getElementById('locationPermissionStatus');
+  const locationOptions = document.querySelectorAll('input[name="use_current_location"]');
 
-  // このボタンを押した操作をきっかけにブラウザの位置情報許可を要求する。
-  // 成功時はサイト内設定も「許可する」に切り替え、保存ボタンで確定できるようにする。
-  locationPermissionButton?.addEventListener('click', () => {
+  // 「許可する」の選択操作をきっかけにブラウザの許可画面を表示する。
+  // 許可されなかった場合は、サイト内の選択も「許可しない」に戻す。
+  locationOptions.forEach(option => option.addEventListener('change', () => {
+    if (option.value === 'no') {
+      if (locationPermissionStatus) locationPermissionStatus.textContent = 'このサイトでは現在地を使用しません。';
+      return;
+    }
     if (!navigator.geolocation) {
+      option.checked = false;
+      const denyOption = document.querySelector('input[name="use_current_location"][value="no"]');
+      if (denyOption) denyOption.checked = true;
       if (locationPermissionStatus) locationPermissionStatus.textContent = 'このブラウザでは位置情報を利用できません。';
       return;
     }
-
-    locationPermissionButton.disabled = true;
     if (locationPermissionStatus) locationPermissionStatus.textContent = 'ブラウザの許可を確認しています…';
-
     navigator.geolocation.getCurrentPosition(
       () => {
-        const allowOption = document.querySelector('input[name="use_current_location"][value="yes"]');
-        if (allowOption) allowOption.checked = true;
-        if (locationPermissionStatus) locationPermissionStatus.textContent = '位置情報が許可されました。「設定を保存」を押すと、このサイトで現在地を利用します。';
-        locationPermissionButton.disabled = false;
+        if (locationPermissionStatus) locationPermissionStatus.textContent = '位置情報が許可されました。「設定を保存」を押すと利用を開始します。';
       },
       error => {
+        option.checked = false;
+        const denyOption = document.querySelector('input[name="use_current_location"][value="no"]');
+        if (denyOption) denyOption.checked = true;
         const messages = {
-          1: '許可されませんでした。ブラウザのサイト設定で位置情報を許可してから、もう一度お試しください。',
+          1: '位置情報は許可されませんでした。ブラウザのサイト設定を確認してください。',
           2: '現在地を取得できませんでした。位置情報サービスを確認してください。',
           3: '位置情報の確認がタイムアウトしました。もう一度お試しください。'
         };
         if (locationPermissionStatus) locationPermissionStatus.textContent = messages[error.code] || '位置情報を取得できませんでした。';
-        locationPermissionButton.disabled = false;
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
     );
-  });
+  }));
 
   function updateMyStations() {
     const selectedRoute = document.querySelector('input[name="my_route"]:checked')?.value || '';
