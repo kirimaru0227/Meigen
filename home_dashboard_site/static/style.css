@@ -6960,3 +6960,46 @@ html body .tt-page .tt-neighbor-panel {
   }
 }
 
+
+
+/* ==================================================
+   フラッシュメッセージ：「設定を保存しました」などを画面中央に表示
+   Safari通常表示・ホーム画面アプリの両方に対応
+   ================================================== */
+.flash-messages {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  padding: calc(16px + env(safe-area-inset-top, 0px))
+           16px
+           calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+
+.flash-message {
+  display: block !important;
+  width: fit-content !important;
+  max-width: min(420px, calc(100vw - 40px)) !important;
+  box-sizing: border-box !important;
+  padding: 14px 22px !important;
+  border: 1px solid var(--border-color, rgba(127,127,127,.22)) !important;
+  border-radius: 14px !important;
+  background: var(--card-bg, #ffffff) !important;
+  color: var(--text-color, #222222) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.20) !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere !important;
+}
+
+body.dark .flash-message,
+[data-theme="dark"] .flash-message {
+  background: var(--card-bg, #252525) !important;
+  color: var(--text-color, #f5f5f5) !important;
+}
