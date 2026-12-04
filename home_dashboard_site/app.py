@@ -2114,7 +2114,8 @@ def settings():
         if return_to.split("?", 1)[0].rstrip("/") == url_for("settings").rstrip("/"):
             return_to = url_for("home")
 
-        response = make_response(redirect(return_to))
+        # 保存後はいったん設定画面に留まり、通知を閉じたときに元のページへ戻す。
+        response = make_response(redirect(url_for("settings")))
         flash({"text": "設定を保存しました", "return_to": return_to}, "settings-saved")
 
         cookie_options = {
