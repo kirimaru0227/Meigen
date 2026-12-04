@@ -547,7 +547,33 @@ function describeWeather(code) {
 
 async function loadWeather() {
   const key = document.body.dataset.weatherPlace || "sano";
-  const place = WEATHER_PLACES[key] || WEATHER_PLACES.sano;
+  let place = WEATHER_PLACES[key] || WEATHER_PLACES.sano;
+
+  // 設定で現在地利用が有効かつ、ブラウザ側でも許可済みの場合だけ
+  // ページ表示時に現在地を取得する（未許可状態で勝手に許可ダイアログを出さない）。
+  const useCurrentLocation = document.body.dataset.useCurrentLocation === "true";
+  if (useCurrentLocation && navigator.geolocation && navigator.permissions?.query) {
+    try {
+      const permission = await navigator.permissions.query({ name: "geolocation" });
+      if (permission.state === "granted") {
+        const position = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, {
+            enableHighAccuracy: false,
+            timeout: 8000,
+            maximumAge: 300000
+          });
+        });
+        place = {
+          label: "現在地",
+          lat: position.coords.latitude,
+          lon: position.coords.longitude
+        };
+      }
+    } catch (error) {
+      // 位置情報が取得できない場合は、従来の設定地点の天気を表示する。
+      console.warn("現在地を使った天気取得に失敗したため、設定地点を使用します。", error);
+    }
+  }
 
   const url =
     `https://api.open-meteo.com/v1/forecast` +
