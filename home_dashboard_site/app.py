@@ -630,6 +630,11 @@ def selected_weather_place():
     return value if value in WEATHER_OPTIONS else "sano"
 
 
+def selected_use_current_location():
+    """現在地利用のサイト内設定。初期状態は許可しない。"""
+    return request.cookies.get("myHomeUseLocation", "no") == "yes"
+
+
 def filtered_events(now):
     """ホームの「今週の予定」用に学校行事・祝日・個人予定をまとめる。"""
     start = now.date()
@@ -752,7 +757,7 @@ def home():
         schedule_date_label=f"{selected_day.month}/{selected_day.day}({'月火水木金土日'[selected_day.weekday()]})",
         clock_date_label=f"{selected_day.year}年{selected_day.month}月{selected_day.day}日({'月火水木金土日'[selected_day.weekday()]})",
         class_name=class_name, class_names=CLASS_NAMES, weekday_short="月火水木金土日"[selected_day.weekday()],
-        weather_place=weather_place, weather_label=WEATHER_OPTIONS[weather_place], railway_label=ROUTE_OPTIONS[selected_route()])
+        weather_place=weather_place, weather_label=WEATHER_OPTIONS[weather_place], railway_label=ROUTE_OPTIONS[selected_route()], use_current_location=selected_use_current_location())
 
 @app.route("/special-timetable", methods=["GET", "POST"])
 def special_schedule():
@@ -2083,6 +2088,7 @@ def settings():
         weather_place = request.form.get("weather_place", "sano")
         appearance = request.form.get("appearance", "system")
         calendar_layout = request.form.get("calendar_layout", "scroll")
+        use_current_location = request.form.get("use_current_location", "no") == "yes"
         my_station = request.form.get("my_station", "").strip()
 
         if class_name not in CLASS_SCHEDULES:
@@ -2116,6 +2122,7 @@ def settings():
         response.set_cookie("myHomeWeather", weather_place, **cookie_options)
         response.set_cookie("myHomeAppearance", appearance, **cookie_options)
         response.set_cookie("myHomeCalendarLayout", calendar_layout, **cookie_options)
+        response.set_cookie("myHomeUseLocation", "yes" if use_current_location else "no", **cookie_options)
         if my_station:
             response.set_cookie("myHomeStation", my_station, **cookie_options)
         else:
@@ -2138,6 +2145,7 @@ def settings():
         ),
         station_options_by_route=MY_STATION_OPTIONS_BY_ROUTE,
         appearance=selected_appearance(),
+        use_current_location=selected_use_current_location(),
         calendar_layout=request.cookies.get("myHomeCalendarLayout", "scroll")
             if request.cookies.get("myHomeCalendarLayout", "scroll") in ("scroll", "compact")
             else "scroll",
@@ -2879,16 +2887,6 @@ def operation_page():
         timetable_line_id = route_key if route_key in valid_timetable_ids else "ryomo"
     timetable_station_names = list(TIMETABLE_LINE_CONFIG[timetable_line_id]["stations"].keys())
     timetable_transfers = TIMETABLE_TRANSFER_MAP.get(timetable_line_id, {})
-
-    # 駅名から、時刻表を表示できる全路線を引けるようにする。
-    # 同じ駅に複数路線がある場合は、JavaScript側でMy路線を優先する。
-    station_route_map = {}
-    for _line_id, _line_config in TIMETABLE_LINE_CONFIG.items():
-        if _line_id == "tobu_kinugawa":
-            continue
-        for _station_name in _line_config.get("stations", {}).keys():
-            station_route_map.setdefault(_station_name, []).append(_line_id)
-
     # 運行情報ページの両毛線駅選択は、小山～小俣までに限定する。
     # 桐生以遠の駅情報は列車詳細など既存機能のため設定側に残す。
     if timetable_line_id == "ryomo" and "小俣" in timetable_station_names:
@@ -2918,11 +2916,9 @@ def operation_page():
         operation_alerts=operation_alerts,
         railway_label=ROUTE_OPTIONS[route_key],
         weather_place=selected_weather_place(),
+        use_current_location=selected_use_current_location(),
         my_station=my_station,
         my_station_name=my_station,
-        my_station_route_ids=station_route_map.get(my_station, []),
-        station_route_map=station_route_map,
-        my_route_id=route_key,
         timetable_lines=timetable_lines,
         timetable_line_id=timetable_line_id,
         timetable_line_color=timetable_line_color,
