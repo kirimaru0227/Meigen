@@ -6963,8 +6963,7 @@ html body .tt-page .tt-neighbor-panel {
 
 
 /* ==================================================
-   フラッシュメッセージ：「設定を保存しました」などを画面中央に表示
-   Safari通常表示・ホーム画面アプリの両方に対応
+   フラッシュメッセージ：中央に見やすく表示
    ================================================== */
 .flash-messages {
   position: fixed !important;
@@ -6974,28 +6973,72 @@ html body .tt-page .tt-neighbor-panel {
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
-  padding: calc(16px + env(safe-area-inset-top, 0px))
-           16px
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 16px
            calc(16px + env(safe-area-inset-bottom, 0px)) !important;
   margin: 0 !important;
   pointer-events: none !important;
 }
 
 .flash-message {
+  position: relative !important;
   display: block !important;
-  width: fit-content !important;
-  max-width: min(420px, calc(100vw - 40px)) !important;
+  width: max-content !important;
+  min-width: min(280px, calc(100vw - 32px)) !important;
+  max-width: min(440px, calc(100vw - 32px)) !important;
+  min-height: 76px !important;
   box-sizing: border-box !important;
-  padding: 14px 22px !important;
+  padding: 22px 64px 22px 24px !important;
   border: 1px solid var(--border-color, rgba(127,127,127,.22)) !important;
   border-radius: 14px !important;
   background: var(--card-bg, #ffffff) !important;
   color: var(--text-color, #222222) !important;
   box-shadow: 0 8px 28px rgba(0,0,0,.20) !important;
-  text-align: center !important;
+  text-align: left !important;
+  font-size: 1rem !important;
   font-weight: 700 !important;
-  line-height: 1.5 !important;
+  line-height: 1.6 !important;
   overflow-wrap: anywhere !important;
+  pointer-events: auto !important;
+}
+
+.flash-message-text {
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.flash-message-close {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  z-index: 2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: inherit !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 28px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  opacity: .8 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+}
+
+.flash-message-close:hover {
+  background: rgba(127, 127, 127, .14) !important;
+  opacity: 1 !important;
 }
 
 body.dark .flash-message,
