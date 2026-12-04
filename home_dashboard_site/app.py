@@ -2115,7 +2115,7 @@ def settings():
             return_to = url_for("home")
 
         response = make_response(redirect(return_to))
-        flash("設定を保存しました", "settings-saved")
+        flash({"text": "設定を保存しました", "return_to": return_to}, "settings-saved")
 
         cookie_options = {
             "max_age": 60 * 60 * 24 * 365,
