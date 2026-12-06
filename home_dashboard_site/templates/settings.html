@@ -163,20 +163,14 @@
     });
   }
 
-  // 天気の「位置情報を利用」は、設定で「許可する」が選択され、
-  // さらにブラウザ側の位置情報権限も許可(granted)の場合だけ表示する。
+  // 天気の「位置情報を利用」は、サイト内設定で「許可する」が
+  // 選択されている間、ブラウザ側の権限状態にかかわらず常に表示する。
   const weatherLocationOption = document.querySelector('[data-weather-location-option]');
   const weatherLocationRadio = weatherLocationOption?.querySelector('input[name="weather_place"]');
-  let geolocationPermission = null;
-  let permissionChangeHandlerAttached = false;
 
-  function isLocationAllowedInSiteSettings() {
-    return document.querySelector('input[name="use_current_location"]:checked')?.value === 'yes';
-  }
-
-  function applyWeatherLocationVisibility(browserGranted) {
+  function updateWeatherLocationOption() {
     if (!weatherLocationOption) return;
-    const allowed = isLocationAllowedInSiteSettings() && browserGranted;
+    const allowed = isLocationAllowedInSiteSettings();
     weatherLocationOption.hidden = !allowed;
     if (!allowed && weatherLocationRadio?.checked) {
       const fallback = document.querySelector('input[name="weather_place"]:not([value="current_location"])');
@@ -184,35 +178,8 @@
     }
   }
 
-  async function updateWeatherLocationOption() {
-    if (!weatherLocationOption) return;
-    // 「許可する」が選ばれていなければ、権限状態に関係なく非表示。
-    if (!isLocationAllowedInSiteSettings()) {
-      applyWeatherLocationVisibility(false);
-      return;
-    }
-
-    // Permissions API対応ブラウザでは、ブラウザ側もgrantedのときだけ表示。
-    // 非対応ブラウザでは、設定画面で「許可する」を選び、位置情報取得に
-    // 成功した場合に限って表示する。
-    if (navigator.permissions?.query) {
-      try {
-        geolocationPermission = await navigator.permissions.query({ name: 'geolocation' });
-        if (!permissionChangeHandlerAttached) {
-          geolocationPermission.addEventListener?.('change', () => {
-            applyWeatherLocationVisibility(geolocationPermission.state === 'granted');
-          });
-          permissionChangeHandlerAttached = true;
-        }
-        applyWeatherLocationVisibility(geolocationPermission.state === 'granted');
-        return;
-      } catch (error) {
-        // APIの問い合わせに失敗した場合は、許可を確認できないため非表示。
-        applyWeatherLocationVisibility(false);
-        return;
-      }
-    }
-    applyWeatherLocationVisibility(locationPermissionGrantedThisPage);
+  function isLocationAllowedInSiteSettings() {
+    return document.querySelector('input[name="use_current_location"]:checked')?.value === 'yes';
   }
 
   locationOptions.forEach(option => {
