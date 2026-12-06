@@ -701,12 +701,13 @@ async function loadWeather(options = {}) {
       }
     };
 
+    // 位置情報の取得中は案内文とボタンを表示しない。
+    // 取得に失敗した場合は showLocationError() が再取得ボタンを表示する。
     if (retryButton) {
-      retryButton.hidden = false;
+      retryButton.hidden = true;
       retryButton.disabled = true;
-      retryButton.textContent = "位置情報を取得中…";
     }
-    if (description) description.textContent = "現在地を取得中…";
+    if (description) description.textContent = "";
 
     try {
       const position = await getWeatherPosition();
