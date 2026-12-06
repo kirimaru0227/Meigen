@@ -546,8 +546,8 @@ function describeWeather(code) {
 // ==================================================
 
 async function getCurrentLocationName(latitude, longitude) {
-  // 都道府県名は付けず、市区町村名だけを返す。
-  // 地名を特定できない場合は「現在地」と表示する。
+  // 地名取得APIは通信環境や地域によって返す項目が異なるため、
+  // 2つのサービスを順番に試し、市区町村名を優先して表示する。
   const fetchJsonWithTimeout = async (url, timeoutMs = 6000) => {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
@@ -564,7 +564,17 @@ async function getCurrentLocationName(latitude, longitude) {
     }
   };
 
-  // まずBigDataCloudで市区町村名を取得する。
+  const formatMunicipality = (prefecture, municipality) => {
+    if (!municipality) return "";
+    if (prefecture && municipality !== prefecture && !municipality.startsWith(prefecture)) {
+      return `${prefecture} ${municipality}`;
+    }
+    return municipality;
+  };
+
+  let knownPrefecture = "";
+
+  // まず従来のBigDataCloudで取得する。
   try {
     const endpoint =
       `https://api.bigdatacloud.net/data/reverse-geocode-client` +
@@ -572,15 +582,24 @@ async function getCurrentLocationName(latitude, longitude) {
       `&longitude=${encodeURIComponent(longitude)}` +
       `&localityLanguage=ja`;
     const data = await fetchJsonWithTimeout(endpoint, 4500);
-    const municipality = data.city || data.locality || "";
-    if (typeof municipality === "string" && municipality.trim()) {
-      return municipality.trim();
-    }
+    knownPrefecture = data.principalSubdivision || "";
+
+    const administrative = Array.isArray(data.localityInfo?.administrative)
+      ? data.localityInfo.administrative
+      : [];
+    const administrativeNames = administrative
+      .filter(item => item && typeof item.name === "string" && item.name.trim())
+      .sort((a, b) => (Number(b.order) || 0) - (Number(a.order) || 0));
+
+    const municipality = data.city || data.locality ||
+      administrativeNames[0]?.name || "";
+    const label = formatMunicipality(knownPrefecture, municipality);
+    if (label) return label;
   } catch (error) {
     console.warn("BigDataCloudで地名を取得できませんでした:", error);
   }
 
-  // BigDataCloudで取得できない場合はOpenStreetMapで再検索する。
+  // BigDataCloudで市区町村名が取れない場合は、OpenStreetMapで再検索する。
   try {
     const endpoint =
       `https://nominatim.openstreetmap.org/reverse?format=jsonv2` +
@@ -590,15 +609,17 @@ async function getCurrentLocationName(latitude, longitude) {
     const data = await fetchJsonWithTimeout(endpoint, 6500);
     const address = data.address || {};
     const municipality = address.city || address.town || address.village ||
-      address.municipality || "";
-    if (typeof municipality === "string" && municipality.trim()) {
-      return municipality.trim();
-    }
+      address.municipality || address.city_district || "";
+    const prefecture = address.state || address.province || address.region || knownPrefecture;
+    const label = formatMunicipality(prefecture, municipality);
+    if (label) return label;
+    if (prefecture) return `${prefecture}周辺`;
   } catch (error) {
     console.warn("OpenStreetMapで地名を取得できませんでした:", error);
   }
 
-  return "現在地";
+  // 地名が特定できないときに、誤った市区町村名を表示しない。
+  return knownPrefecture ? `${knownPrefecture}周辺` : "市区町村名を取得できません";
 }
 
 
@@ -683,7 +704,7 @@ async function loadWeather(options = {}) {
       retryButton.disabled = true;
       retryButton.textContent = "位置情報を取得中…";
     }
-    if (description) description.textContent = "現在地を取得しています…";
+    if (description) description.textContent = "現在地を取得中…";
 
     try {
       const position = await getWeatherPosition();
