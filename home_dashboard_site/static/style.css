@@ -7098,3 +7098,25 @@ body.dark .flash-message,
   }
   /* アイコン・文字・各項目のサイズは共通設定（元のサイズ）を維持 */
 }
+
+
+/* ホーム画面の天気：位置情報の再取得 */
+.weather-location-retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    min-height: 34px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface, transparent);
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.weather-location-retry[hidden] { display: none !important; }
+.weather-location-retry:disabled { opacity: .65; cursor: wait; }

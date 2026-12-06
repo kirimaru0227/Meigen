@@ -579,73 +579,110 @@ async function getCurrentLocationName(latitude, longitude) {
 
 
 // ==================================================
+// iPhoneホーム画面アプリ向けの位置情報取得
+// ==================================================
+
+function getWeatherPosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject({ code: 0, message: "この環境では位置情報を利用できません。" });
+      return;
+    }
+
+    // iOSのホーム画面アプリではPermissions APIの状態が
+    // Safari本体と異なる場合があるため、事前照会せず直接取得する。
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        // ネットワーク位置情報で精度が極端に低い場合だけGPS精度で再取得する。
+        if (position.coords.accuracy > 10000) {
+          navigator.geolocation.getCurrentPosition(
+            resolve,
+            () => resolve(position),
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+          );
+        } else {
+          resolve(position);
+        }
+      },
+      reject,
+      { enableHighAccuracy: false, timeout: 20000, maximumAge: 300000 }
+    );
+  });
+}
+
+function weatherLocationErrorMessage(error) {
+  if (error?.code === 1) return "位置情報が許可されていません。iPhoneの設定でこのWebアプリの位置情報を許可してください。";
+  if (error?.code === 2) return "現在地を特定できません。iPhoneの位置情報サービスをオンにして、通信環境のよい場所で再取得してください。";
+  if (error?.code === 3) return "位置情報の取得に時間がかかっています。「再取得」を押してもう一度お試しください。";
+  return error?.message || "位置情報を取得できませんでした。「再取得」をお試しください。";
+}
+
+// ==================================================
 // 選択した地点の天気予報を取得
 // ==================================================
 
-async function loadWeather() {
+async function loadWeather(options = {}) {
   const key = document.body.dataset.weatherPlace || "sano";
   let place = WEATHER_PLACES[key] || WEATHER_PLACES.sano;
 
-  // 設定で現在地利用が有効かつ、ブラウザ側でも許可済みの場合だけ
-  // ページ表示時に現在地を取得する（未許可状態で勝手に許可ダイアログを出さない）。
+  // 現在地利用が選択されている場合は、許可状態を事前照会せず直接取得する。
+  // iPhoneのホーム画面アプリではPermissions APIが正しい状態を返さない場合がある。
   const useCurrentLocation =
     key === "current_location" &&
     document.body.dataset.useCurrentLocation === "true";
   if (useCurrentLocation) {
-    // 「位置情報を利用する」が選択されている場合、取得失敗時に
-    // 既定地点（佐野市）へ黙って切り替えない。
     const location = document.getElementById("weatherLocation");
     const description = document.getElementById("weatherDesc");
     const temperature = document.getElementById("weatherTemp");
     const maximum = document.getElementById("weatherMax");
     const minimum = document.getElementById("weatherMin");
     const rain = document.getElementById("weatherRain");
+    const retryButton = document.getElementById("weatherLocationRetry");
 
-    const showLocationError = (message) => {
-      console.warn(message);
-      if (location) location.textContent = "現在地を取得できません";
-      if (description) description.textContent = "位置情報を確認してください";
+    const showLocationError = (error) => {
+      console.warn("現在地の取得に失敗しました:", error);
+      if (location) location.textContent = "現在地";
+      if (description) description.textContent = weatherLocationErrorMessage(error);
       if (temperature) temperature.textContent = "--°";
       if (maximum) maximum.textContent = "--°";
       if (minimum) minimum.textContent = "--°";
       if (rain) rain.textContent = "--%";
+      if (retryButton) {
+        retryButton.hidden = false;
+        retryButton.disabled = false;
+        retryButton.textContent = "位置情報を再取得";
+      }
     };
 
-    if (!navigator.geolocation) {
-      showLocationError("このブラウザでは位置情報を利用できません。");
-      return;
+    if (retryButton) {
+      retryButton.hidden = false;
+      retryButton.disabled = true;
+      retryButton.textContent = "位置情報を取得中…";
     }
+    if (description) description.textContent = "現在地を取得しています…";
 
     try {
-      let permissionState = "granted";
-      if (navigator.permissions?.query) {
-        const permission = await navigator.permissions.query({ name: "geolocation" });
-        permissionState = permission.state;
-      }
-      if (permissionState !== "granted") {
-        showLocationError("ブラウザの位置情報許可が必要です。");
-        return;
-      }
-
-      const position = await new Promise((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(resolve, reject, {
-          enableHighAccuracy: true,
-          timeout: 15000,
-          maximumAge: 0
-        });
-      });
+      const position = await getWeatherPosition();
       const latitude = position.coords.latitude;
       const longitude = position.coords.longitude;
-      console.info("天気取得に使用する現在地座標:", latitude, longitude);
+      console.info("天気取得に使用する現在地座標:", latitude, longitude, "精度:", position.coords.accuracy);
       place = {
         label: await getCurrentLocationName(latitude, longitude),
         lat: latitude,
         lon: longitude
       };
+      if (retryButton) {
+        retryButton.hidden = true;
+        retryButton.disabled = false;
+        retryButton.textContent = "位置情報を再取得";
+      }
     } catch (error) {
-      showLocationError("現在地を使った天気取得に失敗しました。設定地点には切り替えません。");
+      showLocationError(error);
       return;
     }
+  } else {
+    const retryButton = document.getElementById("weatherLocationRetry");
+    if (retryButton) retryButton.hidden = true;
   }
 
   const url =
@@ -781,5 +818,13 @@ updateBottomNavIcons();
 
 // 天気表示があるページだけで取得
 if (document.getElementById("weatherTemp")) {
+  const retryButton = document.getElementById("weatherLocationRetry");
+  if (retryButton) {
+    retryButton.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      loadWeather({ userInitiated: true });
+    });
+  }
   loadWeather();
 }
