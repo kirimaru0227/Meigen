@@ -564,12 +564,14 @@ async function getCurrentLocationName(latitude, longitude) {
     }
   };
 
+  // 地点名には都道府県名を付けず、市区町村名だけを表示する。
   const formatMunicipality = (prefecture, municipality) => {
     if (!municipality) return "";
-    if (prefecture && municipality !== prefecture && !municipality.startsWith(prefecture)) {
-      return `${prefecture} ${municipality}`;
+    let name = String(municipality).trim();
+    if (prefecture && name.startsWith(prefecture)) {
+      name = name.slice(prefecture.length).trim();
     }
-    return municipality;
+    return name;
   };
 
   let knownPrefecture = "";
@@ -613,13 +615,13 @@ async function getCurrentLocationName(latitude, longitude) {
     const prefecture = address.state || address.province || address.region || knownPrefecture;
     const label = formatMunicipality(prefecture, municipality);
     if (label) return label;
-    if (prefecture) return `${prefecture}周辺`;
+
   } catch (error) {
     console.warn("OpenStreetMapで地名を取得できませんでした:", error);
   }
 
   // 地名が特定できないときに、誤った市区町村名を表示しない。
-  return knownPrefecture ? `${knownPrefecture}周辺` : "市区町村名を取得できません";
+  return "現在地";
 }
 
 
