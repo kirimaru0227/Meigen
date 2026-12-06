@@ -511,7 +511,7 @@
     </div>
   </a>
 
-  <article class="card weather-card" id="weather" tabindex="0" role="button" aria-label="今日の天気。タップすると最高気温、最低気温、降水確率を表示します" aria-expanded="false">
+  <article class="card weather-card" id="weather">
     <div class="card-heading">
       <img
         class="heading-icon-image custom-icon"
@@ -551,6 +551,8 @@
         <strong id="weatherRain">--%</strong>
       </div>
     </div>
+
+    <button type="button" class="weather-location-retry" id="weatherLocationRetry" hidden>位置情報を再取得</button>
   </article>
 </section>
 

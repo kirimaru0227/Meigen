@@ -24,7 +24,7 @@
   >
 
   <title>{% block title %}迷言{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261206-settings-weather-nav-v3">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261206-settings-weather-nav-v4">
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -337,6 +337,6 @@
       }, true);
     })();
   </script>
-  <script src="{{ url_for('static', filename='app.js') }}?v=20261206-weather-location-v1"></script>
+  <script src="{{ url_for('static', filename='app.js') }}?v=20261206-weather-location-v2"></script>
 </body>
 </html>
