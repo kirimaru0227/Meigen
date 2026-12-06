@@ -546,35 +546,59 @@ function describeWeather(code) {
 // ==================================================
 
 async function getCurrentLocationName(latitude, longitude) {
+  // 都道府県名は付けず、市区町村名だけを返す。
+  // 地名を特定できない場合は「現在地」と表示する。
+  const fetchJsonWithTimeout = async (url, timeoutMs = 6000) => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(url, {
+        cache: "no-store",
+        signal: controller.signal,
+        headers: { "Accept": "application/json" }
+      });
+      if (!response.ok) throw new Error(`reverse geocoding failed: HTTP ${response.status}`);
+      return await response.json();
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  };
+
+  // まずBigDataCloudで市区町村名を取得する。
   try {
     const endpoint =
       `https://api.bigdatacloud.net/data/reverse-geocode-client` +
       `?latitude=${encodeURIComponent(latitude)}` +
       `&longitude=${encodeURIComponent(longitude)}` +
       `&localityLanguage=ja`;
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4500);
-    let response;
-    try {
-      response = await fetch(endpoint, { cache: "no-store", signal: controller.signal });
-    } finally {
-      clearTimeout(timeoutId);
+    const data = await fetchJsonWithTimeout(endpoint, 4500);
+    const municipality = data.city || data.locality || "";
+    if (typeof municipality === "string" && municipality.trim()) {
+      return municipality.trim();
     }
-    if (!response.ok) throw new Error(`reverse geocoding failed: HTTP ${response.status}`);
-    const data = await response.json();
-
-    const prefecture = data.principalSubdivision || "";
-    const municipality = data.city || data.locality ||
-      data.localityInfo?.administrative?.slice().reverse().find(item => item.name)?.name || "";
-    if (prefecture && municipality && prefecture !== municipality) {
-      return `${prefecture} ${municipality}`;
-    }
-    if (municipality) return municipality;
-    if (prefecture) return `${prefecture}周辺`;
   } catch (error) {
-    console.warn("現在地の地名を取得できませんでした:", error);
+    console.warn("BigDataCloudで地名を取得できませんでした:", error);
   }
-  return "現在地周辺";
+
+  // BigDataCloudで取得できない場合はOpenStreetMapで再検索する。
+  try {
+    const endpoint =
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2` +
+      `&lat=${encodeURIComponent(latitude)}` +
+      `&lon=${encodeURIComponent(longitude)}` +
+      `&zoom=10&addressdetails=1&accept-language=ja`;
+    const data = await fetchJsonWithTimeout(endpoint, 6500);
+    const address = data.address || {};
+    const municipality = address.city || address.town || address.village ||
+      address.municipality || "";
+    if (typeof municipality === "string" && municipality.trim()) {
+      return municipality.trim();
+    }
+  } catch (error) {
+    console.warn("OpenStreetMapで地名を取得できませんでした:", error);
+  }
+
+  return "現在地";
 }
 
 
