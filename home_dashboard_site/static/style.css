@@ -7046,3 +7046,74 @@ body.dark .flash-message,
   background: var(--card-bg, #252525) !important;
   color: var(--text-color, #f5f5f5) !important;
 }
+
+
+/* 設定保存通知を運行情報ページの中央通知と同じデザインに統一 */
+.flash-messages:has(.flash-message-settings-saved)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: rgba(0, 0, 0, .38);
+  pointer-events: none;
+}
+.flash-message-settings-saved {
+  z-index: 1 !important;
+  width: max-content !important;
+  min-width: min(280px, calc(100vw - 36px)) !important;
+  max-width: min(440px, calc(100vw - 36px)) !important;
+  min-height: 0 !important;
+  padding: 24px 42px 20px 22px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, .28) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.65 !important;
+  text-align: center !important;
+}
+.flash-message-settings-saved .flash-message-text {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+.flash-message-settings-saved .flash-message-close {
+  top: 5px !important;
+  right: 7px !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  border-radius: 50% !important;
+  font-size: 25px !important;
+}
+
+/* iPhoneのホーム画面アプリ版は下部メニューの高さを縮小 */
+@media (max-width: 620px) {
+  body.app-standalone {
+    padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.app-standalone .bottom-nav {
+    min-height: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 2px 4px calc(2px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.app-standalone .bottom-nav > .nav-item {
+    min-height: 42px !important;
+    padding: 1px 1px !important;
+    gap: 2px !important;
+  }
+  body.app-standalone .bottom-nav > .nav-item > .nav-icon,
+  body.app-standalone .bottom-nav > .nav-item > img.nav-icon {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    max-width: 22px !important;
+    flex-basis: 22px !important;
+  }
+  body.app-standalone .bottom-nav > .nav-item > span {
+    font-size: 9px !important;
+    line-height: 1.15 !important;
+  }
+}

@@ -588,7 +588,9 @@ async function loadWeather() {
 
   // 設定で現在地利用が有効かつ、ブラウザ側でも許可済みの場合だけ
   // ページ表示時に現在地を取得する（未許可状態で勝手に許可ダイアログを出さない）。
-  const useCurrentLocation = document.body.dataset.useCurrentLocation === "true";
+  const useCurrentLocation =
+    key === "current_location" &&
+    document.body.dataset.useCurrentLocation === "true";
   if (useCurrentLocation && navigator.geolocation) {
     try {
       // Permissions API非対応ブラウザでは、設定画面で許可操作済みであることを前提に取得する。
