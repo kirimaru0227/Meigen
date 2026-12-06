@@ -6922,8 +6922,7 @@ html body .tt-page .tt-neighbor-panel {
     padding-bottom: 12px !important;
   }
 
-  /* Safari通常表示・ホーム画面アプリ表示の下部メニューを統一 */
-  .bottom-nav,
+  /* iPhoneのホーム画面アプリ版だけ下部メニューを調整 */
   body.app-standalone .bottom-nav {
     box-sizing: border-box !important;
     height: auto !important;
@@ -6932,7 +6931,7 @@ html body .tt-page .tt-neighbor-panel {
     bottom: 0 !important;
   }
 
-  .bottom-nav > .nav-item {
+  body.app-standalone .bottom-nav > .nav-item {
     min-height: 48px !important;
     padding: 3px 1px !important;
   }
