@@ -117,6 +117,7 @@
 <body
   data-weather-place="{{ weather_place|default('sano') }}"
   data-appearance="{{ appearance|default('system') }}"
+  data-use-current-location="{{ 'true' if use_current_location|default(false) else 'false' }}"
   data-analytics-page="{{ analytics_current_page|default('不明') }}"
 >
   <header class="topbar">
