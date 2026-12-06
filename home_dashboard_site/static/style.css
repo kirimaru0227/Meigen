@@ -6931,11 +6931,6 @@ html body .tt-page .tt-neighbor-panel {
     bottom: 0 !important;
   }
 
-  body.app-standalone .bottom-nav > .nav-item {
-    min-height: 48px !important;
-    padding: 3px 1px !important;
-  }
-
   .calendar-card.calendar-layout-compact .calendar-day {
     height: clamp(46px, calc((100vw - 44px) / 7 * 1.10), 66px);
     min-height: 0 !important;
@@ -7089,30 +7084,16 @@ body.dark .flash-message,
   font-size: 25px !important;
 }
 
-/* iPhoneのホーム画面アプリ版は下部メニューの高さを縮小 */
+/* iPhoneのホーム画面アプリ版だけ、下部メニューの上下余白を詰めて高さを縮小 */
 @media (max-width: 620px) {
   body.app-standalone {
     padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
   }
   body.app-standalone .bottom-nav {
-    min-height: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
     padding: 2px 4px calc(2px + env(safe-area-inset-bottom, 0px)) !important;
   }
-  body.app-standalone .bottom-nav > .nav-item {
-    min-height: 42px !important;
-    padding: 1px 1px !important;
-    gap: 2px !important;
-  }
-  body.app-standalone .bottom-nav > .nav-item > .nav-icon,
-  body.app-standalone .bottom-nav > .nav-item > img.nav-icon {
-    width: 22px !important;
-    height: 22px !important;
-    min-width: 22px !important;
-    max-width: 22px !important;
-    flex-basis: 22px !important;
-  }
-  body.app-standalone .bottom-nav > .nav-item > span {
-    font-size: 9px !important;
-    line-height: 1.15 !important;
-  }
+  /* アイコン・文字・各項目のサイズは共通設定（元のサイズ）を維持 */
 }
