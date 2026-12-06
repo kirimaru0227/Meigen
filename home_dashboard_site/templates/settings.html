@@ -60,8 +60,8 @@
     <div class="setting-options setting-choice-list" role="radiogroup" aria-label="位置情報の利用">
       <label class="choice-option"><input type="radio" name="use_current_location" value="yes" {% if use_current_location %}checked{% endif %}><span>許可する</span></label>
       <label class="choice-option"><input type="radio" name="use_current_location" value="no" {% if not use_current_location %}checked{% endif %}><span>許可しない</span></label>
-      <p class="setting-description" id="locationPermissionStatus" role="status" aria-live="polite">「許可する」を選ぶと、ブラウザの位置情報許可画面が表示されます。許可後は、現在地近くの駅の検索とホーム画面の天気に現在地を使用します。</p>
-      <p class="setting-description">ブラウザ側で「今回のみ許可」を選んだ場合や、ブラウザ設定で許可を取り消した場合は、再度許可が必要です。「許可しない」を選ぶと、このサイトでは現在地を使用しません。</p>
+      <p class="setting-description" id="locationPermissionStatus" role="status" aria-live="polite">「許可する」を押すと、その場でブラウザの位置情報許可画面が表示されます。選択した設定は「設定を保存」を押すと保存されます。</p>
+      <p class="setting-description">「許可する」を選択して保存すると、位置情報が利用可能な場合に現在地近くの駅の検索やホーム画面の天気に使用します。「許可しない」を選択して保存すると、このサイトでは位置情報を使用しません。</p>
     </div>
   </details>
 
@@ -117,31 +117,22 @@
   const locationPermissionStatus = document.getElementById('locationPermissionStatus');
   const locationOptions = document.querySelectorAll('input[name="use_current_location"]');
 
-  // 「許可する」の選択操作をきっかけにブラウザの許可画面を表示する。
-  // 許可されなかった場合は、サイト内の選択も「許可しない」に戻す。
-  locationOptions.forEach(option => option.addEventListener('change', () => {
-    if (option.value === 'no') {
-      if (locationPermissionStatus) locationPermissionStatus.textContent = 'このサイトでは現在地を使用しません。';
-      return;
-    }
+  // 「許可する」を押したタイミングでブラウザの許可確認を行う。
+  // ブラウザ側で拒否された場合も、サイト内の選択状態は変更しない。
+  function requestLocationPermission() {
     if (!navigator.geolocation) {
-      option.checked = false;
-      const denyOption = document.querySelector('input[name="use_current_location"][value="no"]');
-      if (denyOption) denyOption.checked = true;
       if (locationPermissionStatus) locationPermissionStatus.textContent = 'このブラウザでは位置情報を利用できません。';
       return;
     }
+
     if (locationPermissionStatus) locationPermissionStatus.textContent = 'ブラウザの許可を確認しています…';
     navigator.geolocation.getCurrentPosition(
       () => {
         if (locationPermissionStatus) locationPermissionStatus.textContent = '位置情報が許可されました。「設定を保存」を押すと利用を開始します。';
       },
       error => {
-        option.checked = false;
-        const denyOption = document.querySelector('input[name="use_current_location"][value="no"]');
-        if (denyOption) denyOption.checked = true;
         const messages = {
-          1: '位置情報は許可されませんでした。ブラウザのサイト設定を確認してください。',
+          1: '位置情報は許可されませんでした。ブラウザのサイト設定を確認してください。「設定を保存」で選択した設定を保存できます。',
           2: '現在地を取得できませんでした。位置情報サービスを確認してください。',
           3: '位置情報の確認がタイムアウトしました。もう一度お試しください。'
         };
@@ -149,7 +140,20 @@
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
     );
-  }));
+  }
+
+  const allowLocationOption = document.querySelector('input[name="use_current_location"][value="yes"]');
+  const denyLocationOption = document.querySelector('input[name="use_current_location"][value="no"]');
+
+  // clickなら、すでに「許可する」が選択済みの場合にも押下を検知できる。
+  if (allowLocationOption) {
+    allowLocationOption.addEventListener('click', requestLocationPermission);
+  }
+  if (denyLocationOption) {
+    denyLocationOption.addEventListener('change', () => {
+      if (locationPermissionStatus) locationPermissionStatus.textContent = '「設定を保存」を押すと、このサイトでは位置情報を使用しない設定になります。';
+    });
+  }
 
   function updateMyStations() {
     const selectedRoute = document.querySelector('input[name="my_route"]:checked')?.value || '';
