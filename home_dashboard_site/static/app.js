@@ -591,33 +591,60 @@ async function loadWeather() {
   const useCurrentLocation =
     key === "current_location" &&
     document.body.dataset.useCurrentLocation === "true";
-  if (useCurrentLocation && navigator.geolocation) {
+  if (useCurrentLocation) {
+    // 「位置情報を利用する」が選択されている場合、取得失敗時に
+    // 既定地点（佐野市）へ黙って切り替えない。
+    const location = document.getElementById("weatherLocation");
+    const description = document.getElementById("weatherDesc");
+    const temperature = document.getElementById("weatherTemp");
+    const maximum = document.getElementById("weatherMax");
+    const minimum = document.getElementById("weatherMin");
+    const rain = document.getElementById("weatherRain");
+
+    const showLocationError = (message) => {
+      console.warn(message);
+      if (location) location.textContent = "現在地を取得できません";
+      if (description) description.textContent = "位置情報を確認してください";
+      if (temperature) temperature.textContent = "--°";
+      if (maximum) maximum.textContent = "--°";
+      if (minimum) minimum.textContent = "--°";
+      if (rain) rain.textContent = "--%";
+    };
+
+    if (!navigator.geolocation) {
+      showLocationError("このブラウザでは位置情報を利用できません。");
+      return;
+    }
+
     try {
-      // Permissions API非対応ブラウザでは、設定画面で許可操作済みであることを前提に取得する。
       let permissionState = "granted";
       if (navigator.permissions?.query) {
         const permission = await navigator.permissions.query({ name: "geolocation" });
         permissionState = permission.state;
       }
-      if (permissionState === "granted") {
-        const position = await new Promise((resolve, reject) => {
-          navigator.geolocation.getCurrentPosition(resolve, reject, {
-            enableHighAccuracy: false,
-            timeout: 8000,
-            maximumAge: 300000
-          });
-        });
-        const latitude = position.coords.latitude;
-        const longitude = position.coords.longitude;
-        place = {
-          label: await getCurrentLocationName(latitude, longitude),
-          lat: latitude,
-          lon: longitude
-        };
+      if (permissionState !== "granted") {
+        showLocationError("ブラウザの位置情報許可が必要です。");
+        return;
       }
+
+      const position = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 0
+        });
+      });
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+      console.info("天気取得に使用する現在地座標:", latitude, longitude);
+      place = {
+        label: await getCurrentLocationName(latitude, longitude),
+        lat: latitude,
+        lon: longitude
+      };
     } catch (error) {
-      // 位置情報が取得できない場合は、従来の設定地点の天気を表示する。
-      console.warn("現在地を使った天気取得に失敗したため、設定地点を使用します。", error);
+      showLocationError("現在地を使った天気取得に失敗しました。設定地点には切り替えません。");
+      return;
     }
   }
 
