@@ -24,7 +24,7 @@
   >
 
   <title>{% block title %}迷言{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261205-calendar-responsive-v2">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=20261206-settings-weather-nav-v1">
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -186,7 +186,7 @@
       {% if messages %}
         <section class="flash-messages" aria-live="polite" aria-atomic="true">
           {% for category, message in messages %}
-            <div class="flash-message flash-message-{{ category|e }}">
+            <div class="flash-message flash-message-{{ category|e }}{% if category == 'settings-saved' %} flash-message-settings-saved{% endif %}">
               <span class="flash-message-text">{{ message.text if category == 'settings-saved' and message is mapping else message }}</span>
               <button
                 type="button"
@@ -337,6 +337,6 @@
       }, true);
     })();
   </script>
-  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}?v=20261206-weather-location-v1"></script>
 </body>
 </html>

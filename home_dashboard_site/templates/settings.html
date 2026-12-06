@@ -72,7 +72,12 @@
       <span class="setting-toggle-icon" aria-hidden="true"></span>
     </summary>
     <div class="setting-options setting-choice-list" role="radiogroup" aria-label="天気">
-      {% for key, label in weather_options.items() %}<label class="choice-option"><input type="radio" name="weather_place" value="{{ key }}" {% if key == weather_place %}checked{% endif %}><span>{{ label }}</span></label>{% endfor %}
+      {% for key, label in weather_options.items() %}
+        <label class="choice-option" {% if key == 'current_location' %}data-weather-location-option hidden{% endif %}>
+          <input type="radio" name="weather_place" value="{{ key }}" {% if key == weather_place %}checked{% endif %}>
+          <span>{{ label }}</span>
+        </label>
+      {% endfor %}
     </div>
   </details>
 
@@ -154,6 +159,37 @@
       if (locationPermissionStatus) locationPermissionStatus.textContent = '「設定を保存」を押すと、このサイトでは位置情報を使用しない設定になります。';
     });
   }
+
+  // 「位置情報を利用する」は、サイト設定だけでなくブラウザ側も
+  // geolocationを許可している場合に限って選択肢を表示する。
+  const weatherLocationOption = document.querySelector('[data-weather-location-option]');
+  const weatherLocationRadio = weatherLocationOption?.querySelector('input[name="weather_place"]');
+  async function updateWeatherLocationOption() {
+    if (!weatherLocationOption) return;
+    let isGranted = false;
+    try {
+      if (navigator.permissions?.query) {
+        const permission = await navigator.permissions.query({ name: 'geolocation' });
+        isGranted = permission.state === 'granted';
+        permission.addEventListener?.('change', () => {
+          const allowed = permission.state === 'granted';
+          weatherLocationOption.hidden = !allowed;
+          if (!allowed && weatherLocationRadio?.checked) {
+            const fallback = document.querySelector('input[name="weather_place"]:not([value="current_location"])');
+            if (fallback) fallback.checked = true;
+          }
+        });
+      }
+    } catch (error) {
+      isGranted = false;
+    }
+    weatherLocationOption.hidden = !isGranted;
+    if (!isGranted && weatherLocationRadio?.checked) {
+      const fallback = document.querySelector('input[name="weather_place"]:not([value="current_location"])');
+      if (fallback) fallback.checked = true;
+    }
+  }
+  updateWeatherLocationOption();
 
   function updateMyStations() {
     const selectedRoute = document.querySelector('input[name="my_route"]:checked')?.value || '';

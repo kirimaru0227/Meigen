@@ -11,7 +11,7 @@
         {% set current_timetable_line.name = item.name %}
     {% endif %}
 {% endfor %}
-<div class="page-container operation-page" data-timetable-line="{{ timetable_line_id }}" style="--timetable-line-color: {{ timetable_line_color }}; --timetable-line-text-color: {{ timetable_line_text_color }};">
+<div class="page-container operation-page" data-timetable-line="{{ timetable_line_id }}" data-my-route="{{ my_route_id }}" style="--timetable-line-color: {{ timetable_line_color }}; --timetable-line-text-color: {{ timetable_line_text_color }};">
 
     <header class="page-header timetable-page-header">
         <h1 class="timetable-page-title">
@@ -554,6 +554,10 @@ if (myStationButton) {
         {id: "station_155", name: "逗子駅", lat: 35.297538, lon: 139.579609}
     ];
 
+    // 駅名ごとの所属路線（app.pyの全時刻表路線設定から生成）
+    const stationLinesByName = {{ nearest_station_lines|tojson }};
+    const preferredMyRoute = document.querySelector(".operation-page")?.dataset.myRoute || "";
+
     function distanceInKm(lat1, lon1, lat2, lon2) {
         const earthRadius = 6371;
         const toRadians = degrees => degrees * Math.PI / 180;
@@ -596,13 +600,28 @@ if (myStationButton) {
                 let nearestDistance = Infinity;
 
                 for (const station of stations) {
+                    const normalizedName = station.name
+                        .replace(/[駅\s　]/g, "");
+                    const servingLines = stationLinesByName[normalizedName] || [];
+                    if (!servingLines.length) continue;
+
                     const distance = distanceInKm(
                         userLat, userLon, station.lat, station.lon
                     );
+                    const stationRoute = servingLines.includes(preferredMyRoute)
+                        ? preferredMyRoute
+                        : servingLines[0];
 
-                    if (distance < nearestDistance) {
+                    if (
+                        distance < nearestDistance ||
+                        (
+                            Math.abs(distance - nearestDistance) < 0.000001 &&
+                            station.name === nearest?.name &&
+                            stationRoute === preferredMyRoute
+                        )
+                    ) {
                         nearestDistance = distance;
-                        nearest = station;
+                        nearest = { ...station, routeId: stationRoute };
                     }
                 }
 
@@ -613,7 +632,7 @@ if (myStationButton) {
                 }
 
                 hideNotice();
-                const lineId = document.querySelector('.operation-page')?.dataset.timetableLine || 'ryomo';
+                const lineId = nearest.routeId || preferredMyRoute || "ryomo";
                 window.location.href = `/timetable?line=${encodeURIComponent(lineId)}&station=${encodeURIComponent(nearest.name.replace(/駅$/, ""))}`;
             },
             error => {
