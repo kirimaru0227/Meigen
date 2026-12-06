@@ -628,6 +628,8 @@ def selected_route():
 
 def selected_weather_place():
     value = request.cookies.get("myHomeWeather", "sano")
+    if value == "current_location":
+        return value if selected_use_current_location() else "sano"
     return value if value in WEATHER_OPTIONS else "sano"
 
 
@@ -758,7 +760,7 @@ def home():
         schedule_date_label=f"{selected_day.month}/{selected_day.day}({'月火水木金土日'[selected_day.weekday()]})",
         clock_date_label=f"{selected_day.year}年{selected_day.month}月{selected_day.day}日({'月火水木金土日'[selected_day.weekday()]})",
         class_name=class_name, class_names=CLASS_NAMES, weekday_short="月火水木金土日"[selected_day.weekday()],
-        weather_place=weather_place, weather_label=WEATHER_OPTIONS[weather_place], railway_label=ROUTE_OPTIONS[selected_route()], use_current_location=selected_use_current_location())
+        weather_place=weather_place, weather_label=("位置情報を利用する" if weather_place == "current_location" else WEATHER_OPTIONS[weather_place]), railway_label=ROUTE_OPTIONS[selected_route()], use_current_location=selected_use_current_location())
 
 @app.route("/special-timetable", methods=["GET", "POST"])
 def special_schedule():
@@ -2096,7 +2098,10 @@ def settings():
             class_name = ""
         if my_route not in ROUTE_OPTIONS:
             my_route = "ryomo"
-        if weather_place not in WEATHER_OPTIONS:
+        if weather_place == "current_location":
+            if not use_current_location:
+                weather_place = "sano"
+        elif weather_place not in WEATHER_OPTIONS:
             weather_place = "sano"
         if appearance not in ("light", "dark", "system"):
             appearance = "system"
@@ -2147,7 +2152,11 @@ def settings():
         my_route=selected_route(),
         route_options=ROUTE_OPTIONS,
         weather_place=selected_weather_place(),
-        weather_options=WEATHER_OPTIONS,
+        weather_options=(
+            {"current_location": "位置情報を利用する", **WEATHER_OPTIONS}
+            if selected_use_current_location()
+            else WEATHER_OPTIONS
+        ),
         my_station=(
             request.cookies.get("myHomeStation", "")
             if request.cookies.get("myHomeStation", "") in MY_STATION_OPTIONS_BY_ROUTE.get(selected_route(), [])
@@ -2902,6 +2911,14 @@ def operation_page():
     if timetable_line_id not in valid_timetable_ids:
         timetable_line_id = route_key if route_key in valid_timetable_ids else "ryomo"
     timetable_station_names = list(TIMETABLE_LINE_CONFIG[timetable_line_id]["stations"].keys())
+    # 現在地検索用：各駅がどの時刻表路線に所属するかを駅名ごとに保持する。
+    nearest_station_lines = {}
+    for line_id, line_config in TIMETABLE_LINE_CONFIG.items():
+        for station_name in line_config.get("stations", {}).keys():
+            normalized_name = str(station_name).replace(" ", "").replace("　", "")
+            if normalized_name.endswith("駅"):
+                normalized_name = normalized_name[:-1]
+            nearest_station_lines.setdefault(normalized_name, []).append(line_id)
     timetable_transfers = TIMETABLE_TRANSFER_MAP.get(timetable_line_id, {})
     # 運行情報ページの両毛線駅選択は、小山～小俣までに限定する。
     # 桐生以遠の駅情報は列車詳細など既存機能のため設定側に残す。
@@ -2931,6 +2948,7 @@ def operation_page():
         operation=operation,
         operation_alerts=operation_alerts,
         railway_label=ROUTE_OPTIONS[route_key],
+        my_route_id=route_key,
         weather_place=selected_weather_place(),
         use_current_location=selected_use_current_location(),
         my_station=my_station,
@@ -2941,6 +2959,7 @@ def operation_page():
         timetable_line_text_color=timetable_line_text_color,
         timetable_station_names=timetable_station_names,
         timetable_transfers=timetable_transfers,
+        nearest_station_lines=nearest_station_lines,
     )
 
 
