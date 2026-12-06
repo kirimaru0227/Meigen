@@ -7087,13 +7087,14 @@ body.dark .flash-message,
 /* iPhoneのホーム画面アプリ版だけ、下部メニューの上下余白を詰めて高さを縮小 */
 @media (max-width: 620px) {
   body.app-standalone {
-    padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
   }
   body.app-standalone .bottom-nav {
     box-sizing: border-box !important;
     height: auto !important;
-    min-height: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
-    padding: 2px 4px calc(2px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
+    /* 下側の追加余白だけをなくし、iPhoneの安全領域は維持 */
+    padding: 2px 4px env(safe-area-inset-bottom, 0px) !important;
   }
   /* アイコン・文字・各項目のサイズは共通設定（元のサイズ）を維持 */
 }
