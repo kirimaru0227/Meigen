@@ -7099,7 +7099,7 @@ body.dark .flash-message,
   body.app-standalone .bottom-nav {
     height: auto !important;
     min-height: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
-    padding: 10px 4px calc(2px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 10px 4px env(safe-area-inset-bottom, 0px) !important;
     bottom: 0 !important;
   }
   /* アイコン・文字・各項目のサイズは変更しない */
