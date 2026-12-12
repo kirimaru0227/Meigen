@@ -7128,3 +7128,67 @@ body.dark .flash-message,
 }
 .weather-location-retry[hidden] { display: none !important; }
 .weather-location-retry:disabled { opacity: .65; cursor: wait; }
+
+
+/* ==================================================
+   修正：7列カレンダーの日付マスの縦幅を画面幅に連動
+   実際のHTML構造（.calendar-scroll / .calendar-day）に適用
+   下部固定メニューとの重なりを防止
+   ================================================== */
+@media (max-width: 620px) {
+  .calendar-card.calendar-layout-compact {
+    box-sizing: border-box !important;
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    padding-bottom: 16px !important;
+    overflow: visible !important;
+  }
+
+  .calendar-card.calendar-layout-compact .calendar-scroll {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+    padding-bottom: 8px !important;
+  }
+
+  .calendar-card.calendar-layout-compact .calendar-scroll .calendar-grid {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* 日付マスの高さを、7列分の1マスの横幅に比例させる */
+  .calendar-card.calendar-layout-compact .calendar-day {
+    height: clamp(72px, calc((100vw - 54px) / 7 * 1.55), 108px) !important;
+    min-height: 0 !important;
+    padding: 4px 2px !important;
+    gap: 3px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .calendar-card.calendar-layout-compact .calendar-weekday {
+    min-height: clamp(28px, calc((100vw - 54px) / 7 * .58), 40px) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 固定下部メニューの高さ＋安全領域より十分な余白を確保 */
+  body:has(.calendar-layout-compact) {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.app-standalone:has(.calendar-layout-compact) {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .page:has(.calendar-layout-compact) {
+    padding-bottom: 20px !important;
+  }
+
+  .calendar-fab {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
