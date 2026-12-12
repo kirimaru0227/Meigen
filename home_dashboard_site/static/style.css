@@ -7084,19 +7084,25 @@ body.dark .flash-message,
   font-size: 25px !important;
 }
 
-/* iPhoneのホーム画面アプリ版だけ、下部メニューの上下余白を詰めて高さを縮小 */
+/* 下部メニューの上下余白
+   通常表示：上下を同じ余白にする
+   iPhoneアプリ版：上を広く、下を狭くする（安全領域は維持） */
 @media (max-width: 620px) {
+  .bottom-nav {
+    box-sizing: border-box !important;
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
   body.app-standalone {
     padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
   }
   body.app-standalone .bottom-nav {
-    box-sizing: border-box !important;
     height: auto !important;
     min-height: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
-    /* 下側の追加余白だけをなくし、iPhoneの安全領域は維持 */
-    padding: 2px 4px env(safe-area-inset-bottom, 0px) !important;
+    padding: 10px 4px calc(2px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: 0 !important;
   }
-  /* アイコン・文字・各項目のサイズは共通設定（元のサイズ）を維持 */
+  /* アイコン・文字・各項目のサイズは変更しない */
 }
 
 
