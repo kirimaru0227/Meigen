@@ -6914,7 +6914,12 @@ html body .tt-page .tt-neighbor-panel {
   body {
     min-height: 100%;
     min-height: 100dvh;
-    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* compactカレンダーは固定下部メニューの高さ分、スクロール末尾に余白を確保 */
+  body:has(.calendar-layout-compact) {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .page:has(.calendar-layout-compact) {
@@ -6931,16 +6936,19 @@ html body .tt-page .tt-neighbor-panel {
     bottom: 0 !important;
   }
 
+  /* 7列それぞれの横幅を基準に高さも連動。上限を設けず画面幅に比例させる */
   .calendar-card.calendar-layout-compact .calendar-day {
-    height: clamp(46px, calc((100vw - 44px) / 7 * 1.10), 66px);
+    height: max(48px, calc((100vw - 44px) / 7 * 1.15));
     min-height: 0 !important;
     padding: 3px 1px !important;
     gap: 2px !important;
+    box-sizing: border-box !important;
   }
 
   .calendar-card.calendar-layout-compact .calendar-weekday {
-    min-height: 26px;
+    min-height: max(26px, calc((100vw - 44px) / 7 * .52));
     padding: 3px 0;
+    box-sizing: border-box !important;
   }
 
   .calendar-fab {
@@ -7120,20 +7128,3 @@ body.dark .flash-message,
 }
 .weather-location-retry[hidden] { display: none !important; }
 .weather-location-retry:disabled { opacity: .65; cursor: wait; }
-
-
-/* 天気情報：取得失敗・エラーのメッセージを一行で表示 */
-.weather-card .weather-error,
-.weather-card .weather-error-message,
-.weather-card .error-message,
-.weather-card [data-weather-error],
-.weather-card .weather-status.is-error {
-    display: block;
-    max-width: 100%;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis;
-    overflow-wrap: normal !important;
-    word-break: keep-all !important;
-    line-height: 1.4;
-}
