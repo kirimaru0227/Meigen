@@ -800,11 +800,17 @@ async function loadWeather(options = {}) {
     console.error("天気情報を3回取得できませんでした:", lastError);
 
     const description = document.getElementById("weatherDesc");
+    const temperature = document.getElementById("weatherTemp");
+    const maximum = document.getElementById("weatherMax");
+    const minimum = document.getElementById("weatherMin");
+    const rain = document.getElementById("weatherRain");
     const weatherCard = document.getElementById("weather");
     if (weatherCard) weatherCard.classList.add("weather-error");
-    if (description) {
-      description.textContent = "天気情報を取得できません";
-    }
+    if (temperature) temperature.textContent = "--°";
+    if (description) description.textContent = "天気情報を取得できません";
+    if (maximum) maximum.textContent = "--°";
+    if (minimum) minimum.textContent = "--°";
+    if (rain) rain.textContent = "--%";
     return;
   }
 

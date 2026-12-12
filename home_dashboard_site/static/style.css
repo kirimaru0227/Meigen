@@ -7218,3 +7218,37 @@ body.dark .flash-message,
     align-items: center !important;
     justify-content: center !important;
 }
+
+
+/* 天気取得失敗時も、取得成功時と同じ構成・高さで表示する */
+.weather-card.weather-error .weather-main {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 0 1 auto !important;
+    margin: 7px 0 10px !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+}
+
+.weather-card.weather-error .weather-symbol,
+.weather-card.weather-error .weather-temp {
+    display: initial !important;
+}
+
+.weather-card.weather-error .weather-main > div {
+    width: auto !important;
+    min-width: 0;
+    text-align: left !important;
+}
+
+.weather-card.weather-error #weatherDesc {
+    width: auto !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+
+.weather-card.weather-error .weather-details {
+    display: grid !important;
+    visibility: visible !important;
+}
