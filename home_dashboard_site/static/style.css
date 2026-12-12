@@ -7122,15 +7122,35 @@ body.dark .flash-message,
 .weather-location-retry:disabled { opacity: .65; cursor: wait; }
 
 
-/* 現在の天気：説明文の長さでカードの高さが変わらないように固定 */
+/* 現在の天気：説明文を1行に固定 */
 .weather-card #weatherDesc {
-    display: -webkit-box !important;
-    -webkit-box-orient: vertical !important;
-    -webkit-line-clamp: 2 !important;
+    display: block !important;
+    white-space: nowrap !important;
     overflow: hidden !important;
+    text-overflow: ellipsis !important;
     line-height: 15px !important;
-    height: 30px !important;
-    min-height: 30px !important;
-    max-height: 30px !important;
-    overflow-wrap: anywhere;
+    height: 15px !important;
+    min-height: 15px !important;
+    max-height: 15px !important;
+    overflow-wrap: normal !important;
+}
+
+/* 位置情報・天気情報の通知は、天気欄の中央に1行で表示 */
+.weather-card.weather-error .weather-main {
+    min-height: 72px;
+    justify-content: center;
+}
+.weather-card.weather-error .weather-symbol,
+.weather-card.weather-error .weather-temp {
+    display: none !important;
+}
+.weather-card.weather-error .weather-main > div {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+.weather-card.weather-error #weatherDesc {
+    width: 100%;
+    color: var(--muted);
+    text-align: center;
 }

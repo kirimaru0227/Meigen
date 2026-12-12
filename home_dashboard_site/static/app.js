@@ -684,29 +684,21 @@ async function loadWeather(options = {}) {
     const maximum = document.getElementById("weatherMax");
     const minimum = document.getElementById("weatherMin");
     const rain = document.getElementById("weatherRain");
-    const retryButton = document.getElementById("weatherLocationRetry");
+    const weatherCard = document.getElementById("weather");
 
     const showLocationError = (error) => {
       console.warn("現在地の取得に失敗しました:", error);
+      if (weatherCard) weatherCard.classList.add("weather-error");
       if (location) location.textContent = "現在地";
       if (description) description.textContent = weatherLocationErrorMessage(error);
       if (temperature) temperature.textContent = "--°";
       if (maximum) maximum.textContent = "--°";
       if (minimum) minimum.textContent = "--°";
       if (rain) rain.textContent = "--%";
-      if (retryButton) {
-        retryButton.hidden = false;
-        retryButton.disabled = false;
-        retryButton.textContent = "位置情報を再取得";
-      }
     };
 
-    // 位置情報の取得中は案内文とボタンを表示しない。
-    // 取得に失敗した場合は showLocationError() が再取得ボタンを表示する。
-    if (retryButton) {
-      retryButton.hidden = true;
-      retryButton.disabled = true;
-    }
+    // 位置情報の取得中は案内文を消し、再取得ボタンは表示しない。
+    if (weatherCard) weatherCard.classList.remove("weather-error");
     if (description) description.textContent = "";
 
     try {
@@ -719,18 +711,13 @@ async function loadWeather(options = {}) {
         lat: latitude,
         lon: longitude
       };
-      if (retryButton) {
-        retryButton.hidden = true;
-        retryButton.disabled = false;
-        retryButton.textContent = "位置情報を再取得";
-      }
     } catch (error) {
       showLocationError(error);
       return;
     }
   } else {
-    const retryButton = document.getElementById("weatherLocationRetry");
-    if (retryButton) retryButton.hidden = true;
+    const weatherCard = document.getElementById("weather");
+    if (weatherCard) weatherCard.classList.remove("weather-error");
   }
 
   const url =
@@ -813,6 +800,8 @@ async function loadWeather(options = {}) {
     console.error("天気情報を3回取得できませんでした:", lastError);
 
     const description = document.getElementById("weatherDesc");
+    const weatherCard = document.getElementById("weather");
+    if (weatherCard) weatherCard.classList.add("weather-error");
     if (description) {
       description.textContent = "天気情報を取得できません";
     }
@@ -830,6 +819,8 @@ async function loadWeather(options = {}) {
   const maximum = document.getElementById("weatherMax");
   const minimum = document.getElementById("weatherMin");
   const rain = document.getElementById("weatherRain");
+  const weatherCard = document.getElementById("weather");
+  if (weatherCard) weatherCard.classList.remove("weather-error");
 
   if (temperature) {
     temperature.textContent = `${Math.round(current.temperature_2m)}°`;
@@ -866,13 +857,5 @@ updateBottomNavIcons();
 
 // 天気表示があるページだけで取得
 if (document.getElementById("weatherTemp")) {
-  const retryButton = document.getElementById("weatherLocationRetry");
-  if (retryButton) {
-    retryButton.addEventListener("click", (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      loadWeather({ userInitiated: true });
-    });
-  }
   loadWeather();
 }
