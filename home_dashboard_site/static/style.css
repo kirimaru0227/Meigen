@@ -7084,25 +7084,19 @@ body.dark .flash-message,
   font-size: 25px !important;
 }
 
-/* 下部メニューの上下余白
-   通常表示：上下を同じ余白にする
-   iPhoneアプリ版：上を広く、下を狭くする（安全領域は維持） */
+/* iPhoneのホーム画面アプリ版だけ、下部メニューの上下余白を詰めて高さを縮小 */
 @media (max-width: 620px) {
-  .bottom-nav {
-    box-sizing: border-box !important;
-    padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-
   body.app-standalone {
     padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
   }
   body.app-standalone .bottom-nav {
+    box-sizing: border-box !important;
     height: auto !important;
     min-height: calc(48px + env(safe-area-inset-bottom, 0px)) !important;
-    padding: 10px 4px env(safe-area-inset-bottom, 0px) !important;
-    bottom: 0 !important;
+    /* 下側の追加余白だけをなくし、iPhoneの安全領域は維持 */
+    padding: 2px 4px env(safe-area-inset-bottom, 0px) !important;
   }
-  /* アイコン・文字・各項目のサイズは変更しない */
+  /* アイコン・文字・各項目のサイズは共通設定（元のサイズ）を維持 */
 }
 
 
@@ -7126,3 +7120,17 @@ body.dark .flash-message,
 }
 .weather-location-retry[hidden] { display: none !important; }
 .weather-location-retry:disabled { opacity: .65; cursor: wait; }
+
+
+/* 現在の天気：説明文の長さでカードの高さが変わらないように固定 */
+.weather-card #weatherDesc {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    overflow: hidden !important;
+    line-height: 15px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+    overflow-wrap: anywhere;
+}
