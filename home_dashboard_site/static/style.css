@@ -7173,3 +7173,27 @@ body.dark .flash-message,
     max-height: 89px;
     flex: 0 0 89px;
 }
+
+
+/* 天気表示の領域を、最高・最低気温・降水確率の表示領域とそろえる */
+.weather-card .weather-main,
+.weather-card.weather-error .weather-main {
+    height: 72px;
+    min-height: 72px;
+    max-height: 72px;
+    flex: 0 0 72px;
+    box-sizing: border-box;
+    align-items: center;
+    margin-top: 7px;
+    margin-bottom: 10px;
+}
+
+/* 通知は天気表示領域の中央に配置 */
+.weather-card.weather-error .weather-main {
+    justify-content: center;
+}
+.weather-card.weather-error .weather-main > div {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
