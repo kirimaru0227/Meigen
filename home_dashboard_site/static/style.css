@@ -7156,15 +7156,15 @@ body.dark .flash-message,
 }
 
 
-/* 現在の天気：通常表示・読み込み中・通知表示でカード全体のサイズを固定 */
+/* 現在の天気：通常表示時の内容に合わせた高さを維持 */
 .weather-card {
     box-sizing: border-box;
-    height: 205px;
-    min-height: 205px;
-    max-height: 205px;
-    overflow: hidden;
+    height: auto;
+    min-height: 0;
+    max-height: none;
 }
 
+/* 通常表示の天気アイコン分の高さを、通知表示でも確保する */
 .weather-card .weather-main,
 .weather-card.weather-error .weather-main {
     box-sizing: border-box;
