@@ -7197,3 +7197,24 @@ body.dark .flash-message,
     min-width: 0;
     text-align: center;
 }
+
+
+/* エラー通知時も通常表示と同じカード高さを保つ
+   最高気温・最低気温・降水確率の領域は非表示にせず、レイアウト上の高さを確保する */
+.weather-card.weather-error .weather-details {
+    display: grid !important;
+    visibility: hidden !important;
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+/* 通知は通常の天気表示領域内で中央に配置 */
+.weather-card.weather-error .weather-main {
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+    flex: 0 0 72px !important;
+    margin: 7px 0 10px !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
