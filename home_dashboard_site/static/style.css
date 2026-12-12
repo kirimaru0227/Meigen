@@ -7192,3 +7192,17 @@ body.dark .flash-message,
     bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+/* ==================================================
+   第3版：7列カレンダーの日付マスをさらに縦長にする
+   ================================================== */
+@media (max-width: 620px) {
+  .calendar-card.calendar-layout-compact .calendar-day {
+    height: clamp(88px, calc((100vw - 54px) / 7 * 1.9), 130px) !important;
+    min-height: 0 !important;
+  }
+
+  .calendar-card.calendar-layout-compact .calendar-weekday {
+    min-height: clamp(32px, calc((100vw - 54px) / 7 * .68), 44px) !important;
+  }
+}
