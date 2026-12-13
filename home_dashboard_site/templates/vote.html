@@ -3,7 +3,6 @@
 {% block content %}
 <section class="welcome-row"><h1>投票</h1></section>
 <section class="card vote-card">
-  {% if message %}<p class="vote-message" role="status">{{ message }}</p>{% endif %}
 
   <h3 class="vote-section-title">選択肢</h3>
   {% if options %}
@@ -46,8 +45,8 @@
 .vote-option-name{flex:1;overflow-wrap:anywhere;}
 .vote-option-count{font-size:13px;color:var(--muted-text,#777);white-space:nowrap;}
 .vote-submit,.vote-add-form button{border:0;border-radius:9px;padding:11px 18px;cursor:pointer;margin-top:13px;}
-.vote-submit{background:#077AE3;color:#fff;}
-.vote-submit:hover{background:#066BC7;}
+.vote-submit,.vote-add-form button{background:#077AE3;color:#fff;}
+.vote-submit:hover,.vote-add-form button:hover{background:#066BC7;}
 .vote-note{font-size:13px;color:var(--muted-text,#777);}
 .vote-message{padding:10px 12px;border-radius:9px;background:var(--surface-secondary,#f1f4f7);}
 .vote-add-section{border-top:1px solid var(--border-color,#ddd);margin-top:24px;padding-top:10px;}
