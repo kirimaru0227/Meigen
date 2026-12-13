@@ -1,11 +1,9 @@
 {% extends "base.html" %}
-{% block title %}迷言｜投票{% endblock %}
+{% block title %}迷言｜流行語大賞{% endblock %}
 {% block content %}
-<section class="welcome-row"><h1>投票</h1></section>
+<section class="welcome-row"><h1>流行語大賞</h1></section>
 <section class="card vote-card">
-  <div class="vote-topic-label">今回のお題</div>
   <h2 class="vote-topic">{{ topic }}</h2>
-  <p class="vote-date">{{ today }} の投票</p>
   {% if message %}<p class="vote-message" role="status">{{ message }}</p>{% endif %}
 
   <h3 class="vote-section-title">選択肢</h3>
@@ -33,7 +31,7 @@
 
   <div class="vote-add-section">
     <h3 class="vote-section-title">選択肢を追加</h3>
-    <p class="vote-note">追加した選択肢は全員に表示され、誰でも投票できます（40文字以内）。</p>
+    <p class="vote-note">追加した選択肢は全員に表示され、誰でも投票できます。</p>
     <form method="post" class="vote-add-form">
       <input type="hidden" name="action" value="add_option">
       <input type="text" name="option_text" maxlength="40" placeholder="選択肢を入力" required>
@@ -43,9 +41,7 @@
 </section>
 <style>
 .vote-card{max-width:680px;margin:0 auto;padding:22px;}
-.vote-topic-label{font-size:13px;color:var(--muted-text,#777);}
 .vote-topic{font-size:24px;margin:7px 0 4px;}
-.vote-date{font-size:13px;color:var(--muted-text,#777);margin:0 0 22px;}
 .vote-section-title{font-size:17px;margin:18px 0 10px;}
 .vote-options-list{display:grid;gap:9px;}
 .vote-option{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--border-color,#ddd);border-radius:12px;cursor:pointer;}

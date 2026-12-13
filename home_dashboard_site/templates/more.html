@@ -15,10 +15,6 @@
       <img class="more-tool-icon custom-icon" src="{{ url_for('static', filename='icons/' ~ icon_theme ~ '/range.png') }}" alt="">
       <strong>冬休みの課題</strong>
     </a>
-    <a class="card more-tool-card" href="{{ url_for('vote_page') }}">
-      <img class="more-tool-icon custom-icon" src="{{ url_for('static', filename='icons/' ~ icon_theme ~ '/form.png') }}" alt="">
-      <strong>投票</strong>
-    </a>
     <a class="card more-tool-card" href="{{ url_for('quiz_page') }}">
       <img class="more-tool-icon custom-icon" src="{{ url_for('static', filename='icons/' ~ icon_theme ~ '/quiz.png') }}" alt="">
       <strong>クイズ</strong>
@@ -54,6 +50,10 @@
     <a class="card more-tool-card" href="{{ url_for('map_page') }}">
       <img class="more-tool-icon custom-icon" src="{{ url_for('static', filename='icons/' ~ icon_theme ~ '/map.png') }}" alt="">
       <strong>地図</strong>
+    </a>
+    <a class="card more-tool-card" href="{{ url_for('vote_page') }}">
+      <img class="more-tool-icon custom-icon" src="{{ url_for('static', filename='icons/' ~ icon_theme ~ '/form.png') }}" alt="">
+      <strong>流行語大賞</strong>
     </a>
   </div>
 </section>
