@@ -12,7 +12,7 @@
   {% for name in class_names %}
     <a
       class="schedule-class-button{% if name == class_name %} active{% endif %}"
-      href="{{ url_for('range_page', class_name=name) }}"
+      href="{{ url_for('winter_assignment_page', class_name=name) }}"
       {% if name == class_name %}aria-current="page"{% endif %}
     >{{ name }}</a>
   {% endfor %}
