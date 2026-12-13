@@ -3195,16 +3195,14 @@ def vote_page():
                         "INSERT INTO vote_options (option_text, created_by) VALUES (%s, %s) ON CONFLICT (option_text) DO NOTHING",
                         (option_text, visitor_id),
                     )
-                return redirect(url_for("vote_page", status="option_added"))
+                return redirect(url_for("vote_page"))
         elif action == "vote":
             try:
                 option_id = int(request.form.get("option_id", ""))
             except (TypeError, ValueError):
                 option_id = 0
             with analytics_connect() as conn:
-                option = conn.execute(
-                    "SELECT id FROM vote_options WHERE id = %s", (option_id,)
-                ).fetchone()
+                option = conn.execute("SELECT id FROM vote_options WHERE id = %s", (option_id,)).fetchone()
                 if not option:
                     message = "選択肢を選んでください。"
                 else:
@@ -3215,39 +3213,82 @@ def vote_page():
                         (option_id, visitor_id, today),
                     ).fetchone()
                     if result:
-                        return redirect(url_for("vote_page", status="voted"))
+                        return redirect(url_for("vote_page"))
                     message = "今日はすでに投票しています。投票は1日1回までです。"
 
     with analytics_connect() as conn:
         rows = conn.execute("""
             SELECT o.id, o.option_text, COUNT(v.id) AS vote_count
-            FROM vote_options o
-            LEFT JOIN vote_records v ON v.option_id = o.id
-            GROUP BY o.id, o.option_text
-            ORDER BY o.created_at ASC, o.id ASC
+            FROM vote_options o LEFT JOIN vote_records v ON v.option_id = o.id
+            GROUP BY o.id, o.option_text ORDER BY o.created_at ASC, o.id ASC
         """).fetchall()
         already_voted = conn.execute(
             "SELECT 1 FROM vote_records WHERE visitor_id = %s AND vote_date = %s",
             (visitor_id, today),
         ).fetchone() is not None
 
-    status = request.args.get("status", "")
-    if status == "voted":
-        message = "投票しました。ご協力ありがとうございます。"
-    elif status == "option_added":
-        message = "選択肢を追加しました。全員が投票できます。"
-
     response = make_response(render_template(
-        "vote.html",
-        topic=VOTE_TOPIC,
-        options=[dict(row) for row in rows],
-        already_voted=already_voted,
-        message=message,
+        "vote.html", topic=VOTE_TOPIC, options=[dict(row) for row in rows],
+        already_voted=already_voted, message=message,
         today=today.strftime("%Y年%m月%d日"),
-        weather_place=selected_weather_place(),
-        railway_label=ROUTE_OPTIONS[selected_route()],
+        weather_place=selected_weather_place(), railway_label=ROUTE_OPTIONS[selected_route()],
     ))
     return analytics_set_visitor_cookie(response, visitor_id)
+
+
+@app.route("/admin/vote", methods=["GET", "POST"])
+def vote_admin():
+    if not session.get("recording_admin_authenticated"):
+        return redirect(url_for("recording_admin_login", next=url_for("vote_admin")))
+    if request.method == "POST":
+        action = request.form.get("action", "")
+        try:
+            with analytics_connect() as conn:
+                if action == "edit_option":
+                    option_id = int(request.form.get("option_id", "0"))
+                    option_text = request.form.get("option_text", "").strip()
+                    if not option_text or len(option_text) > 40:
+                        flash("選択肢は1～40文字で入力してください。")
+                    else:
+                        conn.execute("UPDATE vote_options SET option_text = %s WHERE id = %s", (option_text, option_id))
+                        flash("選択肢を更新しました。")
+                elif action == "delete_option":
+                    option_id = int(request.form.get("option_id", "0"))
+                    conn.execute("DELETE FROM vote_options WHERE id = %s", (option_id,))
+                    flash("選択肢と、その選択肢への投票記録を削除しました。")
+                elif action == "edit_vote":
+                    record_id = int(request.form.get("record_id", "0"))
+                    option_id = int(request.form.get("option_id", "0"))
+                    vote_date = request.form.get("vote_date", "")
+                    valid_option = conn.execute("SELECT id FROM vote_options WHERE id = %s", (option_id,)).fetchone()
+                    if valid_option and vote_date:
+                        conn.execute("UPDATE vote_records SET option_id = %s, vote_date = %s WHERE id = %s", (option_id, vote_date, record_id))
+                        flash("投票記録を更新しました。")
+                    else:
+                        flash("選択肢と投票日を確認してください。")
+                elif action == "delete_vote":
+                    record_id = int(request.form.get("record_id", "0"))
+                    conn.execute("DELETE FROM vote_records WHERE id = %s", (record_id,))
+                    flash("投票記録を削除しました。")
+        except (TypeError, ValueError):
+            flash("入力内容を確認してください。")
+        except Exception:
+            app.logger.exception("投票管理の更新に失敗しました")
+            flash("更新できませんでした。入力内容を確認してください。")
+        return redirect(url_for("vote_admin"))
+
+    with analytics_connect() as conn:
+        options = conn.execute("""
+            SELECT o.id, o.option_text, COUNT(v.id) AS vote_count
+            FROM vote_options o LEFT JOIN vote_records v ON v.option_id = o.id
+            GROUP BY o.id, o.option_text ORDER BY o.created_at ASC, o.id ASC
+        """).fetchall()
+        votes = conn.execute("""
+            SELECT v.id, v.option_id, o.option_text, v.visitor_id, v.vote_date, v.voted_at
+            FROM vote_records v JOIN vote_options o ON o.id = v.option_id
+            ORDER BY v.vote_date DESC, v.id DESC LIMIT 500
+        """).fetchall()
+    return render_template("vote_admin.html", options=[dict(row) for row in options], votes=[dict(row) for row in votes])
 
 
 # ==================================================
