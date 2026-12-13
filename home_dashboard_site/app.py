@@ -41,8 +41,9 @@ PAGE_ANALYTICS_LABELS = {
     "home": "ホーム", "special_timetable": "特別時間割", "schedule": "時間割",
     "timetable_page": "駅時刻表", "train_detail": "列車時刻表", "settings": "設定",
     "operation_page": "時刻表", "calendar_page": "カレンダー", "more_page": "その他",
-    "map_page": "地図", "range_page": "範囲表", "line_page": "路線",
+    "map_page": "地図", "range_page": "範囲表", "winter_assignment_page": "冬休みの課題", "line_page": "路線",
     "roster_page": "名簿", "recording_page": "録音", "quiz_page": "クイズ",
+    "vote_page": "投票",
     "stamp_page": "スタンプ", "video_page": "動画", "calculator_page": "電卓",
     "calculator_history_page": "電卓履歴", "unit_converter_page": "単位変換",
     "admin_dashboard": "管理者用ページ", "form_page": "アンケート", "clock page": "時計", "database page": "データベース"
@@ -112,6 +113,26 @@ def init_analytics_db():
         conn.execute("CREATE INDEX IF NOT EXISTS idx_page_views_visitor ON page_views(visitor_id)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_page_views_page ON page_views(page)")
         conn.execute("CREATE INDEX IF NOT EXISTS idx_button_clicks_visitor ON button_clicks(visitor_id)")
+        # 全利用者で共有する投票の選択肢・投票記録
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS vote_options (
+                id BIGSERIAL PRIMARY KEY,
+                option_text TEXT NOT NULL UNIQUE,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                created_by TEXT
+            )
+        """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS vote_records (
+                id BIGSERIAL PRIMARY KEY,
+                option_id BIGINT NOT NULL REFERENCES vote_options(id) ON DELETE CASCADE,
+                visitor_id TEXT NOT NULL,
+                vote_date DATE NOT NULL,
+                voted_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                UNIQUE(visitor_id, vote_date)
+            )
+        """)
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_vote_records_option ON vote_records(option_id)")
 
 
 def analytics_page_name(endpoint):
@@ -146,11 +167,16 @@ def analytics_now():
 
 
 def analytics_get_visitor_id():
+    cached = request.environ.get("meigen_analytics_visitor_id")
+    if cached:
+        return cached
     value = request.cookies.get("myHomeAnalyticsVisitor", "")
     try:
-        return str(uuid.UUID(value))
+        value = str(uuid.UUID(value))
     except (ValueError, TypeError, AttributeError):
-        return str(uuid.uuid4())
+        value = str(uuid.uuid4())
+    request.environ["meigen_analytics_visitor_id"] = value
+    return value
 
 
 def analytics_set_visitor_cookie(response, visitor_id):
@@ -3143,6 +3169,88 @@ def more_page():
     )
 
 # ==================================================
+# 投票
+# ==================================================
+
+VOTE_TOPIC = "好きな季節は？"  # 仮のお題。正式なお題が決まったらここだけ変更
+
+
+@app.route("/vote", methods=["GET", "POST"])
+def vote_page():
+    visitor_id = analytics_get_visitor_id()
+    today = datetime.now(JST).date()
+    message = ""
+
+    if request.method == "POST":
+        action = request.form.get("action", "")
+        if action == "add_option":
+            option_text = request.form.get("option_text", "").strip()
+            if not option_text:
+                message = "選択肢を入力してください。"
+            elif len(option_text) > 40:
+                message = "選択肢は40文字以内で入力してください。"
+            else:
+                with analytics_connect() as conn:
+                    conn.execute(
+                        "INSERT INTO vote_options (option_text, created_by) VALUES (%s, %s) ON CONFLICT (option_text) DO NOTHING",
+                        (option_text, visitor_id),
+                    )
+                return redirect(url_for("vote_page", status="option_added"))
+        elif action == "vote":
+            try:
+                option_id = int(request.form.get("option_id", ""))
+            except (TypeError, ValueError):
+                option_id = 0
+            with analytics_connect() as conn:
+                option = conn.execute(
+                    "SELECT id FROM vote_options WHERE id = %s", (option_id,)
+                ).fetchone()
+                if not option:
+                    message = "選択肢を選んでください。"
+                else:
+                    result = conn.execute(
+                        """INSERT INTO vote_records (option_id, visitor_id, vote_date)
+                           VALUES (%s, %s, %s) ON CONFLICT (visitor_id, vote_date) DO NOTHING
+                           RETURNING id""",
+                        (option_id, visitor_id, today),
+                    ).fetchone()
+                    if result:
+                        return redirect(url_for("vote_page", status="voted"))
+                    message = "今日はすでに投票しています。投票は1日1回までです。"
+
+    with analytics_connect() as conn:
+        rows = conn.execute("""
+            SELECT o.id, o.option_text, COUNT(v.id) AS vote_count
+            FROM vote_options o
+            LEFT JOIN vote_records v ON v.option_id = o.id
+            GROUP BY o.id, o.option_text
+            ORDER BY o.created_at ASC, o.id ASC
+        """).fetchall()
+        already_voted = conn.execute(
+            "SELECT 1 FROM vote_records WHERE visitor_id = %s AND vote_date = %s",
+            (visitor_id, today),
+        ).fetchone() is not None
+
+    status = request.args.get("status", "")
+    if status == "voted":
+        message = "投票しました。ご協力ありがとうございます。"
+    elif status == "option_added":
+        message = "選択肢を追加しました。全員が投票できます。"
+
+    response = make_response(render_template(
+        "vote.html",
+        topic=VOTE_TOPIC,
+        options=[dict(row) for row in rows],
+        already_voted=already_voted,
+        message=message,
+        today=today.strftime("%Y年%m月%d日"),
+        weather_place=selected_weather_place(),
+        railway_label=ROUTE_OPTIONS[selected_route()],
+    ))
+    return analytics_set_visitor_cookie(response, visitor_id)
+
+
+# ==================================================
 # その他：各ツールのページ
 # ==================================================
 
@@ -3167,6 +3275,19 @@ def range_page():
     range_group = "12" if class_name in ("1組", "2組") else "34" if class_name in ("3組", "4組") else None
     return render_template(
         "range.html",
+        class_name=class_name,
+        class_names=CLASS_NAMES,
+        range_group=range_group,
+    )
+
+
+@app.route("/winter-assignment", methods=["GET"])
+def winter_assignment_page():
+    requested_class = request.args.get("class_name", "")
+    class_name = requested_class if requested_class in CLASS_SCHEDULES else selected_class()
+    range_group = "12" if class_name in ("1組", "2組") else "34" if class_name in ("3組", "4組") else None
+    return render_template(
+        "winter_assignment.html",
         class_name=class_name,
         class_names=CLASS_NAMES,
         range_group=range_group,
