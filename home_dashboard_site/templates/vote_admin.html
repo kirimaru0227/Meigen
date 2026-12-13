@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}迷言｜投票管理{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div><h1>投票管理</h1><p>選択肢と投票記録を編集・削除できます。</p></div>
+  <a class="secondary-button" href="{{ url_for('admin_dashboard') }}">管理者用ページへ戻る</a>
+</section>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}<div class="card" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+{% endwith %}
+
+<section class="card vote-admin-card">
+  <h2>選択肢・投票数</h2>
+  {% if options %}
+    {% for option in options %}
+      <div class="vote-admin-option">
+        <form method="post" class="vote-admin-edit-option">
+          <input type="hidden" name="action" value="edit_option">
+          <input type="hidden" name="option_id" value="{{ option.id }}">
+          <input type="text" name="option_text" value="{{ option.option_text }}" maxlength="40" required>
+          <span>{{ option.vote_count }}票</span>
+          <button type="submit">保存</button>
+        </form>
+        <form method="post" onsubmit="return confirm('この選択肢と、この選択肢への投票記録を削除します。よろしいですか？');">
+          <input type="hidden" name="action" value="delete_option">
+          <input type="hidden" name="option_id" value="{{ option.id }}">
+          <button class="danger-button" type="submit">削除</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>選択肢はありません。</p>
+  {% endif %}
+</section>
+
+<section class="card vote-admin-card">
+  <h2>投票記録</h2>
+  <p class="vote-admin-note">直近500件を表示しています。選択肢・投票日の変更や、記録の削除ができます。</p>
+  {% if votes %}
+    <div class="vote-admin-table-wrap">
+      <table class="vote-admin-table">
+        <thead><tr><th>投票日</th><th>選択肢</th><th>操作</th></tr></thead>
+        <tbody>
+        {% for vote in votes %}
+          <tr>
+            <td colspan="3">
+              <form method="post" class="vote-admin-edit-vote">
+                <input type="hidden" name="action" value="edit_vote">
+                <input type="hidden" name="record_id" value="{{ vote.id }}">
+                <input type="date" name="vote_date" value="{{ vote.vote_date.strftime('%Y-%m-%d') if vote.vote_date else '' }}" required>
+                <select name="option_id" required>
+                  {% for option in options %}
+                    <option value="{{ option.id }}" {% if option.id == vote.option_id %}selected{% endif %}>{{ option.option_text }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit">保存</button>
+              </form>
+              <form method="post" class="vote-admin-delete-vote" onsubmit="return confirm('この投票記録を削除しますか？');">
+                <input type="hidden" name="action" value="delete_vote">
+                <input type="hidden" name="record_id" value="{{ vote.id }}">
+                <button class="danger-button" type="submit">削除</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>投票記録はありません。</p>
+  {% endif %}
+</section>
+
+<style>
+.vote-admin-card{max-width:900px;margin:18px auto;padding:20px}
+.vote-admin-card h2{font-size:19px;margin:0 0 14px}
+.vote-admin-option{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border-color,#ddd)}
+.vote-admin-option form{margin:0}
+.vote-admin-edit-option{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.vote-admin-edit-option input{min-width:0;flex:1;padding:9px;border:1px solid var(--border-color,#ccc);border-radius:8px;background:var(--card-bg,transparent);color:inherit}
+.vote-admin-option button,.vote-admin-edit-vote button,.vote-admin-delete-vote button{padding:8px 12px;border:0;border-radius:8px;cursor:pointer}
+.vote-admin-edit-vote button{background:#077AE3;color:white}
+.danger-button{background:#c62828;color:white}
+.vote-admin-table-wrap{overflow-x:auto}
+.vote-admin-table{width:100%;border-collapse:collapse}
+.vote-admin-table th,.vote-admin-table td{padding:9px;border-bottom:1px solid var(--border-color,#ddd);text-align:left}
+.vote-admin-edit-vote{display:flex;gap:8px;align-items:center;min-width:0}
+.vote-admin-edit-vote select{min-width:120px;flex:1;padding:8px}
+.vote-admin-delete-vote{display:inline-block;margin-top:6px}
+.vote-admin-note{font-size:13px;color:var(--muted-text,#777)}
+@media(max-width:560px){.vote-admin-card{padding:14px}.vote-admin-option{align-items:stretch;flex-wrap:wrap}.vote-admin-edit-option{flex-wrap:wrap}.vote-admin-edit-vote{flex-wrap:wrap}.vote-admin-edit-vote select{flex-basis:100%}}
+</style>
+{% endblock %}
