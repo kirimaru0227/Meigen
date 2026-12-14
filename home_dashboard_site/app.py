@@ -128,9 +128,13 @@ def init_analytics_db():
                 option_id BIGINT NOT NULL REFERENCES vote_options(id) ON DELETE CASCADE,
                 visitor_id TEXT NOT NULL,
                 vote_date DATE NOT NULL,
-                voted_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-                UNIQUE(visitor_id, vote_date)
+                voted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             )
+        """)
+        # 旧仕様の「1日1回」制約を解除し、複数回投票できるようにする
+        conn.execute("""
+            ALTER TABLE vote_records
+            DROP CONSTRAINT IF EXISTS vote_records_visitor_id_vote_date_key
         """)
         conn.execute("CREATE INDEX IF NOT EXISTS idx_vote_records_option ON vote_records(option_id)")
 
@@ -791,7 +795,7 @@ def home():
         schedule_date_label=f"{selected_day.month}/{selected_day.day}({'月火水木金土日'[selected_day.weekday()]})",
         clock_date_label=f"{selected_day.year}年{selected_day.month}月{selected_day.day}日({'月火水木金土日'[selected_day.weekday()]})",
         class_name=class_name, class_names=CLASS_NAMES, weekday_short="月火水木金土日"[selected_day.weekday()],
-        weather_place=weather_place, weather_label=("位置情報を利用する" if weather_place == "current_location" else WEATHER_OPTIONS[weather_place]), railway_label=ROUTE_OPTIONS[selected_route()], use_current_location=selected_use_current_location())
+        weather_place=weather_place, weather_label=("現在地" if weather_place == "current_location" else WEATHER_OPTIONS[weather_place]), railway_label=ROUTE_OPTIONS[selected_route()], use_current_location=selected_use_current_location())
 
 @app.route("/special-timetable", methods=["GET", "POST"])
 def special_schedule():
@@ -3179,6 +3183,17 @@ VOTE_TOPIC = "好きな季節は？"  # 仮のお題。正式なお題が決ま�
 def vote_page():
     visitor_id = analytics_get_visitor_id()
     today = datetime.now(JST).date()
+    vote_deadline = datetime(2026, 12, 31).date()
+    voting_closed = today > vote_deadline
+
+    # 12月21・22・24～29日は2回、23・30・31日は3回、それ以外は1回
+    if today.month == 12 and today.day in (21, 22, 24, 25, 26, 27, 28, 29):
+        daily_vote_limit = 2
+    elif today.month == 12 and today.day in (23, 30, 31):
+        daily_vote_limit = 3
+    else:
+        daily_vote_limit = 1
+
     message = ""
 
     if request.method == "POST":
@@ -3197,24 +3212,38 @@ def vote_page():
                     )
                 return redirect(url_for("vote_page"))
         elif action == "vote":
-            try:
-                option_id = int(request.form.get("option_id", ""))
-            except (TypeError, ValueError):
-                option_id = 0
-            with analytics_connect() as conn:
-                option = conn.execute("SELECT id FROM vote_options WHERE id = %s", (option_id,)).fetchone()
-                if not option:
-                    message = "選択肢を選んでください。"
-                else:
-                    result = conn.execute(
-                        """INSERT INTO vote_records (option_id, visitor_id, vote_date)
-                           VALUES (%s, %s, %s) ON CONFLICT (visitor_id, vote_date) DO NOTHING
-                           RETURNING id""",
-                        (option_id, visitor_id, today),
+            if voting_closed:
+                message = "投票期限は2026年12月31日までです。"
+            else:
+                try:
+                    option_id = int(request.form.get("option_id", ""))
+                except (TypeError, ValueError):
+                    option_id = 0
+
+                with analytics_connect() as conn:
+                    option = conn.execute(
+                        "SELECT id FROM vote_options WHERE id = %s", (option_id,)
                     ).fetchone()
-                    if result:
-                        return redirect(url_for("vote_page"))
-                    message = "今日はすでに投票しています。投票は1日1回までです。"
+                    if not option:
+                        message = "選択肢を選んでください。"
+                    else:
+                        # 同一利用者・同一日の同時送信を直列化して上限超過を防止
+                        conn.execute(
+                            "SELECT pg_advisory_xact_lock(hashtext(%s), %s)",
+                            (visitor_id, today.toordinal()),
+                        )
+                        vote_count_row = conn.execute(
+                            "SELECT COUNT(*) AS vote_count FROM vote_records WHERE visitor_id = %s AND vote_date = %s",
+                            (visitor_id, today),
+                        ).fetchone()
+                        current_vote_count = int(vote_count_row["vote_count"])
+                        if current_vote_count < daily_vote_limit:
+                            conn.execute(
+                                "INSERT INTO vote_records (option_id, visitor_id, vote_date) VALUES (%s, %s, %s)",
+                                (option_id, visitor_id, today),
+                            )
+                            return redirect(url_for("vote_page"))
+                        message = f"本日の投票上限（{daily_vote_limit}回）に達しています。"
 
     with analytics_connect() as conn:
         rows = conn.execute("""
@@ -3222,15 +3251,23 @@ def vote_page():
             FROM vote_options o LEFT JOIN vote_records v ON v.option_id = o.id
             GROUP BY o.id, o.option_text ORDER BY o.created_at ASC, o.id ASC
         """).fetchall()
-        already_voted = conn.execute(
-            "SELECT 1 FROM vote_records WHERE visitor_id = %s AND vote_date = %s",
+        vote_count_row = conn.execute(
+            "SELECT COUNT(*) AS vote_count FROM vote_records WHERE visitor_id = %s AND vote_date = %s",
             (visitor_id, today),
-        ).fetchone() is not None
+        ).fetchone()
+        current_vote_count = int(vote_count_row["vote_count"])
+
+    already_voted = current_vote_count >= daily_vote_limit
+    if voting_closed:
+        already_voted = True
+        message = "投票期限は2026年12月31日までです。"
 
     response = make_response(render_template(
         "vote.html", topic=VOTE_TOPIC, options=[dict(row) for row in rows],
         already_voted=already_voted, message=message,
         today=today.strftime("%Y年%m月%d日"),
+        vote_count=current_vote_count, vote_limit=daily_vote_limit,
+        voting_closed=voting_closed,
         weather_place=selected_weather_place(), railway_label=ROUTE_OPTIONS[selected_route()],
     ))
     return analytics_set_visitor_cookie(response, visitor_id)
