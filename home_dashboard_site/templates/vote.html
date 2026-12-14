@@ -6,7 +6,7 @@
   {% if voting_closed %}
     <p class="vote-note vote-deadline-note">投票期限は2026年12月31日までです。</p>
   {% else %}
-    <p class="vote-note">本日の投票：{{ vote_count }}回 / {{ vote_limit }}回</p>
+    <p class="vote-note">本日の投票：{{ vote_count }}回／{{ vote_limit }}回</p>
   {% endif %}
   {% if message %}<p class="vote-message" role="status">{{ message }}</p>{% endif %}
 
@@ -28,7 +28,7 @@
       {% elif already_voted %}
         <p class="vote-note">本日の投票上限に達しています。</p>
       {% else %}
-        <button class="primary-button vote-submit" type="submit">投票する</button>
+        <button class="primary-button vote-submit" type="submit">投票</button>
       {% endif %}
     </form>
   {% else %}
@@ -40,7 +40,7 @@
     <form method="post" class="vote-add-form">
       <input type="hidden" name="action" value="add_option">
       <input type="text" name="option_text" maxlength="40" placeholder="選択肢を入力" required>
-      <button class="secondary-button" type="submit">追加する</button>
+      <button class="primary-button vote-submit" type="submit">追加</button>
     </form>
   </div>
 </section>
