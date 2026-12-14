@@ -6,7 +6,7 @@
   {% if voting_closed %}
     <p class="vote-note vote-deadline-note">投票期限は2026年12月31日までです。</p>
   {% else %}
-    <p class="vote-note">本日の投票：{{ vote_count }}回／{{ vote_limit }}回</p>
+    <p class="vote-note">本日の投票：{{ vote_count }}回 / {{ vote_limit }}回</p>
   {% endif %}
   {% if message %}<p class="vote-message" role="status">{{ message }}</p>{% endif %}
 
@@ -46,7 +46,7 @@
 </section>
 <style>
 .vote-card{max-width:680px;margin:0 auto;padding:22px;}
-.vote-section-title{font-size:17px;margin:18px 0 10px;}
+.vote-section-title{font-size:17px;margin:10px 0 5px;}
 .vote-options-list{display:grid;gap:9px;}
 .vote-option{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--border-color,#ddd);border-radius:12px;cursor:pointer;}
 .vote-option input{width:18px;height:18px;flex:none;}
@@ -55,7 +55,7 @@
 .vote-submit,.vote-add-form button{border:0;border-radius:9px;padding:11px 18px;cursor:pointer;margin-top:13px;}
 .vote-submit{background:#077AE3;color:#fff;}
 .vote-submit:hover{background:#066BC7;}
-.vote-note{font-size:13px;color:var(--muted-text,#777);}
+.vote-note{font-size:13px;color:var(--muted-text,#777);margin:4px 0;}
 .vote-message{padding:10px 12px;border-radius:9px;background:var(--surface-secondary,#f1f4f7);}
 .vote-add-section{border-top:1px solid var(--border-color,#ddd);margin-top:24px;padding-top:10px;}
 .vote-add-form{display:flex;gap:8px;}
