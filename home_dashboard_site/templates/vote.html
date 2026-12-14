@@ -4,7 +4,7 @@
 <section class="welcome-row"><h1>投票</h1></section>
 <section class="card vote-card">
 
-  <h3 class="vote-section-title">選択肢</h3>
+  <h3 class="vote-section-title{% if not options %} vote-empty-title{% endif %}">選択肢</h3>
   {% if options %}
     <form method="post" class="vote-options-form">
       <input type="hidden" name="action" value="vote">
@@ -24,7 +24,7 @@
       {% endif %}
     </form>
   {% else %}
-    <p class="vote-note">まだ選択肢がありません。下から最初の選択肢を追加してください。</p>
+    <p class="vote-note vote-empty-note">まだ選択肢がありません。下から最初の選択肢を追加してください。</p>
   {% endif %}
 
   <div class="vote-add-section">
@@ -47,7 +47,9 @@
 .vote-submit,.vote-add-form button{border:0;border-radius:9px;padding:11px 18px;cursor:pointer;margin-top:13px;}
 .vote-submit,.vote-add-form button{background:#077AE3;color:#fff;}
 .vote-submit:hover,.vote-add-form button:hover{background:#066BC7;}
-.vote-note{font-size:13px;color:var(--muted-text,#777);}
+.vote-note{font-size:13px;line-height:1.3;color:var(--muted-text,#777);}
+.vote-empty-title{margin-bottom:3px;}
+.vote-empty-note{margin-top:0;}
 .vote-message{padding:10px 12px;border-radius:9px;background:var(--surface-secondary,#f1f4f7);}
 .vote-add-section{border-top:1px solid var(--border-color,#ddd);margin-top:24px;padding-top:10px;}
 .vote-add-form{display:flex;gap:8px;}
