@@ -19,7 +19,12 @@
         {% if train.operating_dates %}
           <span>{{ train.operating_dates | join('･') | replace('-', '/') | replace('：', ':') }}運転</span>
         {% else %}
-          {% for day in train.operating_days or ['毎日'] %}<span>{{ day | replace('・', '･') | replace('：', ':') }}運転</span>{% endfor %}
+          {% set operating_days = train.operating_days or ['毎日'] %}
+          {% if '毎日' in operating_days or '全日' in operating_days or ('平日' in operating_days and '土休日' in operating_days) %}
+            <span>毎日運転</span>
+          {% else %}
+            {% for day in operating_days %}<span>{{ day | replace('・', '･') | replace('：', ':') }}運転</span>{% endfor %}
+          {% endif %}
         {% endif %}
       </div>
       {% if train.note and '運転日' not in train.note %}<p class="td-note">{{ train.note | replace('：', ':') | replace('・', '･') }}</p>{% endif %}
@@ -53,6 +58,12 @@
             {% else %}
               <span>{{ stop.station }}</span>
             {% endif %}
+          {% endif %}
+          {% if stop.tokyu_denentoshi_through %}
+            <div class="td-tokyu-through" aria-label="東急田園都市線直通">
+              <span class="td-tokyu-through-line" aria-hidden="true"></span>
+              <span>東急田園都市線直通</span>
+            </div>
           {% endif %}
         </div>
         <div class="td-times">
@@ -216,6 +227,27 @@ html body.dark .td-page[data-line-id="ryomo"] .td-current-stop .td-stop-name a{c
 
 @media(max-width:520px){
   .td-flower-park-name{font-size:.95em}
+}
+
+/* 渋谷駅から東急田園都市線へ続く直通表示 */
+.td-tokyu-through{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:7px 0 2px 2px;
+  color:var(--td-line-color);
+  font-size:.82rem;
+  font-weight:700;
+  line-height:1.35;
+}
+.td-tokyu-through-line{
+  display:block;
+  width:3px;
+  height:22px;
+  margin-left:4px;
+  border-radius:3px;
+  background:var(--td-line-color);
+  flex:0 0 3px;
 }
 </style>
 

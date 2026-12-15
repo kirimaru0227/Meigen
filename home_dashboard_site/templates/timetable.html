@@ -165,7 +165,7 @@ html body .tt-page .tt-neighbor-panel {
                       <div class="tt-train-main">
                         <div class="tt-train-title">
                           <span class="tt-type">{{ train.type }}</span>
-                          <strong>{{ train.destination_display | default(train.destination) }}</strong>
+                          <strong>{{ train.destination }}</strong>
                           {% if train.destination_via %}<small class="tt-destination-via">{{ train.destination_via }}</small>{% endif %}
                           {% if train.cars %}
                             <span class="tt-cars">{{ train.cars if '両' in (train.cars | string) else (train.cars|string ~ '両') }}</span>
