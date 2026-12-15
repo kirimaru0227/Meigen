@@ -2188,8 +2188,6 @@ def train_detail(train_number, line_id):
                 merge_stop_times(matching_train.get("stops", {}))
                 if matching_train.get("origin"):
                     display_train["origin"] = matching_train["origin"]
-                if matching_train.get("destination"):
-                    display_train["destination"] = matching_train["destination"]
 
     # 特急の直通運転（東武日光線↔湘南新宿ライン、両毛線↔宇都宮線）も
     # 列車名・始発駅・終着駅・運転日が一致する別路線データを結合する。
@@ -2224,9 +2222,8 @@ def train_detail(train_number, line_id):
     # 伊勢崎線の各データに同じ列車番号で区間ごとに登録されている。
     # through_service_id が付いていないデータもあるため、列車番号に加え、
     # 始発・終着駅、列車種別、方向、運転日が一致する区間を結合する。
-    TOBU_THROUGH_SEGMENT_LINES = {"tobu_skytree", "tobu_nikko", "tobu_isesaki"}
-    if (line_id in TOBU_THROUGH_SEGMENT_LINES
-            and "東武動物公園" in train.get("stops", {})):
+    TOBU_THROUGH_SEGMENT_LINES = {"tobu_skytree", "tobu_nikko", "tobu_isesaki", "tobu_kinugawa"}
+    if line_id in TOBU_THROUGH_SEGMENT_LINES:
         all_data = load_timetable_data().get("lines", [])
         for other_line in all_data:
             other_line_id = other_line.get("id")
@@ -2235,7 +2232,6 @@ def train_detail(train_number, line_id):
             matching_train = next((
                 item for item in other_line.get("trains", [])
                 if str(item.get("train_number", "")) == train_number_text
-                and "東武動物公園" in item.get("stops", {})
                 and item.get("type") == train.get("type")
                 and item.get("direction") == train.get("direction")
                 and item.get("origin") == train.get("origin")
@@ -2244,7 +2240,7 @@ def train_detail(train_number, line_id):
                 and item.get("operating_dates", []) == train.get("operating_dates", [])
                 and item.get("excluded_dates", []) == train.get("excluded_dates", [])
             ), None)
-            if matching_train:
+            if matching_train and set(combined_stops).intersection(matching_train.get("stops", {})):
                 merge_stop_times(matching_train.get("stops", {}))
                 segment_stop_sequences.append(list(matching_train.get("stops", {}).keys()))
 
@@ -2398,13 +2394,12 @@ def train_detail(train_number, line_id):
             key=stop_time_key,
         ))
         if ordered_station_names:
-            display_train["origin"] = ordered_station_names[0]
-            display_train["destination"] = ordered_station_names[-1]
+            # 始発駅は連結した停車駅順から補完できるが、行先はJSONのdestinationを保持する。
+            display_train["origin"] = train.get("origin") or ordered_station_names[0]
     else:
         ordered_stops = sorted(combined_stops.items(), key=stop_time_key)
         if through_service_id and ordered_stops:
-            display_train["origin"] = ordered_stops[0][0]
-            display_train["destination"] = ordered_stops[-1][0]
+            display_train["origin"] = train.get("origin") or ordered_stops[0][0]
 
     # 直通列車では、駅ごとに公開されている路線の時刻表へリンクする。
     stop_line_candidates = [line_id]
