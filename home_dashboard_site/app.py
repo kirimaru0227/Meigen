@@ -1248,6 +1248,7 @@ JR_GTFS_RT_TRIP_UPDATE_URL = "https://api-challenge.odpt.org/api/v4/gtfs/realtim
 JR_GTFS_RT_CACHE_SECONDS = 30
 JR_GTFS_RT_CACHE = {"updated_at": 0.0, "trip_updates": {}}
 JR_GTFS_RT_CACHE_LOCK = threading.Lock()
+JR_GTFS_RT_DIAGNOSTIC_MISSES = set()
 
 
 def _decode_gtfs_realtime_feed(content):
@@ -1279,6 +1280,7 @@ def _fetch_jr_gtfs_rt_trip_updates():
         api_key = os.environ.get("ODPT_API_KEY", "").strip()
         if not api_key:
             JR_GTFS_RT_CACHE["updated_at"] = time.monotonic()
+            app.logger.error("JR東日本GTFS-RT: ODPT_API_KEYが設定されていません")
             return JR_GTFS_RT_CACHE["trip_updates"]
 
         try:
@@ -1287,6 +1289,12 @@ def _fetch_jr_gtfs_rt_trip_updates():
                 params={"acl:consumerKey": api_key},
                 headers={"Accept": "application/x-protobuf, application/json"},
                 timeout=(5, 12),
+            )
+            app.logger.info(
+                "JR東日本GTFS-RT: HTTP %s / Content-Type=%s / bytes=%s",
+                response.status_code,
+                response.headers.get("Content-Type", "不明"),
+                len(response.content),
             )
             response.raise_for_status()
             feed = _decode_gtfs_realtime_feed(response.content)
@@ -1342,6 +1350,14 @@ def _fetch_jr_gtfs_rt_trip_updates():
                     if stops:
                         trip_updates[trip_id] = stops
 
+            sample_ids = list(trip_updates.keys())[:8]
+            sample_sequences = []
+            for sample_stops in list(trip_updates.values())[:3]:
+                sample_sequences.extend(list(sample_stops.keys())[:5])
+            app.logger.info(
+                "JR東日本GTFS-RT: 取得成功 / 更新列車数=%s / ID例=%s / stop_sequence例=%s",
+                len(trip_updates), sample_ids, sample_sequences[:12],
+            )
             JR_GTFS_RT_CACHE["trip_updates"] = trip_updates
             JR_GTFS_RT_CACHE["updated_at"] = time.monotonic()
         except Exception:
@@ -1373,6 +1389,13 @@ def _jr_train_realtime_delay(train, station_name, event_kind, scheduled_time):
         if stop_updates:
             break
     if not stop_updates:
+        miss_key = tuple(train_ids)
+        if miss_key not in JR_GTFS_RT_DIAGNOSTIC_MISSES:
+            JR_GTFS_RT_DIAGNOSTIC_MISSES.add(miss_key)
+            app.logger.info(
+                "JR東日本GTFS-RT: 列車ID不一致 / 時刻表側ID=%s / API側ID例=%s",
+                train_ids, list(trip_updates.keys())[:8],
+            )
         return None
 
     # timetable.jsonのstopsは始発駅からの順に格納されている。
