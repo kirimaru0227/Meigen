@@ -2293,6 +2293,33 @@ def train_detail(train_number, line_id):
             display_train["origin"] = ordered_stops[0][0]
             display_train["destination"] = ordered_stops[-1][0]
 
+    # 東武日光線の南栗橋～東武動物公園間は、列車の方向に応じて
+    # 列車時刻表の先頭（上り）または末尾（下り）にまとめて表示する。
+    nikko_south_section = ["南栗橋", "幸手", "杉戸高野台", "東武動物公園"]
+    if line_id in {"tobu_nikko", "tobu_skytree", "tobu_isesaki"}:
+        present_section = [
+            station_name for station_name in nikko_south_section
+            if any(name == station_name for name, _ in ordered_stops)
+        ]
+        if "南栗橋" in present_section and "東武動物公園" in present_section:
+            stop_lookup = dict(ordered_stops)
+            section_names = [
+                name for name in nikko_south_section
+                if name in stop_lookup
+            ]
+            other_stops = [
+                (name, times) for name, times in ordered_stops
+                if name not in section_names
+            ]
+            if train.get("direction") == "上り":
+                ordered_stops = [
+                    (name, stop_lookup[name]) for name in section_names
+                ] + other_stops
+            elif train.get("direction") == "下り":
+                ordered_stops = other_stops + [
+                    (name, stop_lookup[name]) for name in reversed(section_names)
+                ]
+
     # 直通列車では、駅ごとに公開されている路線の時刻表へリンクする。
     stop_line_candidates = [line_id]
     if line_id in {"utsunomiya", "ueno_tokyo", "shonan_shinjuku"}:
