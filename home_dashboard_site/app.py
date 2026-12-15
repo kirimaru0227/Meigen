@@ -1734,12 +1734,22 @@ def timetable_page():
                 event_dt = departure_dt
                 event_kind = "departure"
             elif arrival_dt and arrival_dt > now:
-                event_dt = departure_dt
-                event_kind = "departure"
+                # 到着時刻が未来で発車時刻が未登録の場合、None の発車時刻を
+                # event_dt に設定しない。到着時刻を次のイベントとして扱う。
+                if departure_dt is not None:
+                    event_dt = departure_dt
+                    event_kind = "departure"
+                else:
+                    event_dt = arrival_dt
+                    event_kind = "arrival"
             else:
                 event_dt = departure_dt or arrival_dt or event_dt
                 event_kind = "departure" if departure_dt else "arrival"
+            # event_dt は必ず有効な日時にする（不完全な時刻データへの防御）。
+            event_dt = event_dt or departure_dt or arrival_dt
             display_dt = departure_dt or arrival_dt or event_dt
+            if event_dt is None or display_dt is None:
+                continue
             train_number_text = str(train.get("train_number", ""))
             # 駅時刻表の行先は、停車駅の末尾や時刻から推測せず、
             # timetable.json の destination に登録された値をそのまま使用する。
@@ -1765,10 +1775,12 @@ def timetable_page():
                 through_service_id = str(train.get("through_service_id", "")).lower()
                 # 東京メトロ線への直通列車は、行先の駅名ではなく
                 # 直通先の路線名を経由表示として案内する。
-                if (through_service_id.startswith("tokyo-metro-hibiya-")
+                if direction == "上り" and (
+                        through_service_id.startswith("tokyo-metro-hibiya-")
                         or destination in {"北千住", "南千住", "六本木"}):
                     destination_via = "日比谷線直通"
-                elif (through_service_id.startswith("tokyo-metro-hanzomon-")
+                elif direction == "上り" and (
+                        through_service_id.startswith("tokyo-metro-hanzomon-")
                         or destination in {"長津田", "鷺沼", "中央林間"}):
                     destination_via = "半蔵門線直通"
                 elif train_number_text.endswith("E"):
@@ -1905,7 +1917,15 @@ def timetable_page():
                     seen_trains.add(key)
                     unique_trains.append(item)
                 combined = unique_trains
-            combined.sort(key=lambda item: (item["sort_dt"], 0 if "けごん" in str(item.get("type", "")) else 1))
+            # 駅時刻表は4時台から翌日1時台までの運転日順で並べる。
+            # 0～3時台は翌日側として扱い、23時台の後ろへ配置する。
+            def station_service_order(item):
+                minutes = int(item.get("time_minutes", 0))
+                hour = minutes // 60
+                if hour < 4:
+                    minutes += 24 * 60
+                return (minutes, 0 if "けごん" in str(item.get("type", "")) else 1)
+            combined.sort(key=station_service_order)
             # 連結列車は2本を1組として先発・次発を判定する。
             rank_groups = {}
             for item in combined:
@@ -2251,15 +2271,8 @@ def train_detail(train_number, line_id):
                     continue
                 merge_stop_times(matching_train.get("stops", {}))
 
-    # 路線をまたいで結合した場合も、到着・発車時刻順に停車駅を並べる。
-    def stop_time_key(item):
-        times = item[1]
-        value = times.get("arrival") or times.get("departure") or "99:99"
-        try:
-            hour, minute = (int(part) for part in value.split(":"))
-            return hour * 60 + minute
-        except (TypeError, ValueError):
-            return 24 * 60
+    # 停車駅の基本順序は timetable.json の stops 登録順を維持する。
+    # 別路線の区間を結合した場合も、元データの駅順を時刻から再推測しない。
 
     # 同じ列車番号で登録された東武各線の区間を、共通する東武動物公園駅で
     # 接続する。境界駅の時刻が空欄でも、区間ごとの停車駅順から正しい位置に置く。
@@ -2301,7 +2314,8 @@ def train_detail(train_number, line_id):
             display_train["origin"] = ordered_station_names[0]
             display_train["destination"] = ordered_station_names[-1]
     else:
-        ordered_stops = sorted(combined_stops.items(), key=stop_time_key)
+        # dict の挿入順は、最初に読み込んだ timetable.json の停車駅順。
+        ordered_stops = list(combined_stops.items())
         if through_service_id and ordered_stops:
             display_train["origin"] = ordered_stops[0][0]
             display_train["destination"] = ordered_stops[-1][0]
