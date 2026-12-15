@@ -1551,15 +1551,11 @@ def timetable_page():
     now = datetime.now(JST)
 
     full_service_origin_cache = {}
+    full_service_destination_cache = {}
 
-    def full_service_origin(train):
-        """列車番号が変わる直通列車は、接続前の区間も含めた本当の始発駅を返す。"""
-        service_id = train.get("through_service_id")
-        if not service_id:
-            return train.get("origin", "")
-        if service_id in full_service_origin_cache:
-            return full_service_origin_cache[service_id]
-        candidates = []
+    def full_service_events(service_id):
+        """直通列車の全区間の時刻を、日付またぎを考慮した分単位で返す。"""
+        raw_events = []
         for candidate_line in data.get("lines", []):
             for candidate_train in candidate_line.get("trains", []):
                 if candidate_train.get("through_service_id") != service_id:
@@ -1570,39 +1566,38 @@ def timetable_page():
                         continue
                     try:
                         hour, minute = (int(part) for part in value.split(":"))
-                        candidates.append((hour * 60 + minute, station_name))
+                        raw_events.append((hour * 60 + minute, station_name))
                     except (TypeError, ValueError):
                         continue
-        origin = min(candidates)[1] if candidates else train.get("origin", "")
-        full_service_origin_cache[service_id] = origin
-        return origin
+        # 同じ直通列車に23時台と0～2時台が含まれる場合、0～2時台を翌日として扱う。
+        has_late_night = any(minutes >= 23 * 60 for minutes, _ in raw_events)
+        if has_late_night:
+            raw_events = [
+                (minutes + 24 * 60 if minutes < 3 * 60 else minutes, station_name)
+                for minutes, station_name in raw_events
+            ]
+        return raw_events
 
-    def full_service_destination(train):
-        """列車番号・区間が変わる直通列車も、全区間を通した本当の終着駅を返す。"""
+    def full_service_origin(train):
+        """列車番号が変わる直通列車は、接続前の区間も含めた本当の始発駅を返す。"""
         service_id = train.get("through_service_id")
         if not service_id:
-            return train.get("destination", "")
-        if service_id in full_service_destination_cache:
-            return full_service_destination_cache[service_id]
-        candidates = []
-        for candidate_line in data.get("lines", []):
-            for candidate_train in candidate_line.get("trains", []):
-                if candidate_train.get("through_service_id") != service_id:
-                    continue
-                for station_name, times in candidate_train.get("stops", {}).items():
-                    value = times.get("arrival") or times.get("departure")
-                    if not value:
-                        continue
-                    try:
-                        hour, minute = (int(part) for part in value.split(":"))
-                        candidates.append((hour * 60 + minute, station_name))
-                    except (TypeError, ValueError):
-                        continue
-        destination = max(candidates)[1] if candidates else train.get("destination", "")
-        full_service_destination_cache[service_id] = destination
-        return destination
+            return train.get("origin", "")
+        if service_id not in full_service_origin_cache:
+            candidates = full_service_events(service_id)
+            full_service_origin_cache[service_id] = min(candidates)[1] if candidates else train.get("origin", "")
+        return full_service_origin_cache[service_id]
 
-    full_service_destination_cache = {}
+    def full_service_destination(train):
+        """直通列車は全区間の終着駅、それ以外はJSONのdestinationをそのまま返す。"""
+        service_id = train.get("through_service_id")
+        # 半蔵門線直通は、データに登録された行先（中央林間・長津田など）を優先する。
+        if (not service_id or str(service_id).startswith("tokyo-metro-hanzomon-")):
+            return train.get("destination", "")
+        if service_id not in full_service_destination_cache:
+            candidates = full_service_events(service_id)
+            full_service_destination_cache[service_id] = max(candidates)[1] if candidates else train.get("destination", "")
+        return full_service_destination_cache[service_id]
 
     def collect_direction(source_line_id, source_station, direction):
         source_config = TIMETABLE_LINE_CONFIG.get(source_line_id, {})
@@ -1757,9 +1752,10 @@ def timetable_page():
                 event_kind = "departure" if departure_dt else "arrival"
             display_dt = departure_dt or arrival_dt or event_dt
             train_number_text = str(train.get("train_number", ""))
-            # 駅時刻表の行先は、通常はJSONの destination を使い、
-            # through_service_id がある直通列車は全区間を結合した終着駅を使う。
-            destination = str(full_service_destination(train) or "").strip()
+            # 駅時刻表の行先はJSONの destination を基本とする。
+            # through_service_id がある直通列車だけ全区間の終着駅を使うが、
+            # 半蔵門線直通はJSONに登録された destination をそのまま表示する。
+            destination = str(full_service_destination(train) or train.get("destination", "") or "").strip()
             # 東武日光線・下今市駅の下りには、鬼怒川温泉・新藤原・会津田島方面行きを表示しない。
             if (line_id == "tobu_nikko" and source_station == "下今市"
                     and direction == "下り"
@@ -1866,11 +1862,15 @@ def timetable_page():
             # 鬼怒川線特急の下りも、日光線と共用する区間の停車駅に表示する。
             # 下今市駅下りは既存の表示対象外ルールを collect_direction 側で維持する。
             direction_sources["下り"].append(("tobu_kinugawa", station))
-        # 東武宇都宮線の新栃木駅上りには、東武日光線から来る上り列車も併せて表示する。
-        if line_id == "tobu_utsunomiya" and station == "新栃木":
+        # 新栃木駅では、東武宇都宮線・日光線の直通列車を両路線の駅時刻表に表示する。
+        # 南栗橋方面へ向かう上り列車は、宇都宮線側・日光線側の両データを参照する。
+        if station == "新栃木" and line_id == "tobu_utsunomiya":
             direction_sources["上り"].append(("tobu_nikko", station))
-        # 栃木・新栃木の宇都宮線直通列車は、日光線側の駅時刻表にも表示する。
-        if line_id == "tobu_nikko" and station in {"栃木", "新栃木"}:
+        if station == "新栃木" and line_id == "tobu_nikko":
+            direction_sources["上り"].append(("tobu_utsunomiya", station))
+            direction_sources["下り"].append(("tobu_utsunomiya", station))
+        # 栃木駅は東武宇都宮線・日光線で共用するため、日光線側で宇都宮線列車も参照する。
+        if line_id == "tobu_nikko" and station == "栃木":
             direction_sources["下り"].append(("tobu_utsunomiya", station))
         # 浅草方面へ直通する日光線・鬼怒川線・伊勢崎線の特急は、
         # 東武動物公園～浅草間ではスカイツリーラインの駅時刻表にも集約する。
@@ -1915,7 +1915,7 @@ def timetable_page():
             # 新栃木駅では宇都宮線側・日光線側の両方に同じ直通列車が登録されるため、
             # 同一列車番号・同一時刻の重複だけを除いて表示する。
             if (
-                (line_id == "tobu_utsunomiya" and station == "新栃木" and direction == "上り")
+                (line_id in {"tobu_utsunomiya", "tobu_nikko"} and station == "新栃木" and direction == "上り")
                 or (line_id in {"tobu_skytree", "tobu_isesaki"} and station == "東武動物公園" and direction == "上り")
             ):
                 unique_trains = []
@@ -1927,11 +1927,11 @@ def timetable_page():
                     seen_trains.add(key)
                     unique_trains.append(item)
                 combined = unique_trains
-            # 駅時刻表では、午前0～2時台を前日23時台の後ろに並べる（3時区切り）。
+            # 駅時刻表では、日をまたぐ0時台・1時台を前日23時台の後ろに並べる。
             # 運行判定に使う sort_dt は変更せず、一覧表示の順序だけを調整する。
             def station_display_sort_key(item):
                 minutes = int(item.get("time_minutes", 0))
-                if minutes < 180:
+                if minutes < 120:
                     minutes += 24 * 60
                 return (minutes, 0 if "けごん" in str(item.get("type", "")) else 1)
 
@@ -2320,7 +2320,11 @@ def train_detail(train_number, line_id):
                     continue
         if service_events:
             display_train["origin"] = min(service_events)[1]
-            display_train["destination"] = max(service_events)[1]
+            # 半蔵門線直通は区間データの末端ではなく、JSONの行先欄を維持する。
+            if not str(through_service_id).startswith("tokyo-metro-hanzomon-"):
+                display_train["destination"] = max(service_events)[1]
+            else:
+                display_train["destination"] = train.get("destination", display_train.get("destination", ""))
 
     # 路線をまたいで結合した場合も、始発駅を基準に実際の時系列で停車駅を並べる。
     # 23時台→0時台のように日付をまたぐ列車は、0時台の時刻を翌日分として扱う。
@@ -2466,6 +2470,14 @@ def train_detail(train_number, line_id):
         ordered_stops = sorted(combined_stops.items(), key=stop_time_key)
         if through_service_id and ordered_stops:
             display_train["origin"] = train.get("origin") or ordered_stops[0][0]
+
+    # リバティりょうもう赤城行は、提供されたJSONに桐生線区間の時刻データがなく、
+    # 伊勢崎線データが太田で終わっている。行先欄の赤城を最終駅として表示するが、
+    # 未提供の途中駅・時刻は作らない。
+    if ("リバティりょうもう" in str(train.get("train_name", ""))
+            and str(train.get("destination", "")).strip() == "赤城"
+            and "赤城" not in combined_stops):
+        ordered_stops.append(("赤城", {"arrival": None, "departure": None}))
 
     # 直通列車では、駅ごとに公開されている路線の時刻表へリンクする。
     stop_line_candidates = [line_id]
