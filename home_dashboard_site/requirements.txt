@@ -4,3 +4,4 @@ beautifulsoup4>=4.12,<5.0
 gunicorn
 jpholiday
 psycopg2-binary>=2.9.9,<3.0
+gtfs-realtime-bindings>=1.0.0,<2.0

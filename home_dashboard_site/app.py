@@ -1239,6 +1239,174 @@ MY_STATION_OPTIONS = list(dict.fromkeys(
 ))
 
 
+# ==================================================
+# JR東日本 GTFS-RT 遅延情報
+# ==================================================
+
+JR_GTFS_RT_VEHICLE_URL = "https://api-challenge.odpt.org/api/v4/gtfs/realtime/jreast_odpt_train_vehicle"
+JR_GTFS_RT_TRIP_UPDATE_URL = "https://api-challenge.odpt.org/api/v4/gtfs/realtime/jreast_odpt_train_trip_update"
+JR_GTFS_RT_CACHE_SECONDS = 30
+JR_GTFS_RT_CACHE = {"updated_at": 0.0, "trip_updates": {}}
+JR_GTFS_RT_CACHE_LOCK = threading.Lock()
+
+
+def _decode_gtfs_realtime_feed(content):
+    """GTFS-Realtime protobufを辞書化する。JSON応答にも対応する。"""
+    try:
+        payload = json.loads(content.decode("utf-8"))
+        if isinstance(payload, dict):
+            return payload
+    except (UnicodeDecodeError, json.JSONDecodeError, AttributeError):
+        pass
+
+    from google.transit import gtfs_realtime_pb2
+    feed = gtfs_realtime_pb2.FeedMessage()
+    feed.ParseFromString(content)
+    return feed
+
+
+def _fetch_jr_gtfs_rt_trip_updates():
+    """Trip Updateを短時間キャッシュして取得。APIキーは環境変数からのみ読む。"""
+    now_monotonic = time.monotonic()
+    if now_monotonic - JR_GTFS_RT_CACHE["updated_at"] < JR_GTFS_RT_CACHE_SECONDS:
+        return JR_GTFS_RT_CACHE["trip_updates"]
+
+    with JR_GTFS_RT_CACHE_LOCK:
+        now_monotonic = time.monotonic()
+        if now_monotonic - JR_GTFS_RT_CACHE["updated_at"] < JR_GTFS_RT_CACHE_SECONDS:
+            return JR_GTFS_RT_CACHE["trip_updates"]
+
+        api_key = os.environ.get("ODPT_API_KEY", "").strip()
+        if not api_key:
+            JR_GTFS_RT_CACHE["updated_at"] = time.monotonic()
+            return JR_GTFS_RT_CACHE["trip_updates"]
+
+        try:
+            response = requests.get(
+                JR_GTFS_RT_TRIP_UPDATE_URL,
+                params={"acl:consumerKey": api_key},
+                headers={"Accept": "application/x-protobuf, application/json"},
+                timeout=(5, 12),
+            )
+            response.raise_for_status()
+            feed = _decode_gtfs_realtime_feed(response.content)
+            trip_updates = {}
+
+            if isinstance(feed, dict):
+                entities = feed.get("entity", feed.get("entities", [])) or []
+                for entity in entities:
+                    update = entity.get("trip_update", entity.get("tripUpdate", {})) or {}
+                    trip = update.get("trip", {}) or {}
+                    trip_id = str(trip.get("trip_id", trip.get("tripId", ""))).strip()
+                    if not trip_id:
+                        continue
+                    stops = {}
+                    for stop_update in update.get("stop_time_update", update.get("stopTimeUpdate", [])) or []:
+                        sequence = stop_update.get("stop_sequence", stop_update.get("stopSequence"))
+                        if sequence is None:
+                            continue
+                        events = {}
+                        for kind in ("arrival", "departure"):
+                            event = stop_update.get(kind, {}) or {}
+                            if event.get("delay") is not None:
+                                events[kind] = int(event["delay"])
+                            elif event.get("time") is not None:
+                                events[kind + "_timestamp"] = int(event["time"])
+                        if events:
+                            stops[int(sequence)] = events
+                    if stops:
+                        trip_updates[trip_id] = stops
+            else:
+                for entity in feed.entity:
+                    if not entity.HasField("trip_update"):
+                        continue
+                    update = entity.trip_update
+                    trip_id = str(update.trip.trip_id).strip()
+                    if not trip_id:
+                        continue
+                    stops = {}
+                    for stop_update in update.stop_time_update:
+                        if not stop_update.HasField("stop_sequence"):
+                            continue
+                        events = {}
+                        for kind in ("arrival", "departure"):
+                            if not stop_update.HasField(kind):
+                                continue
+                            event = getattr(stop_update, kind)
+                            if event.HasField("delay"):
+                                events[kind] = int(event.delay)
+                            elif event.HasField("time"):
+                                events[kind + "_timestamp"] = int(event.time)
+                        if events:
+                            stops[int(stop_update.stop_sequence)] = events
+                    if stops:
+                        trip_updates[trip_id] = stops
+
+            JR_GTFS_RT_CACHE["trip_updates"] = trip_updates
+            JR_GTFS_RT_CACHE["updated_at"] = time.monotonic()
+        except Exception:
+            # API障害時も通常の時刻表を表示し続け、短時間の連続再試行を避ける。
+            JR_GTFS_RT_CACHE["updated_at"] = time.monotonic()
+            app.logger.warning("JR東日本GTFS-RT Trip Updateの取得に失敗しました", exc_info=True)
+
+    return JR_GTFS_RT_CACHE["trip_updates"]
+
+
+def _jr_train_realtime_delay(train, station_name, event_kind, scheduled_time):
+    """列車IDと停車順を使い、指定駅の遅延秒数を取得する。"""
+    if not train or not train.get("odpt_train_ids"):
+        return None
+    train_ids = [str(value).strip() for value in train.get("odpt_train_ids", []) if value]
+    if not train_ids:
+        return None
+    trip_updates = _fetch_jr_gtfs_rt_trip_updates()
+    stop_updates = None
+    normalized_feed_ids = {
+        key.removeprefix("odpt.Train:").removeprefix("odpt.Trip:"): value
+        for key, value in trip_updates.items()
+    }
+    for train_id in train_ids:
+        stop_updates = trip_updates.get(train_id)
+        if not stop_updates:
+            normalized_id = train_id.removeprefix("odpt.Train:").removeprefix("odpt.Trip:")
+            stop_updates = normalized_feed_ids.get(normalized_id)
+        if stop_updates:
+            break
+    if not stop_updates:
+        return None
+
+    # timetable.jsonのstopsは始発駅からの順に格納されている。
+    # GTFS stop_sequenceは通常1始まりなので、対応する順番の更新を参照する。
+    ordered_stations = list(train.get("stops", {}).keys())
+    try:
+        station_index = ordered_stations.index(station_name)
+    except ValueError:
+        return None
+    stop_event = stop_updates.get(station_index + 1)
+    if not stop_event:
+        return None
+
+    kind = event_kind if event_kind in {"arrival", "departure"} else ("departure" if scheduled_time else "arrival")
+    event = stop_event.get(kind)
+    if event is None:
+        # 当該イベントがない場合のみ、反対側のイベントを補助的に参照する。
+        event = stop_event.get("arrival") if kind == "departure" else stop_event.get("departure")
+    if event is not None:
+        return int(event) if int(event) > 0 else None
+
+    timestamp = stop_event.get(kind + "_timestamp")
+    if timestamp is None or not scheduled_time:
+        return None
+    try:
+        hour, minute = (int(part) for part in scheduled_time.split(":"))
+        scheduled = datetime.now(JST).replace(hour=hour, minute=minute, second=0, microsecond=0)
+        actual = datetime.fromtimestamp(int(timestamp), JST)
+        delay = int((actual - scheduled).total_seconds())
+        return delay if delay > 0 else None
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
 def load_timetable_data():
     """複数路線形式の時刻表JSONを読み込む。旧形式も後方互換で扱う。"""
     timetable_path = Path(__file__).resolve().parent / "timetable.json"
@@ -1356,33 +1524,6 @@ def timetable_page():
         origin = min(candidates)[1] if candidates else train.get("origin", "")
         full_service_origin_cache[service_id] = origin
         return origin
-
-    full_service_destination_cache = {}
-
-    def full_service_destination(train):
-        """列車番号が変わる直通列車は、直通先を含めた本当の終着駅を返す。"""
-        service_id = train.get("through_service_id")
-        if not service_id:
-            return train.get("destination", "")
-        if service_id in full_service_destination_cache:
-            return full_service_destination_cache[service_id]
-        candidates = []
-        for candidate_line in data.get("lines", []):
-            for candidate_train in candidate_line.get("trains", []):
-                if candidate_train.get("through_service_id") != service_id:
-                    continue
-                for station_name, times in candidate_train.get("stops", {}).items():
-                    value = times.get("departure") or times.get("arrival")
-                    if not value:
-                        continue
-                    try:
-                        hour, minute = (int(part) for part in value.split(":"))
-                        candidates.append((hour * 60 + minute, station_name))
-                    except (TypeError, ValueError):
-                        continue
-        destination = max(candidates)[1] if candidates else train.get("destination", "")
-        full_service_destination_cache[service_id] = destination
-        return destination
 
     def collect_direction(source_line_id, source_station, direction):
         source_config = TIMETABLE_LINE_CONFIG.get(source_line_id, {})
@@ -1513,7 +1654,9 @@ def timetable_page():
                 event_kind = "departure" if departure_dt else "arrival"
             display_dt = departure_dt or arrival_dt or event_dt
             train_number_text = str(train.get("train_number", ""))
-            destination = str(full_service_destination(train) or train.get("destination", "")).strip()
+            # 駅時刻表の行先は、停車駅の末尾や時刻から推測せず、
+            # timetable.json の destination に登録された値をそのまま使用する。
+            destination = str(train.get("destination", "")).strip()
             # 東武日光線・下今市駅の下りには、鬼怒川温泉・新藤原・会津田島方面行きを表示しない。
             if (line_id == "tobu_nikko" and source_station == "下今市"
                     and direction == "下り"
@@ -1563,6 +1706,22 @@ def timetable_page():
                 "event_kind": event_kind, "source_line_id": source_line_id,
                 "rank_group": LIBERTY_COUPLED_GROUPS.get(train_number_text, f"{source_line_id}-{train_number_text}"),
             })
+            # 遅延表示はJR東日本の列車に限定。元の時刻・並び順・列車の高さは維持する。
+            if source_line_id in {"utsunomiya", "ueno_tokyo", "shonan_shinjuku"}:
+                scheduled_display_time = departure or arrival
+                delay_seconds = _jr_train_realtime_delay(
+                    train, source_station,
+                    "departure" if departure else "arrival",
+                    scheduled_display_time,
+                )
+                if delay_seconds and scheduled_display_time:
+                    try:
+                        base_hour, base_minute = (int(part) for part in scheduled_display_time.split(":"))
+                        delayed_dt = now.replace(hour=base_hour, minute=base_minute, second=0, microsecond=0) + timedelta(seconds=delay_seconds)
+                        trains[-1]["delay_original_time"] = scheduled_display_time
+                        trains[-1]["delay_new_time"] = delayed_dt.strftime("%H:%M")
+                    except (TypeError, ValueError):
+                        pass
         return {"info": source_info, "trains": trains}
 
     departures_by_direction = {}
