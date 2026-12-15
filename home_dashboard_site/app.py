@@ -1598,7 +1598,10 @@ def timetable_page():
         source_data = timetable_line_data(source_line_id) or {"trains": []}
         trains = []
         for train in source_data.get("trains", []):
-            if not train_operates_on_date(train, now.date()):
+            # 駅時刻表の1日は午前3時から翌日午前3時まで。
+            # 0～2時台に閲覧している場合は、前日の運行日指定で判定する。
+            service_date = now.date() - timedelta(days=1) if now.hour < 3 else now.date()
+            if not train_operates_on_date(train, service_date):
                 continue
             # リバティりょうもうは、上りを伊勢崎線・館林駅、下りを佐野線・館林駅に集約する。
             # 伊勢崎線側に登録された下り区間は、伊勢崎線の館林駅時刻表には表示しない。
@@ -1665,6 +1668,12 @@ def timetable_page():
                                        for name in train.get("stops", {}) if name in source_stations]
                     if len(ordered_indices) >= 2:
                         train_direction = "下り" if ordered_indices[-1] > ordered_indices[0] else "上り"
+            # 東武宇都宮行は南栗橋～栃木の東武日光線区間でも下り列車。
+            # データ側の方向属性に揺れがあっても、行先から正しい方向を補正する。
+            if (source_line_id == "tobu_nikko"
+                    and str(train.get("destination", "")).strip() == "東武宇都宮"
+                    and source_station in NIKKO_STATIONS):
+                train_direction = "下り"
             if train_direction != direction:
                 continue
             # 下今市駅の上りには東武日光方面から到着する列車を表示するが、
@@ -1694,8 +1703,11 @@ def timetable_page():
                     value_dt = now.replace(hour=hour_value, minute=minute_value, second=0, microsecond=0)
                     # 0時台・1時台に列車が残っている間は、5時～23時台を
                     # 前日の運行分として扱い、すべて発車済み色にする。
-                    # 0時台・1時台の列車自体は当日分のまま扱う。
-                    if now.hour <= 1 and 5 <= hour_value <= 23:
+                    # 3時を日付の境界とする。0～2時台は3時以降なら翌日、
+                    # 3～23時台は0～2時台の間なら前日の運行時刻。
+                    if hour_value < 3 and now.hour >= 3:
+                        value_dt += timedelta(days=1)
+                    elif hour_value >= 3 and now.hour < 3:
                         value_dt -= timedelta(days=1)
                     return value_dt
                 event_dt = service_datetime(event_time)
@@ -1830,6 +1842,9 @@ def timetable_page():
         # 東武宇都宮線の新栃木駅上りには、東武日光線から来る上り列車も併せて表示する。
         if line_id == "tobu_utsunomiya" and station == "新栃木":
             direction_sources["上り"].append(("tobu_nikko", station))
+        # 栃木・新栃木の宇都宮線直通列車は、日光線側の駅時刻表にも表示する。
+        if line_id == "tobu_nikko" and station in {"栃木", "新栃木"}:
+            direction_sources["下り"].append(("tobu_utsunomiya", station))
         # 浅草方面へ直通する日光線・鬼怒川線・伊勢崎線の特急は、
         # 東武動物公園～浅草間ではスカイツリーラインの駅時刻表にも集約する。
         if line_id == "tobu_skytree" and station in SKYTREE_STATIONS:
@@ -1885,11 +1900,11 @@ def timetable_page():
                     seen_trains.add(key)
                     unique_trains.append(item)
                 combined = unique_trains
-            # 駅時刻表では、深夜0時台・1時台を当日23時台の後ろに並べる。
+            # 駅時刻表では、午前0～2時台を前日23時台の後ろに並べる（3時区切り）。
             # 運行判定に使う sort_dt は変更せず、一覧表示の順序だけを調整する。
             def station_display_sort_key(item):
                 minutes = int(item.get("time_minutes", 0))
-                if minutes < 120:
+                if minutes < 180:
                     minutes += 24 * 60
                 return (minutes, 0 if "けごん" in str(item.get("type", "")) else 1)
 
@@ -2446,6 +2461,26 @@ def train_detail(train_number, line_id):
                 stop_line_id = "tobu_sano"
             elif name in ISESAKI_STATIONS:
                 stop_line_id = "tobu_isesaki"
+            elif name in SKYTREE_STATIONS:
+                stop_line_id = "tobu_skytree"
+            else:
+                stop_line_id = None
+        elif line_id in {"tobu_skytree", "tobu_isesaki", "tobu_sano", "tobu_nikko", "tobu_utsunomiya"}:
+            # スカイツリーラインをまたいで日光線・伊勢崎線・佐野線へ直通する列車も、
+            # 停車駅が存在する路線の駅時刻表へリンクする。
+            destination_name = str(train.get("destination", "")).strip()
+            if name in UTSUNOMIYA_TOHBU_STATIONS and destination_name == "東武宇都宮":
+                stop_line_id = "tobu_utsunomiya"
+            elif name in SKYTREE_STATIONS and line_id == "tobu_skytree":
+                stop_line_id = "tobu_skytree"
+            elif name in SANO_STATIONS and (line_id == "tobu_sano" or name != "館林"):
+                stop_line_id = "tobu_sano"
+            elif name in ISESAKI_STATIONS and (line_id == "tobu_isesaki" or name != "東武動物公園"):
+                stop_line_id = "tobu_isesaki"
+            elif name in NIKKO_STATIONS:
+                stop_line_id = "tobu_nikko"
+            elif name in UTSUNOMIYA_TOHBU_STATIONS:
+                stop_line_id = "tobu_utsunomiya"
             elif name in SKYTREE_STATIONS:
                 stop_line_id = "tobu_skytree"
             else:
