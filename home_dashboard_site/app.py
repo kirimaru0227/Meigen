@@ -1538,10 +1538,6 @@ def timetable_page():
         shared_station_targets = {"line": "ueno_tokyo", "station": station}
     elif line_id == "tobu_utsunomiya" and station == "栃木":
         shared_station_targets = {"line": "tobu_nikko", "station": station}
-    # 東武動物公園駅はスカイツリーライン側に時刻表を集約し、
-    # 日光線・伊勢崎線側から開いても同じ列車一覧を表示する。
-    elif line_id in {"tobu_nikko", "tobu_isesaki"} and station == "東武動物公園":
-        shared_station_targets = {"line": "tobu_skytree", "station": station}
     if shared_station_targets:
         return redirect(url_for("timetable_page", line=shared_station_targets["line"], station=shared_station_targets["station"]))
 
@@ -1849,7 +1845,7 @@ def timetable_page():
             # 同一列車番号・同一時刻の重複だけを除いて表示する。
             if (
                 (line_id == "tobu_utsunomiya" and station == "新栃木" and direction == "上り")
-                or (line_id == "tobu_skytree" and station == "東武動物公園")
+                or (line_id in {"tobu_skytree", "tobu_isesaki"} and station == "東武動物公園" and direction == "上り")
             ):
                 unique_trains = []
                 seen_trains = set()
@@ -2092,6 +2088,9 @@ def train_detail(train_number, line_id):
 
     display_train = dict(train)
     combined_stops = {name: dict(times) for name, times in train.get("stops", {}).items()}
+    # 路線境界駅に時刻が登録されていない列車もあるため、
+    # 時刻順だけでなく各区間の停車駅登録順も保持して結合する。
+    segment_stop_sequences = [list(train.get("stops", {}).keys())]
 
     def merge_stop_times(source_stops):
         for station_name, station_times in (source_stops or {}).items():
@@ -2163,6 +2162,34 @@ def train_detail(train_number, line_id):
                 merge_stop_times(matching_train.get("stops", {}))
         display_train["type"] = train_name
 
+    # 東武動物公園駅をまたぐ東武特急は、スカイツリーライン・日光線・
+    # 伊勢崎線の各データに同じ列車番号で区間ごとに登録されている。
+    # through_service_id が付いていないデータもあるため、列車番号に加え、
+    # 始発・終着駅、列車種別、方向、運転日が一致する区間を結合する。
+    TOBU_THROUGH_SEGMENT_LINES = {"tobu_skytree", "tobu_nikko", "tobu_isesaki"}
+    if (line_id in TOBU_THROUGH_SEGMENT_LINES
+            and "東武動物公園" in train.get("stops", {})):
+        all_data = load_timetable_data().get("lines", [])
+        for other_line in all_data:
+            other_line_id = other_line.get("id")
+            if other_line_id not in TOBU_THROUGH_SEGMENT_LINES or other_line_id == line_id:
+                continue
+            matching_train = next((
+                item for item in other_line.get("trains", [])
+                if str(item.get("train_number", "")) == train_number_text
+                and "東武動物公園" in item.get("stops", {})
+                and item.get("type") == train.get("type")
+                and item.get("direction") == train.get("direction")
+                and item.get("origin") == train.get("origin")
+                and item.get("destination") == train.get("destination")
+                and item.get("operating_days", ["毎日"]) == train.get("operating_days", ["毎日"])
+                and item.get("operating_dates", []) == train.get("operating_dates", [])
+                and item.get("excluded_dates", []) == train.get("excluded_dates", [])
+            ), None)
+            if matching_train:
+                merge_stop_times(matching_train.get("stops", {}))
+                segment_stop_sequences.append(list(matching_train.get("stops", {}).keys()))
+
     # 列車番号が変わる直通列車（320M→1538E、2823M→823Mなど）も全区間を結合する。
     through_service_id = train.get("through_service_id")
     if through_service_id:
@@ -2185,12 +2212,50 @@ def train_detail(train_number, line_id):
         except (TypeError, ValueError):
             return 24 * 60
 
-    ordered_stops = sorted(combined_stops.items(), key=stop_time_key)
-    if through_service_id and ordered_stops:
-        # 始発駅は結合した停車駅から補完するが、行先はJSONのdestinationを優先する。
-        # 東京メトロ・東急方面など、結合対象外の区間がある場合も正しい終着駅を表示する。
-        display_train["origin"] = ordered_stops[0][0]
-        display_train["destination"] = str(train.get("destination") or display_train.get("destination") or "").strip()
+    # 同じ列車番号で登録された東武各線の区間を、共通する東武動物公園駅で
+    # 接続する。境界駅の時刻が空欄でも、区間ごとの停車駅順から正しい位置に置く。
+    ordered_station_names = list(segment_stop_sequences[0]) if segment_stop_sequences else []
+    remaining_sequences = [seq for seq in segment_stop_sequences[1:] if seq]
+    while remaining_sequences:
+        joined = False
+        for sequence_index, sequence in enumerate(remaining_sequences):
+            if ordered_station_names and sequence[0] == ordered_station_names[-1]:
+                ordered_station_names.extend(name for name in sequence[1:] if name not in ordered_station_names)
+            elif ordered_station_names and sequence[-1] == ordered_station_names[0]:
+                ordered_station_names = [name for name in sequence[:-1] if name not in ordered_station_names] + ordered_station_names
+            elif ordered_station_names and sequence[0] in ordered_station_names:
+                overlap_index = ordered_station_names.index(sequence[0])
+                ordered_station_names = ordered_station_names[:overlap_index + 1] + [
+                    name for name in sequence[1:] if name not in ordered_station_names
+                ]
+            elif ordered_station_names and sequence[-1] in ordered_station_names:
+                overlap_index = ordered_station_names.index(sequence[-1])
+                ordered_station_names = [
+                    name for name in sequence[:-1] if name not in ordered_station_names
+                ] + ordered_station_names[overlap_index:]
+            else:
+                continue
+            remaining_sequences.pop(sequence_index)
+            joined = True
+            break
+        if not joined:
+            # 接続点が見つからないデータは、誤った順序で連結せず時刻順の補完に回す。
+            break
+
+    if line_id in TOBU_THROUGH_SEGMENT_LINES and len(segment_stop_sequences) > 1:
+        ordered_stops = [(name, combined_stops[name]) for name in ordered_station_names if name in combined_stops]
+        ordered_stops.extend(sorted(
+            ((name, times) for name, times in combined_stops.items() if name not in ordered_station_names),
+            key=stop_time_key,
+        ))
+        if ordered_station_names:
+            display_train["origin"] = ordered_station_names[0]
+            display_train["destination"] = ordered_station_names[-1]
+    else:
+        ordered_stops = sorted(combined_stops.items(), key=stop_time_key)
+        if through_service_id and ordered_stops:
+            display_train["origin"] = ordered_stops[0][0]
+            display_train["destination"] = ordered_stops[-1][0]
 
     # 直通列車では、駅ごとに公開されている路線の時刻表へリンクする。
     stop_line_candidates = [line_id]
@@ -2286,17 +2351,11 @@ def train_detail(train_number, line_id):
         if name in {"桐生", "岩宿", "国定", "伊勢崎", "駒形", "前橋大島", "前橋", "新前橋", "井野", "高崎問屋町", "高崎",
                     "黒磯", "那須塩原", "西那須野", "野崎", "矢板", "片岡", "蒲須坂", "氏家", "宝積寺", "岡本"}:
             stop_line_id = None
-        is_tokyu_denentoshi_through = (
-            name == "渋谷"
-            and str(train.get("through_service_id", "")).startswith("tokyo-metro-hanzomon")
-            and str(train.get("destination", "")).strip() in {"長津田", "鷺沼", "中央林間"}
-        )
         stops.append({
             "station": name,
             "arrival": times.get("arrival"),
             "departure": times.get("departure"),
             "line_id": stop_line_id,
-            "tokyu_denentoshi_through": is_tokyu_denentoshi_through,
         })
     public_line_ids = set(TIMETABLE_LINE_CONFIG) - {"tobu_kinugawa"}
     back_line_id = request.args.get("back_line", "").strip()
