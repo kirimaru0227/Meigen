@@ -1862,7 +1862,15 @@ def timetable_page():
                     seen_trains.add(key)
                     unique_trains.append(item)
                 combined = unique_trains
-            combined.sort(key=lambda item: (item["sort_dt"], 0 if "けごん" in str(item.get("type", "")) else 1))
+            # 駅時刻表では、深夜0時台・1時台を当日23時台の後ろに並べる。
+            # 運行判定に使う sort_dt は変更せず、一覧表示の順序だけを調整する。
+            def station_display_sort_key(item):
+                minutes = int(item.get("time_minutes", 0))
+                if minutes < 120:
+                    minutes += 24 * 60
+                return (minutes, 0 if "けごん" in str(item.get("type", "")) else 1)
+
+            combined.sort(key=station_display_sort_key)
             # 連結列車は2本を1組として先発・次発を判定する。
             rank_groups = {}
             for item in combined:
@@ -2248,7 +2256,38 @@ def train_detail(train_number, line_id):
             # 接続点が見つからないデータは、誤った順序で連結せず時刻順の補完に回す。
             break
 
-    if line_id in TOBU_THROUGH_SEGMENT_LINES and len(segment_stop_sequences) > 1:
+    is_th_liner = str(train.get("type", "")).strip() == "THライナー"
+    is_hanzomon_through = str(through_service_id or "").startswith("tokyo-metro-hanzomon-")
+
+    if is_th_liner:
+        # THライナーは東武伊勢崎線・スカイツリーラインの区間データが分かれている。
+        # 東武動物公園駅を境に、実際の運転順で1本の列車として表示する。
+        # 北千住は通過駅なので、時刻が登録されていない状態のまま経路上に残す。
+        if train.get("direction") == "下り":
+            th_route_order = [
+                "霞ケ関", "上野", "北千住", "新越谷", "せんげん台",
+                "春日部", "東武動物公園", "久喜",
+            ]
+        else:
+            th_route_order = [
+                "久喜", "東武動物公園", "春日部", "せんげん台",
+                "新越谷", "北千住", "上野", "恵比寿",
+            ]
+        for station_name in th_route_order:
+            combined_stops.setdefault(station_name, {"arrival": None, "departure": None})
+        ordered_stops = [(name, combined_stops[name]) for name in th_route_order]
+        # 将来データにこの順序以外の停車駅が追加された場合も、時刻順で後ろに捨てず補完する。
+        ordered_stops.extend(sorted(
+            ((name, times) for name, times in combined_stops.items() if name not in th_route_order),
+            key=stop_time_key,
+        ))
+        # 始発駅・終着駅はデータの destination/origin を維持する。
+    elif is_hanzomon_through:
+        # 半蔵門線直通列車は、元データの登録順では東武区間とメトロ区間が
+        # 前後しているため、各駅の時刻に沿って渋谷→押上→曳舟→東武線の順に並べる。
+        ordered_stops = sorted(combined_stops.items(), key=stop_time_key)
+        # origin / destination はデータに登録された中央林間・長津田・鷺沼・久喜・南栗橋等を維持する。
+    elif line_id in TOBU_THROUGH_SEGMENT_LINES and len(segment_stop_sequences) > 1:
         ordered_stops = [(name, combined_stops[name]) for name in ordered_station_names if name in combined_stops]
         ordered_stops.extend(sorted(
             ((name, times) for name, times in combined_stops.items() if name not in ordered_station_names),
