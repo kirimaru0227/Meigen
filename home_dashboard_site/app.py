@@ -1577,6 +1577,33 @@ def timetable_page():
         full_service_origin_cache[service_id] = origin
         return origin
 
+    def full_service_destination(train):
+        """列車番号・区間が変わる直通列車も、全区間を通した本当の終着駅を返す。"""
+        service_id = train.get("through_service_id")
+        if not service_id:
+            return train.get("destination", "")
+        if service_id in full_service_destination_cache:
+            return full_service_destination_cache[service_id]
+        candidates = []
+        for candidate_line in data.get("lines", []):
+            for candidate_train in candidate_line.get("trains", []):
+                if candidate_train.get("through_service_id") != service_id:
+                    continue
+                for station_name, times in candidate_train.get("stops", {}).items():
+                    value = times.get("arrival") or times.get("departure")
+                    if not value:
+                        continue
+                    try:
+                        hour, minute = (int(part) for part in value.split(":"))
+                        candidates.append((hour * 60 + minute, station_name))
+                    except (TypeError, ValueError):
+                        continue
+        destination = max(candidates)[1] if candidates else train.get("destination", "")
+        full_service_destination_cache[service_id] = destination
+        return destination
+
+    full_service_destination_cache = {}
+
     def collect_direction(source_line_id, source_station, direction):
         source_config = TIMETABLE_LINE_CONFIG.get(source_line_id, {})
         source_stations = source_config.get("stations", {})
@@ -1730,9 +1757,9 @@ def timetable_page():
                 event_kind = "departure" if departure_dt else "arrival"
             display_dt = departure_dt or arrival_dt or event_dt
             train_number_text = str(train.get("train_number", ""))
-            # 駅時刻表の行先は、停車駅の末尾や時刻から推測せず、
-            # timetable.json の destination に登録された値をそのまま使用する。
-            destination = str(train.get("destination", "")).strip()
+            # 駅時刻表の行先は、通常はJSONの destination を使い、
+            # through_service_id がある直通列車は全区間を結合した終着駅を使う。
+            destination = str(full_service_destination(train) or "").strip()
             # 東武日光線・下今市駅の下りには、鬼怒川温泉・新藤原・会津田島方面行きを表示しない。
             if (line_id == "tobu_nikko" and source_station == "下今市"
                     and direction == "下り"
@@ -1790,7 +1817,7 @@ def timetable_page():
                 "type": train.get("train_name") if train.get("type") == "特急" and train.get("train_name") else train.get("type", "普通"),
                 "cars": cars, "destination": destination,
                 "destination_display": destination, "destination_via": destination_via,
-                "origin": full_service_origin(train), "is_origin": (train.get("origin", "") == source_station if source_line_id == "tobu_utsunomiya" else full_service_origin(train) == source_station),
+                "origin": full_service_origin(train), "is_origin": full_service_origin(train) == source_station,
                 "note": "" if train.get("operating_dates") else train.get("note", ""),
                 "operating_days": train.get("operating_days", ["毎日"]),
                 "minutes_until": int((event_dt - now).total_seconds() // 60), "is_past": is_past, "is_stopped": is_stopped,
@@ -2278,9 +2305,26 @@ def train_detail(train_number, line_id):
                 if sequence:
                     segment_stop_sequences.append(sequence)
 
+        # 区間ごとの origin/destination ではなく、through_service_id 全体の
+        # 最初と最後の停車駅を始発駅・終着駅として扱う。
+        service_events = []
+        for station_name, station_times in combined_stops.items():
+            for time_key in ("arrival", "departure"):
+                value = station_times.get(time_key)
+                if not value:
+                    continue
+                try:
+                    hour, minute = (int(part) for part in value.split(":"))
+                    service_events.append((hour * 60 + minute, station_name))
+                except (TypeError, ValueError):
+                    continue
+        if service_events:
+            display_train["origin"] = min(service_events)[1]
+            display_train["destination"] = max(service_events)[1]
+
     # 路線をまたいで結合した場合も、始発駅を基準に実際の時系列で停車駅を並べる。
     # 23時台→0時台のように日付をまたぐ列車は、0時台の時刻を翌日分として扱う。
-    origin_times = combined_stops.get(str(train.get("origin", "")).strip(), {})
+    origin_times = combined_stops.get(str(display_train.get("origin", train.get("origin", ""))).strip(), {})
     origin_value = origin_times.get("departure") or origin_times.get("arrival")
     try:
         origin_hour, origin_minute = (int(part) for part in origin_value.split(":"))
@@ -2417,7 +2461,7 @@ def train_detail(train_number, line_id):
         ))
         if ordered_station_names:
             # 始発駅は連結した停車駅順から補完できるが、行先はJSONのdestinationを保持する。
-            display_train["origin"] = train.get("origin") or ordered_station_names[0]
+            display_train["origin"] = display_train.get("origin") or ordered_station_names[0]
     else:
         ordered_stops = sorted(combined_stops.items(), key=stop_time_key)
         if through_service_id and ordered_stops:
