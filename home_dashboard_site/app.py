@@ -1702,7 +1702,11 @@ def timetable_page():
                 continue
             stop = train.get("stops", {}).get(source_station, {})
             arrival, departure = stop.get("arrival"), stop.get("departure")
-            event_time = arrival or departure
+            # 東武動物公園駅の上り時刻表は到着時刻を掲載せず、発車時刻を使う。
+            # 日光線区間の到着とスカイツリーライン区間の発車の二重表示を防ぐ。
+            event_time = (departure or arrival) if (
+                source_station == "東武動物公園" and direction == "上り"
+            ) else (arrival or departure)
             if not event_time:
                 continue
             try:
@@ -1726,10 +1730,10 @@ def timetable_page():
             is_past = bool((departure_dt and departure_dt <= now) or (arrival_dt and not departure_dt and arrival_dt <= now))
             # 現在時刻付近の列車を正しく判定する。
             # 到着時刻を過ぎていて発車時刻が未来なら、発車時刻を次のイベントとして扱う。
-            if arrival_dt and arrival_dt > now:
-                event_dt = arrival_dt
-                event_kind = "arrival"
-            elif departure_dt and departure_dt > now:
+            if departure_dt and departure_dt > now:
+                event_dt = departure_dt
+                event_kind = "departure"
+            elif arrival_dt and arrival_dt > now:
                 event_dt = departure_dt
                 event_kind = "departure"
             else:
@@ -1758,7 +1762,16 @@ def timetable_page():
             )
             hide_via = (source_line_id == "utsunomiya" and direction == "下り") or (source_line_id in {"ueno_tokyo", "shonan_shinjuku"} and display_direction_for_label == "北行") or source_line_id == "tobu_sano" or is_isesaki_ota_tatebayashi
             if not hide_via:
-                if train_number_text.endswith("E"):
+                through_service_id = str(train.get("through_service_id", "")).lower()
+                # 東京メトロ線への直通列車は、行先の駅名ではなく
+                # 直通先の路線名を経由表示として案内する。
+                if (through_service_id.startswith("tokyo-metro-hibiya-")
+                        or destination in {"北千住", "南千住", "六本木"}):
+                    destination_via = "日比谷線直通"
+                elif (through_service_id.startswith("tokyo-metro-hanzomon-")
+                        or destination in {"長津田", "鷺沼", "中央林間"}):
+                    destination_via = "半蔵門線直通"
+                elif train_number_text.endswith("E"):
                     destination_via = "東京経由"
                 elif train_number_text.endswith("Y"):
                     destination_via = "新宿経由"
