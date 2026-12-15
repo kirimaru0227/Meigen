@@ -140,8 +140,15 @@ html body .tt-page .tt-neighbor-panel {
                       data-rank-group="{{ train.rank_group | default(train.train_number) }}"
                     >
                       <div class="tt-time-column">
-                        <div class="tt-time-line">
-                          <strong class="tt-time">{{ train.time }}</strong>
+                        <div class="tt-time-line{% if train.delay_new_time %} tt-time-delayed-line{% endif %}">
+                          {% if train.delay_new_time %}
+                            <span class="tt-time-stack">
+                              <span class="tt-time-original"><del>{{ train.delay_original_time }}</del></span>
+                              <strong class="tt-time tt-time-delayed">{{ train.delay_new_time }}</strong>
+                            </span>
+                          {% else %}
+                            <strong class="tt-time">{{ train.time }}</strong>
+                          {% endif %}
                           {% if train.is_origin %}
                             <span class="tt-origin-tag">始</span>
                           {% endif %}
@@ -374,6 +381,38 @@ html body .tt-page .tt-neighbor-panel {
   font-size: 1.35rem;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.03em;
+}
+
+/* 遅延時は元の時刻を小さく上段、遅延後の時刻を赤字で下段に表示。
+   2段分をコンパクトに収め、通常列車と行の高さが変わらないようにする。 */
+.tt-time-delayed-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+.tt-time-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  line-height: .92;
+}
+.tt-time-original {
+  display: block;
+  font-size: .5rem;
+  line-height: .75;
+  opacity: .72;
+  font-variant-numeric: tabular-nums;
+}
+.tt-time-delayed-line .tt-time-delayed {
+  color: #dc2626;
+  font-size: 1.05rem;
+  line-height: .9;
+}
+body.dark .tt-time-delayed-line .tt-time-delayed {
+  color: #ff6b6b;
 }
 
 .tt-origin-tag {
