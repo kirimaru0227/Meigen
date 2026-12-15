@@ -1743,6 +1743,12 @@ def timetable_page():
                     hiratsuka_index = station_order.index("平塚") if "平塚" in station_order else -1
                     station_index = station_order.index(source_station) if source_station in source_stations else -1
                     cars = 15 if hiratsuka_index >= 0 and station_index <= hiratsuka_index else 10
+            # 東武動物公園駅の駅時刻表では、到着時刻を表示しない。
+            # 列車の運行判定・並び順には元の到着時刻を残し、表示用データだけ空欄にする。
+            display_arrival_iso = (
+                "" if source_station == "東武動物公園" and source_line_id.startswith("tobu_")
+                else arrival_dt.isoformat() if arrival_dt else ""
+            )
             trains.append({
                 "time": departure or arrival, "time_minutes": display_dt.hour * 60 + display_dt.minute,
                 "train_number": train.get("train_number", ""),
@@ -1753,7 +1759,7 @@ def timetable_page():
                 "note": "" if train.get("operating_dates") else train.get("note", ""),
                 "operating_days": train.get("operating_days", ["毎日"]),
                 "minutes_until": int((event_dt - now).total_seconds() // 60), "is_past": is_past, "is_stopped": is_stopped,
-                "sort_dt": event_dt, "arrival_iso": arrival_dt.isoformat() if arrival_dt else "",
+                "sort_dt": event_dt, "arrival_iso": display_arrival_iso,
                 "departure_iso": departure_dt.isoformat() if departure_dt else "",
                 "event_kind": event_kind, "source_line_id": source_line_id,
                 "rank_group": LIBERTY_COUPLED_GROUPS.get(train_number_text, f"{source_line_id}-{train_number_text}"),
