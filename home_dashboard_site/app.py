@@ -1249,6 +1249,9 @@ JR_GTFS_RT_CACHE_SECONDS = 30
 JR_GTFS_RT_CACHE = {"updated_at": 0.0, "trip_updates": {}}
 JR_GTFS_RT_CACHE_LOCK = threading.Lock()
 JR_GTFS_RT_DIAGNOSTIC_MISSES = set()
+JR_GTFS_RT_DIAGNOSTIC_NO_IDS = set()
+JR_GTFS_RT_DIAGNOSTIC_NO_STATION = set()
+JR_GTFS_RT_DIAGNOSTIC_NO_SEQUENCE = set()
 
 
 def _decode_gtfs_realtime_feed(content):
@@ -1370,10 +1373,20 @@ def _fetch_jr_gtfs_rt_trip_updates():
 
 def _jr_train_realtime_delay(train, station_name, event_kind, scheduled_time):
     """列車IDと停車順を使い、指定駅の遅延秒数を取得する。"""
-    if not train or not train.get("odpt_train_ids"):
+    train_number = str((train or {}).get("train_number", "不明"))
+    if not train:
         return None
-    train_ids = [str(value).strip() for value in train.get("odpt_train_ids", []) if value]
+    raw_train_ids = train.get("odpt_train_ids") or []
+    train_ids = [str(value).strip() for value in raw_train_ids if value]
     if not train_ids:
+        # 同じ列車・駅については1回だけ記録し、Renderログの大量出力を防ぐ。
+        miss_key = (train_number, str(station_name))
+        if miss_key not in JR_GTFS_RT_DIAGNOSTIC_NO_IDS:
+            JR_GTFS_RT_DIAGNOSTIC_NO_IDS.add(miss_key)
+            app.logger.warning(
+                "JR東日本GTFS-RT: 時刻表側に列車IDがありません / 路線列車=%s / 駅=%s / train辞書キー=%s",
+                train_number, station_name, list(train.keys())[:25],
+            )
         return None
     trip_updates = _fetch_jr_gtfs_rt_trip_updates()
     stop_updates = None
@@ -1404,9 +1417,24 @@ def _jr_train_realtime_delay(train, station_name, event_kind, scheduled_time):
     try:
         station_index = ordered_stations.index(station_name)
     except ValueError:
+        miss_key = (tuple(train_ids), str(station_name))
+        if miss_key not in JR_GTFS_RT_DIAGNOSTIC_NO_STATION:
+            JR_GTFS_RT_DIAGNOSTIC_NO_STATION.add(miss_key)
+            app.logger.warning(
+                "JR東日本GTFS-RT: 時刻表データ内に対象駅がありません / 列車=%s / 駅=%s / 停車駅例=%s",
+                train_number, station_name, ordered_stations[:15],
+            )
         return None
-    stop_event = stop_updates.get(station_index + 1)
+    stop_sequence = station_index + 1
+    stop_event = stop_updates.get(stop_sequence)
     if not stop_event:
+        miss_key = (tuple(train_ids), str(station_name), stop_sequence)
+        if miss_key not in JR_GTFS_RT_DIAGNOSTIC_NO_SEQUENCE:
+            JR_GTFS_RT_DIAGNOSTIC_NO_SEQUENCE.add(miss_key)
+            app.logger.warning(
+                "JR東日本GTFS-RT: 対象駅のstop_sequenceが見つかりません / 列車=%s / 駅=%s / 想定sequence=%s / API側sequence例=%s",
+                train_number, station_name, stop_sequence, list(stop_updates.keys())[:20],
+            )
         return None
 
     kind = event_kind if event_kind in {"arrival", "departure"} else ("departure" if scheduled_time else "arrival")
