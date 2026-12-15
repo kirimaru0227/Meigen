@@ -1538,6 +1538,10 @@ def timetable_page():
         shared_station_targets = {"line": "ueno_tokyo", "station": station}
     elif line_id == "tobu_utsunomiya" and station == "栃木":
         shared_station_targets = {"line": "tobu_nikko", "station": station}
+    # 東武動物公園駅はスカイツリーライン側に時刻表を集約し、
+    # 日光線・伊勢崎線側から開いても同じ列車一覧を表示する。
+    elif line_id in {"tobu_nikko", "tobu_isesaki"} and station == "東武動物公園":
+        shared_station_targets = {"line": "tobu_skytree", "station": station}
     if shared_station_targets:
         return redirect(url_for("timetable_page", line=shared_station_targets["line"], station=shared_station_targets["station"]))
 
@@ -1845,7 +1849,7 @@ def timetable_page():
             # 同一列車番号・同一時刻の重複だけを除いて表示する。
             if (
                 (line_id == "tobu_utsunomiya" and station == "新栃木" and direction == "上り")
-                or (line_id in {"tobu_skytree", "tobu_isesaki"} and station == "東武動物公園" and direction == "上り")
+                or (line_id == "tobu_skytree" and station == "東武動物公園")
             ):
                 unique_trains = []
                 seen_trains = set()
@@ -2183,8 +2187,10 @@ def train_detail(train_number, line_id):
 
     ordered_stops = sorted(combined_stops.items(), key=stop_time_key)
     if through_service_id and ordered_stops:
+        # 始発駅は結合した停車駅から補完するが、行先はJSONのdestinationを優先する。
+        # 東京メトロ・東急方面など、結合対象外の区間がある場合も正しい終着駅を表示する。
         display_train["origin"] = ordered_stops[0][0]
-        display_train["destination"] = ordered_stops[-1][0]
+        display_train["destination"] = str(train.get("destination") or display_train.get("destination") or "").strip()
 
     # 直通列車では、駅ごとに公開されている路線の時刻表へリンクする。
     stop_line_candidates = [line_id]
@@ -2280,11 +2286,17 @@ def train_detail(train_number, line_id):
         if name in {"桐生", "岩宿", "国定", "伊勢崎", "駒形", "前橋大島", "前橋", "新前橋", "井野", "高崎問屋町", "高崎",
                     "黒磯", "那須塩原", "西那須野", "野崎", "矢板", "片岡", "蒲須坂", "氏家", "宝積寺", "岡本"}:
             stop_line_id = None
+        is_tokyu_denentoshi_through = (
+            name == "渋谷"
+            and str(train.get("through_service_id", "")).startswith("tokyo-metro-hanzomon")
+            and str(train.get("destination", "")).strip() in {"長津田", "鷺沼", "中央林間"}
+        )
         stops.append({
             "station": name,
             "arrival": times.get("arrival"),
             "departure": times.get("departure"),
             "line_id": stop_line_id,
+            "tokyu_denentoshi_through": is_tokyu_denentoshi_through,
         })
     public_line_ids = set(TIMETABLE_LINE_CONFIG) - {"tobu_kinugawa"}
     back_line_id = request.args.get("back_line", "").strip()
