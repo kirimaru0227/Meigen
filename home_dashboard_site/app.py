@@ -1679,18 +1679,29 @@ def timetable_page():
                 continue
             stop = train.get("stops", {}).get(source_station, {})
             arrival, departure = stop.get("arrival"), stop.get("departure")
-            event_time = arrival or departure
+            # 東武動物公園駅は路線境界駅のため、到着側と発車側が別々の
+            # 路線データに登録される。同駅の駅時刻表には発車側だけを掲載する。
+            if source_station == "東武動物公園" and source_line_id.startswith("tobu_") and not departure:
+                continue
+            event_time = departure or arrival
             if not event_time:
                 continue
             try:
-                hour, minute = (int(part) for part in event_time.split(":"))
-                event_dt = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
-                arrival_dt = now.replace(hour=int(arrival.split(":")[0]), minute=int(arrival.split(":")[1]), second=0, microsecond=0) if arrival else None
-                departure_dt = now.replace(hour=int(departure.split(":")[0]), minute=int(departure.split(":")[1]), second=0, microsecond=0) if departure else None
+                def service_datetime(value):
+                    if not value:
+                        return None
+                    hour_value, minute_value = (int(part) for part in value.split(":"))
+                    value_dt = now.replace(hour=hour_value, minute=minute_value, second=0, microsecond=0)
+                    # 0～1時台に、前日の23時台の列車を未来扱いしない。
+                    # 0～1時台の23時台は前日の運行分として発車済みにする。
+                    if now.hour <= 1 and hour_value >= 22:
+                        value_dt -= timedelta(days=1)
+                    return value_dt
+                event_dt = service_datetime(event_time)
+                arrival_dt = service_datetime(arrival)
+                departure_dt = service_datetime(departure)
             except (TypeError, ValueError, IndexError):
                 continue
-            # 時刻表は常に当日分だけを表示する。
-            # 深夜に翌日の始発を当日分へ混ぜないよう、時刻の翌日繰り越しは行わない。
             is_stopped = bool(arrival_dt and departure_dt and arrival_dt <= now < departure_dt)
             is_past = bool((departure_dt and departure_dt <= now) or (arrival_dt and not departure_dt and arrival_dt <= now))
             # 現在時刻付近の列車を正しく判定する。
@@ -1721,7 +1732,11 @@ def timetable_page():
             destination_via = ""
             display_direction_for_label = ("北行" if direction == "上り" else "南行") if source_line_id in {"ueno_tokyo", "shonan_shinjuku"} else direction
             hide_via = (source_line_id == "utsunomiya" and direction == "下り") or (source_line_id in {"ueno_tokyo", "shonan_shinjuku"} and display_direction_for_label == "北行") or source_line_id == "tobu_sano"
-            if not hide_via:
+            if source_line_id.startswith("tobu_") and destination in {"中目黒", "南千住", "六本木"}:
+                destination_via = "日比谷線直通"
+            elif source_line_id.startswith("tobu_") and destination in {"中央林間", "長津田", "鷺沼"}:
+                destination_via = "半蔵門線直通"
+            elif not hide_via:
                 if train_number_text.endswith("E"):
                     destination_via = "東京経由"
                 elif train_number_text.endswith("Y"):
@@ -2095,8 +2110,14 @@ def train_detail(train_number, line_id):
     line_data = timetable_line_data(line_id)
     if line_data is None:
         abort(404)
-    train = next((item for item in line_data.get("trains", [])
-                  if str(item.get("train_number", "")) == str(train_number)), None)
+    train_candidates = [item for item in line_data.get("trains", [])
+                        if str(item.get("train_number", "")) == str(train_number)]
+    requested_station = request.args.get("station", "").strip()
+    # 同じ列車番号が平日・土休日や別区間に複数登録されている場合、
+    # 駅時刻表から開いた駅を含むレコードを優先して選ぶ。
+    train = next((item for item in train_candidates
+                  if requested_station and requested_station in item.get("stops", {})),
+                 train_candidates[0] if train_candidates else None)
     if train is None:
         abort(404)
 
@@ -2257,7 +2278,16 @@ def train_detail(train_number, line_id):
             break
 
     is_th_liner = str(train.get("type", "")).strip() == "THライナー"
-    is_hanzomon_through = str(through_service_id or "").startswith("tokyo-metro-hanzomon-")
+    is_hanzomon_through = (
+        str(through_service_id or "").startswith("tokyo-metro-hanzomon-")
+        or str(train.get("destination", "")).strip() in {"中央林間", "長津田", "鷺沼"}
+        or str(train.get("origin", "")).strip() in {"中央林間", "長津田", "鷺沼"}
+    )
+    is_hibiya_through = (
+        str(through_service_id or "").startswith("tokyo-metro-hibiya-")
+        or str(train.get("destination", "")).strip() in {"中目黒", "南千住", "六本木"}
+        or str(train.get("origin", "")).strip() == "中目黒"
+    )
 
     if is_th_liner:
         # THライナーは東武伊勢崎線・スカイツリーラインの区間データが分かれている。
@@ -2283,10 +2313,48 @@ def train_detail(train_number, line_id):
         ))
         # 始発駅・終着駅はデータの destination/origin を維持する。
     elif is_hanzomon_through:
-        # 半蔵門線直通列車は、元データの登録順では東武区間とメトロ区間が
-        # 前後しているため、各駅の時刻に沿って渋谷→押上→曳舟→東武線の順に並べる。
-        ordered_stops = sorted(combined_stops.items(), key=stop_time_key)
-        # origin / destination はデータに登録された中央林間・長津田・鷺沼・久喜・南栗橋等を維持する。
+        # 東武線から半蔵門線・田園都市線へ向かう列車は、曳舟→押上→渋谷の順にする。
+        # メトロ側の時刻データが欠けている列車でも駅順を省略しない（時刻は—表示）。
+        hanzomon_route = [
+            "押上", "錦糸町", "住吉", "清澄白河", "水天宮前", "三越前",
+            "大手町", "神保町", "九段下", "半蔵門", "永田町",
+            "青山一丁目", "表参道", "渋谷",
+        ]
+        base_stops = sorted(
+            ((name, times) for name, times in combined_stops.items() if name not in hanzomon_route),
+            key=stop_time_key,
+        )
+        hanzomon_stops = [
+            (name, combined_stops.get(name, {"arrival": None, "departure": None}))
+            for name in hanzomon_route
+        ]
+        if str(train.get("origin", "")).strip() in {"中央林間", "長津田", "鷺沼"}:
+            # 田園都市線始発の上り列車は、渋谷から押上へ進み東武線へ入る。
+            hanzomon_stops.reverse()
+            anchor = next((i for i, (name, _) in enumerate(base_stops) if name == "曳舟"), len(base_stops))
+            ordered_stops = base_stops[:anchor] + hanzomon_stops + base_stops[anchor:]
+        else:
+            anchor = next((i + 1 for i, (name, _) in enumerate(base_stops) if name == "曳舟"), len(base_stops))
+            ordered_stops = base_stops[:anchor] + hanzomon_stops + base_stops[anchor:]
+        # origin / destination はデータに登録された値を維持する。
+    elif is_hibiya_through and str(train.get("direction", "")) == "下り":
+        # 日比谷線下りは中目黒から北千住へ進み、東武スカイツリーライン・
+        # 東武日光線方面へ続く順番で表示する。欠けた駅名も順路上に補う。
+        hibiya_route = [
+            "中目黒", "恵比寿", "広尾", "六本木", "神谷町", "虎ノ門ヒルズ",
+            "霞ケ関", "日比谷", "銀座", "東銀座", "築地", "八丁堀",
+            "茅場町", "人形町", "小伝馬町", "秋葉原", "仲御徒町", "上野",
+            "入谷", "三ノ輪", "南千住", "北千住",
+        ]
+        base_stops = sorted(
+            ((name, times) for name, times in combined_stops.items() if name not in hibiya_route),
+            key=stop_time_key,
+        )
+        hibiya_stops = [
+            (name, combined_stops.get(name, {"arrival": None, "departure": None}))
+            for name in hibiya_route
+        ]
+        ordered_stops = hibiya_stops + base_stops
     elif line_id in TOBU_THROUGH_SEGMENT_LINES and len(segment_stop_sequences) > 1:
         ordered_stops = [(name, combined_stops[name]) for name in ordered_station_names if name in combined_stops]
         ordered_stops.extend(sorted(
