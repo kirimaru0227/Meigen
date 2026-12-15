@@ -2245,15 +2245,28 @@ def train_detail(train_number, line_id):
                     continue
                 merge_stop_times(matching_train.get("stops", {}))
 
-    # 路線をまたいで結合した場合も、到着・発車時刻順に停車駅を並べる。
+    # 路線をまたいで結合した場合も、始発駅を基準に実際の時系列で停車駅を並べる。
+    # 23時台→0時台のように日付をまたぐ列車は、0時台の時刻を翌日分として扱う。
+    origin_times = combined_stops.get(str(train.get("origin", "")).strip(), {})
+    origin_value = origin_times.get("departure") or origin_times.get("arrival")
+    try:
+        origin_hour, origin_minute = (int(part) for part in origin_value.split(":"))
+        origin_minutes = origin_hour * 60 + origin_minute
+    except (AttributeError, TypeError, ValueError):
+        origin_minutes = None
+
     def stop_time_key(item):
         times = item[1]
         value = times.get("arrival") or times.get("departure") or "99:99"
         try:
             hour, minute = (int(part) for part in value.split(":"))
-            return hour * 60 + minute
+            total_minutes = hour * 60 + minute
+            # 始発時刻より12時間以上前の時刻は、日付をまたいだ翌日分とみなす。
+            if origin_minutes is not None and total_minutes < origin_minutes - 12 * 60:
+                total_minutes += 24 * 60
+            return total_minutes
         except (TypeError, ValueError):
-            return 24 * 60
+            return 48 * 60
 
     # 同じ列車番号で登録された東武各線の区間を、共通する東武動物公園駅で
     # 接続する。境界駅の時刻が空欄でも、区間ごとの停車駅順から正しい位置に置く。
