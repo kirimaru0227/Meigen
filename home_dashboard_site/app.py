@@ -2222,27 +2222,46 @@ def train_detail(train_number, line_id):
     # 伊勢崎線の各データに同じ列車番号で区間ごとに登録されている。
     # through_service_id が付いていないデータもあるため、列車番号に加え、
     # 始発・終着駅、列車種別、方向、運転日が一致する区間を結合する。
-    TOBU_THROUGH_SEGMENT_LINES = {"tobu_skytree", "tobu_nikko", "tobu_isesaki", "tobu_kinugawa"}
+    TOBU_THROUGH_SEGMENT_LINES = {"tobu_skytree", "tobu_nikko", "tobu_isesaki", "tobu_kinugawa", "tobu_utsunomiya", "tobu_sano"}
     if line_id in TOBU_THROUGH_SEGMENT_LINES:
+        # 東武各線の境界で分割登録された列車は、列車番号を主キーとして
+        # 同一列車の区間データを結合する。区間ごとに origin/destination が
+        # 異なる場合があるため、両者の一致は必須条件にしない。
         all_data = load_timetable_data().get("lines", [])
-        for other_line in all_data:
-            other_line_id = other_line.get("id")
-            if other_line_id not in TOBU_THROUGH_SEGMENT_LINES or other_line_id == line_id:
-                continue
-            matching_train = next((
-                item for item in other_line.get("trains", [])
-                if str(item.get("train_number", "")) == train_number_text
-                and item.get("type") == train.get("type")
-                and item.get("direction") == train.get("direction")
-                and item.get("origin") == train.get("origin")
-                and item.get("destination") == train.get("destination")
-                and item.get("operating_days", ["毎日"]) == train.get("operating_days", ["毎日"])
-                and item.get("operating_dates", []) == train.get("operating_dates", [])
-                and item.get("excluded_dates", []) == train.get("excluded_dates", [])
-            ), None)
-            if matching_train and set(combined_stops).intersection(matching_train.get("stops", {})):
-                merge_stop_times(matching_train.get("stops", {}))
-                segment_stop_sequences.append(list(matching_train.get("stops", {}).keys()))
+        operating_signature = (
+            train.get("operating_days", ["毎日"]),
+            train.get("operating_dates", []),
+            train.get("excluded_dates", []),
+        )
+        included_segments = {(line_id, id(train))}
+        expanded = True
+        while expanded:
+            expanded = False
+            known_stations = set(combined_stops)
+            for other_line in all_data:
+                other_line_id = other_line.get("id")
+                if other_line_id not in TOBU_THROUGH_SEGMENT_LINES or other_line_id == line_id:
+                    continue
+                for item in other_line.get("trains", []):
+                    segment_key = (other_line_id, id(item))
+                    if segment_key in included_segments:
+                        continue
+                    if str(item.get("train_number", "")) != train_number_text:
+                        continue
+                    if item.get("type") != train.get("type"):
+                        continue
+                    if item.get("direction") != train.get("direction"):
+                        continue
+                    if (item.get("operating_days", ["毎日"]), item.get("operating_dates", []), item.get("excluded_dates", [])) != operating_signature:
+                        continue
+                    item_stops = item.get("stops", {})
+                    # 同じ列車番号でも別列車の誤結合を防ぐため、駅の重複が必要。
+                    if not known_stations.intersection(item_stops):
+                        continue
+                    merge_stop_times(item_stops)
+                    segment_stop_sequences.append(list(item_stops.keys()))
+                    included_segments.add(segment_key)
+                    expanded = True
 
     # 列車番号が変わる直通列車（320M→1538E、2823M→823Mなど）も全区間を結合する。
     through_service_id = train.get("through_service_id")
@@ -2255,6 +2274,9 @@ def train_detail(train_number, line_id):
                 if other_line.get("id") == line_id and str(matching_train.get("train_number", "")) == train_number_text:
                     continue
                 merge_stop_times(matching_train.get("stops", {}))
+                sequence = list(matching_train.get("stops", {}).keys())
+                if sequence:
+                    segment_stop_sequences.append(sequence)
 
     # 路線をまたいで結合した場合も、始発駅を基準に実際の時系列で停車駅を並べる。
     # 23時台→0時台のように日付をまたぐ列車は、0時台の時刻を翌日分として扱う。
