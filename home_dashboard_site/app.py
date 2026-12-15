@@ -1252,6 +1252,7 @@ JR_GTFS_RT_DIAGNOSTIC_MISSES = set()
 JR_GTFS_RT_DIAGNOSTIC_NO_IDS = set()
 JR_GTFS_RT_DIAGNOSTIC_NO_STATION = set()
 JR_GTFS_RT_DIAGNOSTIC_NO_SEQUENCE = set()
+JR_GTFS_RT_DIAGNOSTIC_CALLSITE = set()
 
 
 def _decode_gtfs_realtime_feed(content):
@@ -1757,8 +1758,17 @@ def timetable_page():
                 "event_kind": event_kind, "source_line_id": source_line_id,
                 "rank_group": LIBERTY_COUPLED_GROUPS.get(train_number_text, f"{source_line_id}-{train_number_text}"),
             })
-            # 遅延表示はJR東日本の列車に限定。元の時刻・並び順・列車の高さは維持する。
+            # 遅延表示の呼び出し経路を確認する診断ログ（路線・駅・列車ごとに1回）。
             if source_line_id in {"utsunomiya", "ueno_tokyo", "shonan_shinjuku"}:
+                _jr_callsite_key = (source_line_id, str(source_station), str(train.get("train_number", "")))
+                if _jr_callsite_key not in JR_GTFS_RT_DIAGNOSTIC_CALLSITE:
+                    JR_GTFS_RT_DIAGNOSTIC_CALLSITE.add(_jr_callsite_key)
+                    app.logger.warning(
+                        "JR東日本GTFS-RT: 遅延判定処理に到達 / 路線=%s / 駅=%s / 列車=%s / 列車ID登録数=%s",
+                        source_line_id, source_station, train.get("train_number", ""),
+                        len(train.get("odpt_train_ids") or []),
+                    )
+                # 遅延表示はJR東日本の列車に限定。元の時刻・並び順・列車の高さは維持する。
                 scheduled_display_time = departure or arrival
                 delay_seconds = _jr_train_realtime_delay(
                     train, source_station,
