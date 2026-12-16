@@ -189616,8 +189616,24 @@
           "destination": "浅草",
           "note": "",
           "stops": {
-            "太田": {
+            "赤城": {
               "arrival": null,
+              "departure": "06:10"
+            },
+            "相老": {
+              "arrival": "06:14",
+              "departure": "06:14"
+            },
+            "新桐生": {
+              "arrival": "06:18",
+              "departure": "06:20"
+            },
+            "藪塚": {
+              "arrival": "06:26",
+              "departure": "06:26"
+            },
+            "太田": {
+              "arrival": 06:35,
               "departure": "06:36"
             },
             "足利市": {
@@ -189806,6 +189822,22 @@
             },
             "太田": {
               "arrival": "08:22",
+              "departure": "08:24"
+            },
+            "藪塚": {
+              "arrival": "08:34",
+              "departure": "08:35"
+            },
+            "新桐生": {
+              "arrival": "08:40",
+              "departure": "08:43"
+            },
+            "相老": {
+              "arrival": "08:47",
+              "departure": "08:47"
+            },
+            "赤城": {
+              "arrival": "08:51",
               "departure": null
             }
           },
@@ -189847,6 +189879,22 @@
             },
             "太田": {
               "arrival": "09:11",
+              "departure": "09:12"
+            },
+            "藪塚": {
+              "arrival": "09:21",
+              "departure": "09:22"
+            },
+            "新桐生": {
+              "arrival": "09:27",
+              "departure": "09:28"
+            },
+            "相老": {
+              "arrival": "09:32",
+              "departure": "09:33"
+            },
+            "赤城": {
+              "arrival": "09:37",
               "departure": null
             }
           },
@@ -189888,6 +189936,22 @@
             },
             "太田": {
               "arrival": "10:11",
+              "departure": "10:14"
+            },
+            "藪塚": {
+              "arrival": "10:23",
+              "departure": "10:24"
+            },
+            "新桐生": {
+              "arrival": "10:29",
+              "departure": "10:30"
+            },
+            "相老": {
+              "arrival": "10:34",
+              "departure": "10:35"
+            },
+            "赤城": {
+              "arrival": "10:39",
               "departure": null
             }
           },
@@ -189986,6 +190050,22 @@
             },
             "太田": {
               "arrival": "11:09",
+              "departure": "11:10"
+            },
+            "藪塚": {
+              "arrival": "11:19",
+              "departure": "11:19"
+            },
+            "新桐生": {
+              "arrival": "11:25",
+              "departure": "11:25"
+            },
+            "相老": {
+              "arrival": "11:29",
+              "departure": "11:30"
+            },
+            "赤城": {
+              "arrival": "11:34",
               "departure": null
             }
           },
@@ -190076,6 +190156,22 @@
             },
             "太田": {
               "arrival": "12:14",
+              "departure": "12:15"
+            },
+            "藪塚": {
+              "arrival": "12:27",
+              "departure": "12:27"
+            },
+            "新桐生": {
+              "arrival": "12:32",
+              "departure": "12:33"
+            },
+            "相老": {
+              "arrival": "12:38",
+              "departure": "12:38"
+            },
+            "赤城": {
+              "arrival": "12:42",
               "departure": null
             }
           },
@@ -190117,9 +190213,24 @@
             },
             "太田": {
               "arrival": "13:14",
+              "departure": "13:15"
+            },
+            "藪塚": {
+              "arrival": "13:27",
+              "departure": "13:27"
+            },
+            "新桐生": {
+              "arrival": "13:32",
+              "departure": "13:33"
+            },
+            "相老": {
+              "arrival": "13:38",
+              "departure": "13:38"
+            },
+            "赤城": {
+              "arrival": "13:42",
               "departure": null
-            }
-          },
+            }          },
           "operating_days": [
             "平日",
             "土休日"
@@ -190199,6 +190310,22 @@
             },
             "太田": {
               "arrival": "14:14",
+              "departure": "14:15"
+            },
+            "藪塚": {
+              "arrival": "14:27",
+              "departure": "14:27"
+            },
+            "新桐生": {
+              "arrival": "14:32",
+              "departure": "14:33"
+            },
+            "相老": {
+              "arrival": "14:38",
+              "departure": "14:38"
+            },
+            "赤城": {
+              "arrival": "14:42",
               "departure": null
             }
           },
@@ -190362,7 +190489,24 @@
               "departure": "16:05"
             },
             "太田": {
+            "太田": {
               "arrival": "16:14",
+              "departure": "16:15"
+            },
+            "藪塚": {
+              "arrival": "16:28",
+              "departure": "16:29"
+            },
+            "新桐生": {
+              "arrival": "16:34",
+              "departure": "16:35"
+            },
+            "相老": {
+              "arrival": "16:39",
+              "departure": "16:39"
+            },
+            "赤城": {
+              "arrival": "16:43",
               "departure": null
             }
           },
@@ -190625,6 +190769,24 @@
             },
             "太田": {
               "arrival": "18:15",
+            "太田": {
+              "arrival": "18:15",
+              "departure": "18:18"
+            },
+            "藪塚": {
+              "arrival": "18:28",
+              "departure": "18:28"
+            },
+            "新桐生": {
+              "arrival": "18:34",
+              "departure": "18:34"
+            },
+            "相老": {
+              "arrival": "18:38",
+              "departure": "18:39"
+            },
+            "赤城": {
+              "arrival": "18:43",
               "departure": null
             }
           },
@@ -190674,8 +190836,23 @@
             },
             "太田": {
               "arrival": "19:11",
-              "departure": null
-            }
+              "departure": "19:12"
+            },
+            "藪塚": {
+              "arrival": "19:27",
+              "departure": "19:27"
+            },
+            "新桐生": {
+              "arrival": "19:33",
+              "departure": "19:33"
+            },
+            "相老": {
+              "arrival": "19:37",
+              "departure": "19:38"
+            },
+            "赤城": {
+              "arrival": "19:42",
+              "
           },
           "operating_days": [
             "平日",
@@ -190854,6 +191031,22 @@
             },
             "太田": {
               "arrival": "20:11",
+              "departure": "20:12"
+            },
+            "藪塚": {
+              "arrival": "20:26",
+              "departure": "20:26"
+            },
+            "新桐生": {
+              "arrival": "20:32",
+              "departure": "20:32"
+            },
+            "相老": {
+              "arrival": "20:36",
+              "departure": "20:37"
+            },
+            "赤城": {
+              "arrival": "20:41",
               "departure": null
             }
           },
@@ -190903,6 +191096,22 @@
             },
             "太田": {
               "arrival": "20:40",
+              "departure": "20:44"
+            },
+            "藪塚": {
+              "arrival": "20:54",
+              "departure": "20:56"
+            },
+            "新桐生": {
+              "arrival": "21:01",
+              "departure": "21:02"
+            },
+            "相老": {
+              "arrival": "21:06",
+              "departure": "21:06"
+            },
+            "赤城": {
+              "arrival": "21:10",
               "departure": null
             }
           },
@@ -191001,6 +191210,22 @@
             },
             "太田": {
               "arrival": "21:40",
+              "departure": "21:41"
+            },
+            "藪塚": {
+              "arrival": "21:52",
+              "departure": "21:53"
+            },
+            "新桐生": {
+              "arrival": "21:58",
+              "departure": "21:59"
+            },
+            "相老": {
+              "arrival": "22:03",
+              "departure": "22:03"
+            },
+            "赤城": {
+              "arrival": "22:07",
               "departure": null
             }
           },
@@ -191099,6 +191324,22 @@
             },
             "太田": {
               "arrival": "22:36",
+              "departure": "22:37"
+            },
+            "藪塚": {
+              "arrival": "22:46",
+              "departure": "22:47"
+            },
+            "新桐生": {
+              "arrival": "22:53",
+              "departure": "22:53"
+            },
+            "相老": {
+              "arrival": "22:57",
+              "departure": "22:58"
+            },
+            "赤城": {
+              "arrival": "23:02",
               "departure": null
             }
           },
