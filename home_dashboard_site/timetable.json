@@ -12813,10 +12813,6 @@
           "destination": "足利",
           "note": "運転日：12/12,19運転",
           "stops": {
-            "大宮": {
-              "arrival": "15:24",
-              "departure": "15:25"
-            },
             "西船橋": {
               "arrival": null,
               "departure": "14:31"
@@ -12840,6 +12836,10 @@
             "南浦和": {
               "arrival": "15:13",
               "departure": "15:14"
+            },
+            "大宮": {
+              "arrival": "15:24",
+              "departure": "15:25"
             }
           },
           "operating_days": [
@@ -12861,10 +12861,6 @@
           "destination": "足利",
           "note": "運転日：2/14運転",
           "stops": {
-            "大宮": {
-              "arrival": "15:24",
-              "departure": "15:25"
-            },
             "西船橋": {
               "arrival": null,
               "departure": "14:31"
@@ -12888,6 +12884,10 @@
             "南浦和": {
               "arrival": "15:13",
               "departure": "15:14"
+            },
+            "大宮": {
+              "arrival": "15:24",
+              "departure": "15:25"
             }
           },
           "operating_days": [
@@ -166512,7 +166512,7 @@
               "departure": "07:27"
             },
             "下今市": {
-              "arrival": "07:23",
+              "arrival": "07:33",
               "departure": "07:33"
             },
             "上今市": {
@@ -168227,7 +168227,7 @@
             },
             "新古河": {
               "arrival": "12:04",
-              "departure": "10:24"
+              "departure": "12:04"
             },
             "栗橋": {
               "arrival": "12:10",
