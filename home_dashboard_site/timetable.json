@@ -5188,11 +5188,11 @@
               "departure": "23:56"
             },
             "小俣": {
-              "arrival": "24:00",
-              "departure": "24:01"
+              "arrival": "00:00",
+              "departure": "00:01"
             },
             "桐生": {
-              "arrival": "24:07",
+              "arrival": "00:07",
               "departure": null
             }
           },
@@ -71728,7 +71728,7 @@
               "departure": "23:53"
             },
             "小金井": {
-              "arrival": "24:00",
+              "arrival": "00:00",
               "departure": null
             }
           },
@@ -72009,27 +72009,27 @@
               "departure": "23:57"
             },
             "小山": {
-              "arrival": "24:02",
-              "departure": "24:03"
+              "arrival": "00:02",
+              "departure": "00:03"
             },
             "小金井": {
-              "arrival": "24:08",
-              "departure": "24:09"
+              "arrival": "00:08",
+              "departure": "00:09"
             },
             "自治医大": {
-              "arrival": "24:12",
-              "departure": "24:12"
+              "arrival": "00:12",
+              "departure": "00:12"
             },
             "石橋": {
-              "arrival": "24:16",
-              "departure": "24:17"
+              "arrival": "00:16",
+              "departure": "00:17"
             },
             "雀宮": {
-              "arrival": "24:22",
-              "departure": "24:22"
+              "arrival": "00:22",
+              "departure": "00:22"
             },
             "宇都宮": {
-              "arrival": "24:29",
+              "arrival": "00:29",
               "departure": null
             }
           },
@@ -72186,54 +72186,54 @@
             },
             "新白岡": {
               "arrival": "23:59",
-              "departure": "24:00"
+              "departure": "00:00"
             },
             "久喜": {
-              "arrival": "24:03",
-              "departure": "24:04"
+              "arrival": "00:03",
+              "departure": "00:04"
             },
             "東鷲宮": {
-              "arrival": "24:06",
-              "departure": "24:07"
+              "arrival": "00:06",
+              "departure": "00:07"
             },
             "栗橋": {
-              "arrival": "24:12",
-              "departure": "24:12"
+              "arrival": "00:12",
+              "departure": "00:12"
             },
             "古河": {
-              "arrival": "24:18",
-              "departure": "24:19"
+              "arrival": "00:18",
+              "departure": "00:19"
             },
             "野木": {
-              "arrival": "24:22",
-              "departure": "24:23"
+              "arrival": "00:22",
+              "departure": "00:23"
             },
             "間々田": {
-              "arrival": "24:26",
-              "departure": "24:27"
+              "arrival": "00:26",
+              "departure": "00:27"
             },
             "小山": {
-              "arrival": "24:32",
-              "departure": "24:33"
+              "arrival": "00:32",
+              "departure": "00:33"
             },
             "小金井": {
-              "arrival": "24:39",
-              "departure": "24:40"
+              "arrival": "00:39",
+              "departure": "00:40"
             },
             "自治医大": {
-              "arrival": "24:42",
-              "departure": "24:43"
+              "arrival": "00:42",
+              "departure": "00:43"
             },
             "石橋": {
-              "arrival": "24:47",
-              "departure": "24:47"
+              "arrival": "00:47",
+              "departure": "00:47"
             },
             "雀宮": {
-              "arrival": "24:52",
-              "departure": "24:53"
+              "arrival": "00:52",
+              "departure": "00:53"
             },
             "宇都宮": {
-              "arrival": "25:00",
+              "arrival": "01:00",
               "departure": null
             }
           },
@@ -72285,63 +72285,63 @@
               "departure": "23:58"
             },
             "さいたま新都心": {
-              "arrival": "24:02",
-              "departure": "24:02"
+              "arrival": "00:02",
+              "departure": "00:02"
             },
             "大宮": {
-              "arrival": "24:05",
-              "departure": "24:08"
+              "arrival": "00:05",
+              "departure": "00:08"
             },
             "土呂": {
-              "arrival": "24:11",
-              "departure": "24:11"
+              "arrival": "00:11",
+              "departure": "00:11"
             },
             "東大宮": {
-              "arrival": "24:13",
-              "departure": "24:14"
+              "arrival": "00:13",
+              "departure": "00:14"
             },
             "蓮田": {
-              "arrival": "24:17",
-              "departure": "24:18"
+              "arrival": "00:17",
+              "departure": "00:18"
             },
             "白岡": {
-              "arrival": "24:21",
-              "departure": "24:22"
+              "arrival": "00:21",
+              "departure": "00:22"
             },
             "新白岡": {
-              "arrival": "24:24",
-              "departure": "24:24"
+              "arrival": "00:24",
+              "departure": "00:24"
             },
             "久喜": {
-              "arrival": "24:27",
-              "departure": "24:28"
+              "arrival": "00:27",
+              "departure": "00:28"
             },
             "東鷲宮": {
-              "arrival": "24:30",
-              "departure": "24:31"
+              "arrival": "00:30",
+              "departure": "00:31"
             },
             "栗橋": {
-              "arrival": "24:36",
-              "departure": "24:36"
+              "arrival": "00:36",
+              "departure": "00:36"
             },
             "古河": {
-              "arrival": "24:42",
-              "departure": "24:43"
+              "arrival": "00:42",
+              "departure": "00:43"
             },
             "野木": {
-              "arrival": "24:47",
-              "departure": "24:47"
+              "arrival": "00:47",
+              "departure": "00:47"
             },
             "間々田": {
-              "arrival": "24:50",
-              "departure": "24:51"
+              "arrival": "00:50",
+              "departure": "00:51"
             },
             "小山": {
-              "arrival": "24:56",
-              "departure": "24:57"
+              "arrival": "00:56",
+              "departure": "00:57"
             },
             "小金井": {
-              "arrival": "25:03",
+              "arrival": "01:03",
               "departure": null
             }
           },
@@ -77279,18 +77279,18 @@
             },
             "熱海": {
               "arrival": "00:16",
-              "departure": "24:17"
+              "departure": "00:17"
             },
             "函南": {
-              "arrival": "24:24",
-              "departure": "24:25"
+              "arrival": "00:24",
+              "departure": "00:25"
             },
             "三島": {
-              "arrival": "24:30",
-              "departure": "24:30"
+              "arrival": "00:30",
+              "departure": "00:30"
             },
             "沼津": {
-              "arrival": "24:35",
+              "arrival": "00:35",
               "departure": null
             }
           },
@@ -130275,27 +130275,27 @@
               "departure": "23:56"
             },
             "栗橋": {
-              "arrival": "24:01",
-              "departure": "24:02"
+              "arrival": "00:01",
+              "departure": "00:02"
             },
             "古河": {
-              "arrival": "24:08",
-              "departure": "24:08"
+              "arrival": "00:08",
+              "departure": "00:08"
             },
             "野木": {
-              "arrival": "24:12",
-              "departure": "24:13"
+              "arrival": "00:12",
+              "departure": "00:13"
             },
             "間々田": {
-              "arrival": "24:16",
-              "departure": "24:16"
+              "arrival": "00:16",
+              "departure": "00:16"
             },
             "小山": {
-              "arrival": "24:22",
-              "departure": "24:23"
+              "arrival": "00:22",
+              "departure": "00:23"
             },
             "小金井": {
-              "arrival": "24:30",
+              "arrival": 00:30",
               "departure": null
             }
           },
@@ -165310,6 +165310,14 @@
           "destination": "新宿",
           "note": "運転日：12/26~1/3,10,11,2/21,23,28運転",
           "stops": {
+            "鬼怒川温泉": {
+              "arrival": null,
+              "departure": "13:40"
+            },
+            "東武ワールドスクウェア": {
+              "arrival": "13:42",
+              "departure": "13:43"
+            },
             "下今市": {
               "arrival": "14:05",
               "departure": "14:06"
@@ -165321,14 +165329,6 @@
             "栃木": {
               "arrival": "14:37",
               "departure": "14:38"
-            },
-            "鬼怒川温泉": {
-              "arrival": null,
-              "departure": "13:40"
-            },
-            "東武ワールドスクウェア": {
-              "arrival": "13:42",
-              "departure": "13:43"
             }
           },
           "operating_days": [
@@ -168775,7 +168775,7 @@
             },
             "板倉東洋大前": {
               "arrival": "13:57",
-              "departure": "13:78"
+              "departure": "13:58"
             },
             "柳生": {
               "arrival": "14:00",
@@ -172525,31 +172525,31 @@
               "departure": "23:57"
             },
             "柳生": {
-              "arrival": "24:00",
-              "departure": "24:01"
+              "arrival": "00:00",
+              "departure": "00:01"
             },
             "板倉東洋大前": {
-              "arrival": "24:03",
-              "departure": "24:04"
+              "arrival": "00:03",
+              "departure": "00:04"
             },
             "藤岡": {
-              "arrival": "24:07",
-              "departure": "24:08"
+              "arrival": "00:07",
+              "departure": "00:08"
             },
             "静和": {
-              "arrival": "24:14",
-              "departure": "24:15"
+              "arrival": "00:14",
+              "departure": "00:15"
             },
             "新大平下": {
-              "arrival": "24:18",
-              "departure": "24:18"
+              "arrival": "00:18",
+              "departure": "00:18"
             },
             "栃木": {
-              "arrival": "24:22",
-              "departure": "24:23"
+              "arrival": "00:22",
+              "departure": "00:23"
             },
             "新栃木": {
-              "arrival": "24:26",
+              "arrival": "00:26",
               "departure": null
             }
           },
@@ -176913,51 +176913,6 @@
       ],
       "trains": [
         {
-          "train_number": "1114",
-          "type": "特急",
-          "cars": "3両",
-          "direction": "上り",
-          "origin": "新藤原",
-          "destination": "下今市",
-          "note": "",
-          "stops": {
-            "新藤原": {
-              "arrival": null,
-              "departure": "08:29"
-            },
-            "鬼怒川公園": {
-              "arrival": "08:33",
-              "departure": "08:34"
-            },
-            "鬼怒川温泉": {
-              "arrival": "08:37",
-              "departure": "08:39"
-            },
-            "東武ワールドスクウェア": {
-              "arrival": "08:42",
-              "departure": "08:42"
-            },
-            "新高徳": {
-              "arrival": "08:47",
-              "departure": "08:48"
-            },
-            "下今市": {
-              "arrival": "09:01",
-              "departure": null
-            }
-          },
-          "operating_days": [
-            "平日",
-            "土休日"
-          ],
-          "operating_dates": [],
-          "excluded_dates": [],
-          "train_name": "リバティきぬ114号",
-          "odpt_train_ids": [
-            "odpt.Train:Tobu.Kinugawa.1114"
-          ]
-        },
-        {
           "train_number": "1113",
           "type": "特急",
           "cars": "3両",
@@ -181304,7 +181259,7 @@
             },
             "江曽島": {
               "arrival": "13:25",
-              "departure": "13:56"
+              "departure": "13:26"
             },
             "西川田": {
               "arrival": "13:28",
@@ -187730,78 +187685,6 @@
           "odpt_train_ids": [
             "odpt.Train:Tobu.Sano.662E"
           ]
-        },
-        {
-          "train_number": "1612",
-          "type": "特急",
-          "cars": "3",
-          "direction": "上り",
-          "origin": "葛生",
-          "destination": "館林",
-          "note": "",
-          "operating_days": [
-            "毎日"
-          ],
-          "stops": {
-            "葛生": {
-              "arrival": null,
-              "departure": "08:01"
-            },
-            "田沼": {
-              "arrival": "08:07",
-              "departure": "08:07"
-            },
-            "佐野": {
-              "arrival": "08:15",
-              "departure": "08:20"
-            },
-            "佐野市": {
-              "arrival": "08:23",
-              "departure": "08:24"
-            },
-            "館林": {
-              "arrival": "08:34",
-              "departure": "08:37"
-            }
-          },
-          "train_name": "リバティりょうもう12号",
-          "through_service_id": "tobu-liberty-ryomo-12"
-        },
-        {
-          "train_number": "1643",
-          "type": "特急",
-          "cars": "3",
-          "direction": "下り",
-          "origin": "館林",
-          "destination": "葛生",
-          "note": "",
-          "operating_days": [
-            "毎日"
-          ],
-          "stops": {
-            "館林": {
-              "arrival": "21:48",
-              "departure": "21:50"
-            },
-            "佐野市": {
-              "arrival": "22:00",
-              "departure": "22:01"
-            },
-            "佐野": {
-              "arrival": "22:04",
-              "departure": "22:07"
-            },
-            "田沼": {
-              "arrival": "22:15",
-              "departure": "22:15"
-            },
-            "葛生": {
-              "arrival": "22:22",
-              "departure": null
-            }
-          },
-          "train_name": "リバティりょうもう43号",
-          "through_service_id": "tobu-liberty-ryomo-43"
         }
       ]
     },
@@ -210092,78 +209975,6 @@
           "odpt_train_ids": [
             "odpt.Train:Tobu.Isesaki.F980T"
           ]
-        },
-        {
-          "train_number": "1612",
-          "type": "特急",
-          "cars": "3",
-          "direction": "上り",
-          "origin": "館林",
-          "destination": "東武動物公園",
-          "note": "",
-          "operating_days": [
-            "毎日"
-          ],
-          "stops": {
-            "館林": {
-              "arrival": "08:34",
-              "departure": "08:37"
-            },
-            "羽生": {
-              "arrival": "08:44",
-              "departure": "08:44"
-            },
-            "加須": {
-              "arrival": "08:50",
-              "departure": "08:50"
-            },
-            "久喜": {
-              "arrival": "08:58",
-              "departure": "08:59"
-            },
-            "東武動物公園": {
-              "arrival": "09:05",
-              "departure": "09:06"
-            }
-          },
-          "train_name": "リバティりょうもう12号",
-          "through_service_id": "tobu-liberty-ryomo-12"
-        },
-        {
-          "train_number": "1643",
-          "type": "特急",
-          "cars": "3",
-          "direction": "下り",
-          "origin": "東武動物公園",
-          "destination": "館林",
-          "note": "",
-          "operating_days": [
-            "毎日"
-          ],
-          "stops": {
-            "東武動物公園": {
-              "arrival": "21:19",
-              "departure": "21:20"
-            },
-            "久喜": {
-              "arrival": "21:26",
-              "departure": "21:27"
-            },
-            "加須": {
-              "arrival": "21:35",
-              "departure": "21:35"
-            },
-            "羽生": {
-              "arrival": "21:41",
-              "departure": "21:41"
-            },
-            "館林": {
-              "arrival": "21:48",
-              "departure": "21:50"
-            }
-          },
-          "train_name": "リバティりょうもう43号",
-          "through_service_id": "tobu-liberty-ryomo-43"
         }
       ]
     },
@@ -365450,78 +365261,6 @@
           "odpt_train_ids": [
             "odpt.Train:Tobu.TobuSkytree.F980T"
           ]
-        },
-        {
-          "train_number": "1612",
-          "type": "特急",
-          "cars": "3",
-          "direction": "上り",
-          "origin": "東武動物公園",
-          "destination": "浅草",
-          "note": "",
-          "operating_days": [
-            "毎日"
-          ],
-          "stops": {
-            "東武動物公園": {
-              "arrival": "09:05",
-              "departure": "09:06"
-            },
-            "北千住": {
-              "arrival": "09:32",
-              "departure": "09:33"
-            },
-            "曳舟": {
-              "arrival": "09:40",
-              "departure": "09:41"
-            },
-            "とうきょうスカイツリー": {
-              "arrival": "09:43",
-              "departure": "09:45"
-            },
-            "浅草": {
-              "arrival": "09:48",
-              "departure": null
-            }
-          },
-          "train_name": "リバティりょうもう12号",
-          "through_service_id": "tobu-liberty-ryomo-12"
-        },
-        {
-          "train_number": "1643",
-          "type": "特急",
-          "cars": "3",
-          "direction": "下り",
-          "origin": "浅草",
-          "destination": "東武動物公園",
-          "note": "",
-          "operating_days": [
-            "毎日"
-          ],
-          "stops": {
-            "浅草": {
-              "arrival": null,
-              "departure": "20:39"
-            },
-            "とうきょうスカイツリー": {
-              "arrival": "20:42",
-              "departure": "20:42"
-            },
-            "曳舟": {
-              "arrival": "20:44",
-              "departure": "20:45"
-            },
-            "北千住": {
-              "arrival": "20:51",
-              "departure": "20:53"
-            },
-            "東武動物公園": {
-              "arrival": "21:19",
-              "departure": "21:20"
-            }
-          },
-          "train_name": "リバティりょうもう43号",
-          "through_service_id": "tobu-liberty-ryomo-43"
         }
       ]
     }
