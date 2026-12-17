@@ -229828,8 +229828,7 @@
             }
           },
           "operating_days": [
-            "平日",
-            "土休日"
+            "平日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
@@ -229934,8 +229933,7 @@
             }
           },
           "operating_days": [
-            "平日",
-            "土休日"
+            "平日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
@@ -230040,8 +230038,7 @@
             }
           },
           "operating_days": [
-            "平日",
-            "土休日"
+            "平日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
@@ -230146,8 +230143,7 @@
             }
           },
           "operating_days": [
-            "平日",
-            "土休日"
+            "平日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
@@ -230464,8 +230460,7 @@
             }
           },
           "operating_days": [
-            "平日",
-            "土休日"
+            "平日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
@@ -231153,8 +231148,7 @@
             }
           },
           "operating_days": [
-            "平日",
-            "土休日"
+            "平日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
@@ -231259,8 +231253,7 @@
             }
           },
           "operating_days": [
-            "平日",
-            "土休日"
+            "平日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
@@ -239622,6 +239615,200 @@
             },
             "北千住": {
               "arrival": "18:02",
+              "departure": "18:03"
+            },
+            "南千住": {
+              "arrival": null,
+              "departure": "18:06"
+            },
+            "三ノ輪": {
+              "arrival": null,
+              "departure": "18:08"
+            },
+            "入谷": {
+              "arrival": null,
+              "departure": "18:10"
+            },
+            "上野": {
+              "arrival": null,
+              "departure": "18:12"
+            },
+            "仲御徒町": {
+              "arrival": null,
+              "departure": "18:14"
+            },
+            "秋葉原": {
+              "arrival": null,
+              "departure": "18:16"
+            },
+            "小伝馬町": {
+              "arrival": null,
+              "departure": "18:18"
+            },
+            "人形町": {
+              "arrival": null,
+              "departure": "18:19"
+            },
+            "茅場町": {
+              "arrival": null,
+              "departure": "18:22"
+            },
+            "八丁堀": {
+              "arrival": null,
+              "departure": "18:23"
+            },
+            "築地": {
+              "arrival": null,
+              "departure": "18:25"
+            },
+            "東銀座": {
+              "arrival": null,
+              "departure": "18:27"
+            },
+            "銀座": {
+              "arrival": null,
+              "departure": "18:29"
+            },
+            "日比谷": {
+              "arrival": null,
+              "departure": "18:31"
+            },
+            "霞ケ関": {
+              "arrival": null,
+              "departure": "18:33"
+            },
+            "虎ノ門ヒルズ": {
+              "arrival": null,
+              "departure": "18:35"
+            },
+            "神谷町": {
+              "arrival": null,
+              "departure": "18:36"
+            },
+            "六本木": {
+              "arrival": null,
+              "departure": "18:40"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "18:43"
+            },
+            "恵比寿": {
+              "arrival": null,
+              "departure": "18:46"
+            },
+            "中目黒": {
+              "arrival": "18:48",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.A1616S",
+            "odpt.Train:TokyoMetro.Hibiya.A1616S"
+          ],
+          "through_service_id": "tokyo-metro-hibiya-平日-A1616S-東武動物公園-中目黒"
+        },
+        {
+          "train_number": "A1616S",
+          "type": "普通",
+          "cars": "",
+          "direction": "上り",
+          "origin": "東武動物公園",
+          "destination": "中目黒",
+          "note": "",
+          "stops": {
+            "東武動物公園": {
+              "arrival": null,
+              "departure": "16:13"
+            },
+            "姫宮": {
+              "arrival": "16:16",
+              "departure": "16:16"
+            },
+            "北春日部": {
+              "arrival": "16:18",
+              "departure": "16:23"
+            },
+            "春日部": {
+              "arrival": "16:24",
+              "departure": "16:25"
+            },
+            "一ノ割": {
+              "arrival": "16:27",
+              "departure": "16:27"
+            },
+            "武里": {
+              "arrival": "16:29",
+              "departure": "16:30"
+            },
+            "せんげん台": {
+              "arrival": "16:32",
+              "departure": "16:37"
+            },
+            "大袋": {
+              "arrival": "16:39",
+              "departure": "16:39"
+            },
+            "北越谷": {
+              "arrival": "16:42",
+              "departure": "16:43"
+            },
+            "越谷": {
+              "arrival": "16:45",
+              "departure": "16:46"
+            },
+            "新越谷": {
+              "arrival": "16:48",
+              "departure": "16:49"
+            },
+            "蒲生": {
+              "arrival": "16:50",
+              "departure": "16:51"
+            },
+            "新田": {
+              "arrival": "16:52",
+              "departure": "16:53"
+            },
+            "獨協大学前": {
+              "arrival": "16:54",
+              "departure": "16:55"
+            },
+            "草加": {
+              "arrival": "16:57",
+              "departure": "16:59"
+            },
+            "谷塚": {
+              "arrival": "17:00",
+              "departure": "17:01"
+            },
+            "竹ノ塚": {
+              "arrival": "17:04",
+              "departure": "17:04"
+            },
+            "西新井": {
+              "arrival": "17:06",
+              "departure": "17:07"
+            },
+            "梅島": {
+              "arrival": "17:09",
+              "departure": "17:09"
+            },
+            "五反野": {
+              "arrival": "17:11",
+              "departure": "17:11"
+            },
+            "小菅": {
+              "arrival": "17:13",
+              "departure": "17:13"
+            },
+            "北千住": {
+              "arrival": "17:15",
               "departure": "17:16"
             },
             "南千住": {
@@ -239696,6 +239883,10 @@
               "arrival": null,
               "departure": "17:53"
             },
+            "広尾": {
+              "arrival": null,
+              "departure": "17:56"
+            },
             "恵比寿": {
               "arrival": null,
               "departure": "17:59"
@@ -239706,16 +239897,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.A1616S"
+            "odpt.Train:Tobu.TobuSkytree.A1616S",
+            "odpt.Train:TokyoMetro.Hibiya.A1616S"
           ],
-          "through_service_id": "tokyo-metro-hibiya-SaturdayHoliday-A1616S-東武動物公園-中目黒"
+          "through_service_id": "tokyo-metro-hibiya-土休日-A1616S-東武動物公園-中目黒"
         },
         {
           "train_number": "A1620S",
@@ -241937,6 +242128,168 @@
             },
             "北千住": {
               "arrival": "19:13",
+              "departure": "19:16"
+            },
+            "南千住": {
+              "arrival": null,
+              "departure": "19:19"
+            },
+            "三ノ輪": {
+              "arrival": null,
+              "departure": "19:21"
+            },
+            "入谷": {
+              "arrival": null,
+              "departure": "19:23"
+            },
+            "上野": {
+              "arrival": null,
+              "departure": "19:25"
+            },
+            "仲御徒町": {
+              "arrival": null,
+              "departure": "19:27"
+            },
+            "秋葉原": {
+              "arrival": null,
+              "departure": "19:29"
+            },
+            "小伝馬町": {
+              "arrival": null,
+              "departure": "19:31"
+            },
+            "人形町": {
+              "arrival": null,
+              "departure": "19:32"
+            },
+            "茅場町": {
+              "arrival": null,
+              "departure": "19:35"
+            },
+            "八丁堀": {
+              "arrival": null,
+              "departure": "19:36"
+            },
+            "築地": {
+              "arrival": null,
+              "departure": "19:38"
+            },
+            "東銀座": {
+              "arrival": null,
+              "departure": "19:40"
+            },
+            "銀座": {
+              "arrival": null,
+              "departure": "19:42"
+            },
+            "日比谷": {
+              "arrival": null,
+              "departure": "19:43"
+            },
+            "霞ケ関": {
+              "arrival": null,
+              "departure": "19:46"
+            },
+            "虎ノ門ヒルズ": {
+              "arrival": null,
+              "departure": "19:48"
+            },
+            "神谷町": {
+              "arrival": null,
+              "departure": "19:49"
+            },
+            "六本木": {
+              "arrival": null,
+              "departure": "19:53"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "19:56"
+            },
+            "恵比寿": {
+              "arrival": null,
+              "departure": "19:59"
+            },
+            "中目黒": {
+              "arrival": "20:01",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.A1803T",
+            "odpt.Train:TokyoMetro.Hibiya.A1803T"
+          ],
+          "through_service_id": "tokyo-metro-hibiya-平日-A1803T-北越谷-中目黒"
+        },
+        {
+          "train_number": "A1803T",
+          "type": "普通",
+          "cars": "",
+          "direction": "上り",
+          "origin": "北越谷",
+          "destination": "中目黒",
+          "note": "",
+          "stops": {
+            "北越谷": {
+              "arrival": null,
+              "departure": "18:11"
+            },
+            "越谷": {
+              "arrival": "18:13",
+              "departure": "18:14"
+            },
+            "新越谷": {
+              "arrival": "18:15",
+              "departure": "18:16"
+            },
+            "蒲生": {
+              "arrival": "18:17",
+              "departure": "18:18"
+            },
+            "新田": {
+              "arrival": "18:19",
+              "departure": "18:20"
+            },
+            "獨協大学前": {
+              "arrival": "18:21",
+              "departure": "18:22"
+            },
+            "草加": {
+              "arrival": "18:24",
+              "departure": "18:25"
+            },
+            "谷塚": {
+              "arrival": "18:27",
+              "departure": "18:27"
+            },
+            "竹ノ塚": {
+              "arrival": "18:30",
+              "departure": "18:31"
+            },
+            "西新井": {
+              "arrival": "18:33",
+              "departure": "18:34"
+            },
+            "梅島": {
+              "arrival": "18:35",
+              "departure": "18:36"
+            },
+            "五反野": {
+              "arrival": "18:37",
+              "departure": "18:38"
+            },
+            "小菅": {
+              "arrival": "18:39",
+              "departure": "18:39"
+            },
+            "北千住": {
+              "arrival": "18:41",
               "departure": "18:42"
             },
             "南千住": {
@@ -242011,6 +242364,10 @@
               "arrival": null,
               "departure": "19:19"
             },
+            "広尾": {
+              "arrival": null,
+              "departure": "19:22"
+            },
             "恵比寿": {
               "arrival": null,
               "departure": "19:25"
@@ -242021,16 +242378,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.A1803T"
+            "odpt.Train:Tobu.TobuSkytree.A1803T",
+            "odpt.Train:TokyoMetro.Hibiya.A1803T"
           ],
-          "through_service_id": "tokyo-metro-hibiya-SaturdayHoliday-A1803T-北越谷-中目黒"
+          "through_service_id": "tokyo-metro-hibiya-土休日-A1803T-北越谷-中目黒"
         },
         {
           "train_number": "A1805T",
@@ -246913,7 +247270,7 @@
           "type": "普通",
           "cars": "",
           "direction": "上り",
-          "origin": "竹ノ塚",
+          "origin": "北越谷",
           "destination": "中目黒",
           "note": "",
           "stops": {
@@ -246971,6 +247328,168 @@
             },
             "北千住": {
               "arrival": "22:27",
+              "departure": "22:28"
+            },
+            "南千住": {
+              "arrival": null,
+              "departure": "22:31"
+            },
+            "三ノ輪": {
+              "arrival": null,
+              "departure": "22:33"
+            },
+            "入谷": {
+              "arrival": null,
+              "departure": "22:35"
+            },
+            "上野": {
+              "arrival": null,
+              "departure": "22:37"
+            },
+            "仲御徒町": {
+              "arrival": null,
+              "departure": "22:39"
+            },
+            "秋葉原": {
+              "arrival": null,
+              "departure": "22:40"
+            },
+            "小伝馬町": {
+              "arrival": null,
+              "departure": "22:42"
+            },
+            "人形町": {
+              "arrival": null,
+              "departure": "22:44"
+            },
+            "茅場町": {
+              "arrival": null,
+              "departure": "22:46"
+            },
+            "八丁堀": {
+              "arrival": null,
+              "departure": "22:48"
+            },
+            "築地": {
+              "arrival": null,
+              "departure": "22:50"
+            },
+            "東銀座": {
+              "arrival": null,
+              "departure": "22:52"
+            },
+            "銀座": {
+              "arrival": null,
+              "departure": "22:54"
+            },
+            "日比谷": {
+              "arrival": null,
+              "departure": "22:55"
+            },
+            "霞ケ関": {
+              "arrival": null,
+              "departure": "22:58"
+            },
+            "虎ノ門ヒルズ": {
+              "arrival": null,
+              "departure": "23:00"
+            },
+            "神谷町": {
+              "arrival": null,
+              "departure": "23:01"
+            },
+            "六本木": {
+              "arrival": null,
+              "departure": "23:04"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "23:07"
+            },
+            "恵比寿": {
+              "arrival": null,
+              "departure": "23:11"
+            },
+            "中目黒": {
+              "arrival": "23:13",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.A2130S",
+            "odpt.Train:TokyoMetro.Hibiya.A2130S"
+          ],
+          "through_service_id": "tokyo-metro-hibiya-平日-A2130S-北越谷-中目黒"
+        },
+        {
+          "train_number": "A2130S",
+          "type": "普通",
+          "cars": "",
+          "direction": "上り",
+          "origin": "竹ノ塚",
+          "destination": "中目黒",
+          "note": "",
+          "stops": {
+            "北越谷": {
+              "arrival": null,
+              "departure": null
+            },
+            "越谷": {
+              "arrival": null,
+              "departure": null
+            },
+            "新越谷": {
+              "arrival": null,
+              "departure": null
+            },
+            "蒲生": {
+              "arrival": null,
+              "departure": null
+            },
+            "新田": {
+              "arrival": null,
+              "departure": null
+            },
+            "獨協大学前": {
+              "arrival": null,
+              "departure": null
+            },
+            "草加": {
+              "arrival": null,
+              "departure": null
+            },
+            "谷塚": {
+              "arrival": null,
+              "departure": null
+            },
+            "竹ノ塚": {
+              "arrival": null,
+              "departure": "21:17"
+            },
+            "西新井": {
+              "arrival": "21:20",
+              "departure": "21:21"
+            },
+            "梅島": {
+              "arrival": "21:22",
+              "departure": "21:23"
+            },
+            "五反野": {
+              "arrival": "21:24",
+              "departure": "21:24"
+            },
+            "小菅": {
+              "arrival": "21:26",
+              "departure": "21:26"
+            },
+            "北千住": {
+              "arrival": "21:28",
               "departure": "21:30"
             },
             "南千住": {
@@ -247045,6 +247564,10 @@
               "arrival": null,
               "departure": "22:07"
             },
+            "広尾": {
+              "arrival": null,
+              "departure": "22:10"
+            },
             "恵比寿": {
               "arrival": null,
               "departure": "22:13"
@@ -247055,16 +247578,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.A2130S"
+            "odpt.Train:Tobu.TobuSkytree.A2130S",
+            "odpt.Train:TokyoMetro.Hibiya.A2130S"
           ],
-          "through_service_id": "tokyo-metro-hibiya-SaturdayHoliday-A2130S-竹ノ塚-中目黒"
+          "through_service_id": "tokyo-metro-hibiya-土休日-A2130S-竹ノ塚-中目黒"
         },
         {
           "train_number": "A2166S",
@@ -248933,6 +249456,168 @@
             },
             "北千住": {
               "arrival": "05:34",
+              "departure": "05:35"
+            },
+            "南千住": {
+              "arrival": null,
+              "departure": "05:38"
+            },
+            "三ノ輪": {
+              "arrival": null,
+              "departure": "05:40"
+            },
+            "入谷": {
+              "arrival": null,
+              "departure": "05:42"
+            },
+            "上野": {
+              "arrival": null,
+              "departure": "05:44"
+            },
+            "仲御徒町": {
+              "arrival": null,
+              "departure": "05:46"
+            },
+            "秋葉原": {
+              "arrival": null,
+              "departure": "05:48"
+            },
+            "小伝馬町": {
+              "arrival": null,
+              "departure": "05:50"
+            },
+            "人形町": {
+              "arrival": null,
+              "departure": "05:51"
+            },
+            "茅場町": {
+              "arrival": null,
+              "departure": "05:54"
+            },
+            "八丁堀": {
+              "arrival": null,
+              "departure": "05:55"
+            },
+            "築地": {
+              "arrival": null,
+              "departure": "05:57"
+            },
+            "東銀座": {
+              "arrival": null,
+              "departure": "05:59"
+            },
+            "銀座": {
+              "arrival": null,
+              "departure": "06:01"
+            },
+            "日比谷": {
+              "arrival": null,
+              "departure": "06:02"
+            },
+            "霞ケ関": {
+              "arrival": null,
+              "departure": "06:05"
+            },
+            "虎ノ門ヒルズ": {
+              "arrival": null,
+              "departure": "06:07"
+            },
+            "神谷町": {
+              "arrival": null,
+              "departure": "06:08"
+            },
+            "六本木": {
+              "arrival": null,
+              "departure": "06:11"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "06:15"
+            },
+            "恵比寿": {
+              "arrival": null,
+              "departure": "06:18"
+            },
+            "中目黒": {
+              "arrival": "06:20",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.A503T",
+            "odpt.Train:TokyoMetro.Hibiya.A503T"
+          ],
+          "through_service_id": "tokyo-metro-hibiya-平日-A503T-北越谷-中目黒"
+        },
+        {
+          "train_number": "A503T",
+          "type": "普通",
+          "cars": "",
+          "direction": "上り",
+          "origin": "北越谷",
+          "destination": "中目黒",
+          "note": "",
+          "stops": {
+            "北越谷": {
+              "arrival": null,
+              "departure": "05:01"
+            },
+            "越谷": {
+              "arrival": "05:02",
+              "departure": "05:03"
+            },
+            "新越谷": {
+              "arrival": "05:05",
+              "departure": "05:05"
+            },
+            "蒲生": {
+              "arrival": "05:07",
+              "departure": "05:07"
+            },
+            "新田": {
+              "arrival": "05:09",
+              "departure": "05:09"
+            },
+            "獨協大学前": {
+              "arrival": "05:11",
+              "departure": "05:11"
+            },
+            "草加": {
+              "arrival": "05:13",
+              "departure": "05:14"
+            },
+            "谷塚": {
+              "arrival": "05:16",
+              "departure": "05:16"
+            },
+            "竹ノ塚": {
+              "arrival": "05:19",
+              "departure": "05:20"
+            },
+            "西新井": {
+              "arrival": "05:22",
+              "departure": "05:23"
+            },
+            "梅島": {
+              "arrival": "05:24",
+              "departure": "05:25"
+            },
+            "五反野": {
+              "arrival": "05:26",
+              "departure": "05:27"
+            },
+            "小菅": {
+              "arrival": "05:28",
+              "departure": "05:29"
+            },
+            "北千住": {
+              "arrival": "05:31",
               "departure": "05:32"
             },
             "南千住": {
@@ -249007,6 +249692,10 @@
               "arrival": null,
               "departure": "06:09"
             },
+            "広尾": {
+              "arrival": null,
+              "departure": "06:12"
+            },
             "恵比寿": {
               "arrival": null,
               "departure": "06:15"
@@ -249017,16 +249706,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.A503T"
+            "odpt.Train:Tobu.TobuSkytree.A503T",
+            "odpt.Train:TokyoMetro.Hibiya.A503T"
           ],
-          "through_service_id": "tokyo-metro-hibiya-SaturdayHoliday-A503T-北越谷-中目黒"
+          "through_service_id": "tokyo-metro-hibiya-土休日-A503T-北越谷-中目黒"
         },
         {
           "train_number": "A507T",
@@ -249273,6 +249962,168 @@
             },
             "北千住": {
               "arrival": "06:21",
+              "departure": "06:23"
+            },
+            "南千住": {
+              "arrival": null,
+              "departure": "06:26"
+            },
+            "三ノ輪": {
+              "arrival": null,
+              "departure": "06:28"
+            },
+            "入谷": {
+              "arrival": null,
+              "departure": "06:30"
+            },
+            "上野": {
+              "arrival": null,
+              "departure": "06:32"
+            },
+            "仲御徒町": {
+              "arrival": null,
+              "departure": "06:34"
+            },
+            "秋葉原": {
+              "arrival": null,
+              "departure": "06:36"
+            },
+            "小伝馬町": {
+              "arrival": null,
+              "departure": "06:38"
+            },
+            "人形町": {
+              "arrival": null,
+              "departure": "06:39"
+            },
+            "茅場町": {
+              "arrival": null,
+              "departure": "06:42"
+            },
+            "八丁堀": {
+              "arrival": null,
+              "departure": "06:43"
+            },
+            "築地": {
+              "arrival": null,
+              "departure": "06:45"
+            },
+            "東銀座": {
+              "arrival": null,
+              "departure": "06:47"
+            },
+            "銀座": {
+              "arrival": null,
+              "departure": "06:49"
+            },
+            "日比谷": {
+              "arrival": null,
+              "departure": "06:50"
+            },
+            "霞ケ関": {
+              "arrival": null,
+              "departure": "06:53"
+            },
+            "虎ノ門ヒルズ": {
+              "arrival": null,
+              "departure": "06:55"
+            },
+            "神谷町": {
+              "arrival": null,
+              "departure": "06:56"
+            },
+            "六本木": {
+              "arrival": null,
+              "departure": "07:00"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "07:03"
+            },
+            "恵比寿": {
+              "arrival": null,
+              "departure": "07:06"
+            },
+            "中目黒": {
+              "arrival": "07:08",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.A509T",
+            "odpt.Train:TokyoMetro.Hibiya.A509T"
+          ],
+          "through_service_id": "tokyo-metro-hibiya-平日-A509T-北越谷-中目黒"
+        },
+        {
+          "train_number": "A509T",
+          "type": "普通",
+          "cars": "",
+          "direction": "上り",
+          "origin": "北越谷",
+          "destination": "中目黒",
+          "note": "",
+          "stops": {
+            "北越谷": {
+              "arrival": null,
+              "departure": "05:44"
+            },
+            "越谷": {
+              "arrival": "05:46",
+              "departure": "05:47"
+            },
+            "新越谷": {
+              "arrival": "05:49",
+              "departure": "05:49"
+            },
+            "蒲生": {
+              "arrival": "05:51",
+              "departure": "05:51"
+            },
+            "新田": {
+              "arrival": "05:53",
+              "departure": "05:53"
+            },
+            "獨協大学前": {
+              "arrival": "05:55",
+              "departure": "05:55"
+            },
+            "草加": {
+              "arrival": "05:57",
+              "departure": "05:59"
+            },
+            "谷塚": {
+              "arrival": "06:00",
+              "departure": "06:01"
+            },
+            "竹ノ塚": {
+              "arrival": "06:04",
+              "departure": "06:04"
+            },
+            "西新井": {
+              "arrival": "06:06",
+              "departure": "06:07"
+            },
+            "梅島": {
+              "arrival": "06:09",
+              "departure": "06:09"
+            },
+            "五反野": {
+              "arrival": "06:11",
+              "departure": "06:11"
+            },
+            "小菅": {
+              "arrival": "06:13",
+              "departure": "06:13"
+            },
+            "北千住": {
+              "arrival": "06:15",
               "departure": "06:17"
             },
             "南千住": {
@@ -249347,6 +250198,10 @@
               "arrival": null,
               "departure": "06:54"
             },
+            "広尾": {
+              "arrival": null,
+              "departure": "06:57"
+            },
             "恵比寿": {
               "arrival": null,
               "departure": "07:00"
@@ -249357,16 +250212,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.A509T"
+            "odpt.Train:Tobu.TobuSkytree.A509T",
+            "odpt.Train:TokyoMetro.Hibiya.A509T"
           ],
-          "through_service_id": "tokyo-metro-hibiya-SaturdayHoliday-A509T-北越谷-中目黒"
+          "through_service_id": "tokyo-metro-hibiya-土休日-A509T-北越谷-中目黒"
         },
         {
           "train_number": "A511T",
@@ -250296,7 +251151,7 @@
           "type": "普通",
           "cars": "",
           "direction": "上り",
-          "origin": "竹ノ塚",
+          "origin": "北越谷",
           "destination": "中目黒",
           "note": "",
           "stops": {
@@ -250354,6 +251209,168 @@
             },
             "北千住": {
               "arrival": "07:13",
+              "departure": "07:15"
+            },
+            "南千住": {
+              "arrival": null,
+              "departure": "07:18"
+            },
+            "三ノ輪": {
+              "arrival": null,
+              "departure": "07:20"
+            },
+            "入谷": {
+              "arrival": null,
+              "departure": "07:23"
+            },
+            "上野": {
+              "arrival": null,
+              "departure": "07:25"
+            },
+            "仲御徒町": {
+              "arrival": null,
+              "departure": "07:27"
+            },
+            "秋葉原": {
+              "arrival": null,
+              "departure": "07:30"
+            },
+            "小伝馬町": {
+              "arrival": null,
+              "departure": "07:32"
+            },
+            "人形町": {
+              "arrival": null,
+              "departure": "07:34"
+            },
+            "茅場町": {
+              "arrival": null,
+              "departure": "07:37"
+            },
+            "八丁堀": {
+              "arrival": null,
+              "departure": "07:39"
+            },
+            "築地": {
+              "arrival": null,
+              "departure": "07:41"
+            },
+            "東銀座": {
+              "arrival": null,
+              "departure": "07:43"
+            },
+            "銀座": {
+              "arrival": null,
+              "departure": "07:45"
+            },
+            "日比谷": {
+              "arrival": null,
+              "departure": "07:47"
+            },
+            "霞ケ関": {
+              "arrival": null,
+              "departure": "07:50"
+            },
+            "虎ノ門ヒルズ": {
+              "arrival": null,
+              "departure": "07:51"
+            },
+            "神谷町": {
+              "arrival": null,
+              "departure": "07:53"
+            },
+            "六本木": {
+              "arrival": null,
+              "departure": "07:56"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "08:00"
+            },
+            "恵比寿": {
+              "arrival": null,
+              "departure": "08:03"
+            },
+            "中目黒": {
+              "arrival": "08:05",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.A604S",
+            "odpt.Train:TokyoMetro.Hibiya.A604S"
+          ],
+          "through_service_id": "tokyo-metro-hibiya-平日-A604S-北越谷-中目黒"
+        },
+        {
+          "train_number": "A604S",
+          "type": "普通",
+          "cars": "",
+          "direction": "上り",
+          "origin": "竹ノ塚",
+          "destination": "中目黒",
+          "note": "",
+          "stops": {
+            "北越谷": {
+              "arrival": null,
+              "departure": null
+            },
+            "越谷": {
+              "arrival": null,
+              "departure": null
+            },
+            "新越谷": {
+              "arrival": null,
+              "departure": null
+            },
+            "蒲生": {
+              "arrival": null,
+              "departure": null
+            },
+            "新田": {
+              "arrival": null,
+              "departure": null
+            },
+            "獨協大学前": {
+              "arrival": null,
+              "departure": null
+            },
+            "草加": {
+              "arrival": null,
+              "departure": null
+            },
+            "谷塚": {
+              "arrival": null,
+              "departure": null
+            },
+            "竹ノ塚": {
+              "arrival": null,
+              "departure": "06:21"
+            },
+            "西新井": {
+              "arrival": "06:23",
+              "departure": "06:24"
+            },
+            "梅島": {
+              "arrival": "06:26",
+              "departure": "06:26"
+            },
+            "五反野": {
+              "arrival": "06:28",
+              "departure": "06:28"
+            },
+            "小菅": {
+              "arrival": "06:30",
+              "departure": "06:30"
+            },
+            "北千住": {
+              "arrival": "06:32",
               "departure": "06:34"
             },
             "南千住": {
@@ -250428,6 +251445,10 @@
               "arrival": null,
               "departure": "07:10"
             },
+            "広尾": {
+              "arrival": null,
+              "departure": "07:13"
+            },
             "恵比寿": {
               "arrival": null,
               "departure": "07:17"
@@ -250438,16 +251459,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.A604S"
+            "odpt.Train:Tobu.TobuSkytree.A604S",
+            "odpt.Train:TokyoMetro.Hibiya.A604S"
           ],
-          "through_service_id": "tokyo-metro-hibiya-SaturdayHoliday-A604S-竹ノ塚-中目黒"
+          "through_service_id": "tokyo-metro-hibiya-土休日-A604S-竹ノ塚-中目黒"
         },
         {
           "train_number": "A606S",
@@ -254373,6 +255394,168 @@
             },
             "北千住": {
               "arrival": "08:18",
+              "departure": "08:19"
+            },
+            "南千住": {
+              "arrival": null,
+              "departure": "08:22"
+            },
+            "三ノ輪": {
+              "arrival": null,
+              "departure": "08:25"
+            },
+            "入谷": {
+              "arrival": null,
+              "departure": "08:27"
+            },
+            "上野": {
+              "arrival": null,
+              "departure": "08:30"
+            },
+            "仲御徒町": {
+              "arrival": null,
+              "departure": "08:32"
+            },
+            "秋葉原": {
+              "arrival": null,
+              "departure": "08:35"
+            },
+            "小伝馬町": {
+              "arrival": null,
+              "departure": "08:37"
+            },
+            "人形町": {
+              "arrival": null,
+              "departure": "08:39"
+            },
+            "茅場町": {
+              "arrival": null,
+              "departure": "08:42"
+            },
+            "八丁堀": {
+              "arrival": null,
+              "departure": "08:44"
+            },
+            "築地": {
+              "arrival": null,
+              "departure": "08:46"
+            },
+            "東銀座": {
+              "arrival": null,
+              "departure": "08:48"
+            },
+            "銀座": {
+              "arrival": null,
+              "departure": "08:50"
+            },
+            "日比谷": {
+              "arrival": null,
+              "departure": "08:52"
+            },
+            "霞ケ関": {
+              "arrival": null,
+              "departure": "08:55"
+            },
+            "虎ノ門ヒルズ": {
+              "arrival": null,
+              "departure": "08:56"
+            },
+            "神谷町": {
+              "arrival": null,
+              "departure": "08:58"
+            },
+            "六本木": {
+              "arrival": null,
+              "departure": "09:01"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "09:05"
+            },
+            "恵比寿": {
+              "arrival": null,
+              "departure": "09:08"
+            },
+            "中目黒": {
+              "arrival": "09:10",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.A734S",
+            "odpt.Train:TokyoMetro.Hibiya.A734S"
+          ],
+          "through_service_id": "tokyo-metro-hibiya-平日-A734S-北越谷-中目黒"
+        },
+        {
+          "train_number": "A734S",
+          "type": "普通",
+          "cars": "",
+          "direction": "上り",
+          "origin": "北越谷",
+          "destination": "中目黒",
+          "note": "",
+          "stops": {
+            "北越谷": {
+              "arrival": null,
+              "departure": "07:16"
+            },
+            "越谷": {
+              "arrival": "07:18",
+              "departure": "07:18"
+            },
+            "新越谷": {
+              "arrival": "07:20",
+              "departure": "07:21"
+            },
+            "蒲生": {
+              "arrival": "07:22",
+              "departure": "07:23"
+            },
+            "新田": {
+              "arrival": "07:25",
+              "departure": "07:25"
+            },
+            "獨協大学前": {
+              "arrival": "07:27",
+              "departure": "07:27"
+            },
+            "草加": {
+              "arrival": "07:29",
+              "departure": "07:31"
+            },
+            "谷塚": {
+              "arrival": "07:33",
+              "departure": "07:34"
+            },
+            "竹ノ塚": {
+              "arrival": "07:37",
+              "departure": "07:37"
+            },
+            "西新井": {
+              "arrival": "07:39",
+              "departure": "07:40"
+            },
+            "梅島": {
+              "arrival": "07:42",
+              "departure": "07:43"
+            },
+            "五反野": {
+              "arrival": "07:44",
+              "departure": "07:45"
+            },
+            "小菅": {
+              "arrival": "07:46",
+              "departure": "07:47"
+            },
+            "北千住": {
+              "arrival": "07:49",
               "departure": "07:49"
             },
             "南千住": {
@@ -254447,6 +255630,10 @@
               "arrival": null,
               "departure": "08:26"
             },
+            "広尾": {
+              "arrival": null,
+              "departure": "08:29"
+            },
             "恵比寿": {
               "arrival": null,
               "departure": "08:32"
@@ -254457,16 +255644,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.A734S"
+            "odpt.Train:Tobu.TobuSkytree.A734S",
+            "odpt.Train:TokyoMetro.Hibiya.A734S"
           ],
-          "through_service_id": "tokyo-metro-hibiya-SaturdayHoliday-A734S-北越谷-中目黒"
+          "through_service_id": "tokyo-metro-hibiya-土休日-A734S-北越谷-中目黒"
         },
         {
           "train_number": "A756S",
@@ -256952,6 +258139,168 @@
             },
             "北千住": {
               "arrival": "10:16",
+              "departure": "10:17"
+            },
+            "南千住": {
+              "arrival": null,
+              "departure": "10:20"
+            },
+            "三ノ輪": {
+              "arrival": null,
+              "departure": "10:22"
+            },
+            "入谷": {
+              "arrival": null,
+              "departure": "10:24"
+            },
+            "上野": {
+              "arrival": null,
+              "departure": "10:26"
+            },
+            "仲御徒町": {
+              "arrival": null,
+              "departure": "10:28"
+            },
+            "秋葉原": {
+              "arrival": null,
+              "departure": "10:30"
+            },
+            "小伝馬町": {
+              "arrival": null,
+              "departure": "10:32"
+            },
+            "人形町": {
+              "arrival": null,
+              "departure": "10:33"
+            },
+            "茅場町": {
+              "arrival": null,
+              "departure": "10:36"
+            },
+            "八丁堀": {
+              "arrival": null,
+              "departure": "10:37"
+            },
+            "築地": {
+              "arrival": null,
+              "departure": "10:39"
+            },
+            "東銀座": {
+              "arrival": null,
+              "departure": "10:41"
+            },
+            "銀座": {
+              "arrival": null,
+              "departure": "10:43"
+            },
+            "日比谷": {
+              "arrival": null,
+              "departure": "10:44"
+            },
+            "霞ケ関": {
+              "arrival": null,
+              "departure": "10:47"
+            },
+            "虎ノ門ヒルズ": {
+              "arrival": null,
+              "departure": "10:49"
+            },
+            "神谷町": {
+              "arrival": null,
+              "departure": "10:50"
+            },
+            "六本木": {
+              "arrival": null,
+              "departure": "10:54"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "10:57"
+            },
+            "恵比寿": {
+              "arrival": null,
+              "departure": "11:00"
+            },
+            "中目黒": {
+              "arrival": "11:02",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.A904S",
+            "odpt.Train:TokyoMetro.Hibiya.A904S"
+          ],
+          "through_service_id": "tokyo-metro-hibiya-平日-A904S-北越谷-中目黒"
+        },
+        {
+          "train_number": "A904S",
+          "type": "普通",
+          "cars": "",
+          "direction": "上り",
+          "origin": "北越谷",
+          "destination": "中目黒",
+          "note": "",
+          "stops": {
+            "北越谷": {
+              "arrival": null,
+              "departure": "09:02"
+            },
+            "越谷": {
+              "arrival": "09:04",
+              "departure": "09:05"
+            },
+            "新越谷": {
+              "arrival": "09:07",
+              "departure": "09:07"
+            },
+            "蒲生": {
+              "arrival": "09:09",
+              "departure": "09:09"
+            },
+            "新田": {
+              "arrival": "09:11",
+              "departure": "09:11"
+            },
+            "獨協大学前": {
+              "arrival": "09:13",
+              "departure": "09:13"
+            },
+            "草加": {
+              "arrival": "09:15",
+              "departure": "09:17"
+            },
+            "谷塚": {
+              "arrival": "09:19",
+              "departure": "09:19"
+            },
+            "竹ノ塚": {
+              "arrival": "09:22",
+              "departure": "09:22"
+            },
+            "西新井": {
+              "arrival": "09:25",
+              "departure": "09:25"
+            },
+            "梅島": {
+              "arrival": "09:27",
+              "departure": "09:27"
+            },
+            "五反野": {
+              "arrival": "09:29",
+              "departure": "09:29"
+            },
+            "小菅": {
+              "arrival": "09:31",
+              "departure": "09:31"
+            },
+            "北千住": {
+              "arrival": "09:33",
               "departure": "09:34"
             },
             "南千住": {
@@ -257026,6 +258375,10 @@
               "arrival": null,
               "departure": "10:11"
             },
+            "広尾": {
+              "arrival": null,
+              "departure": "10:14"
+            },
             "恵比寿": {
               "arrival": null,
               "departure": "10:17"
@@ -257036,16 +258389,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.A904S"
+            "odpt.Train:Tobu.TobuSkytree.A904S",
+            "odpt.Train:TokyoMetro.Hibiya.A904S"
           ],
-          "through_service_id": "tokyo-metro-hibiya-SaturdayHoliday-A904S-北越谷-中目黒"
+          "through_service_id": "tokyo-metro-hibiya-土休日-A904S-北越谷-中目黒"
         },
         {
           "train_number": "A916S",
@@ -272449,11 +273802,11 @@
           "cars": "",
           "direction": "下り",
           "origin": "中目黒",
-          "destination": "竹ノ塚",
+          "destination": "北春日部",
           "note": "",
           "stops": {
             "北千住": {
-              "arrival": "20:41",
+              "arrival": "20:07",
               "departure": "20:09"
             },
             "小菅": {
@@ -272534,7 +273887,197 @@
             },
             "中目黒": {
               "arrival": null,
+              "departure": "19:21"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "19:26"
+            },
+            "恵比寿": {
+              "arrival": null,
+              "departure": "19:23"
+            },
+            "六本木": {
+              "arrival": null,
+              "departure": "19:30"
+            },
+            "神谷町": {
+              "arrival": null,
+              "departure": "19:33"
+            },
+            "虎ノ門ヒルズ": {
+              "arrival": null,
+              "departure": "19:34"
+            },
+            "霞ケ関": {
+              "arrival": null,
+              "departure": "19:36"
+            },
+            "日比谷": {
+              "arrival": null,
+              "departure": "19:39"
+            },
+            "銀座": {
+              "arrival": null,
+              "departure": "19:40"
+            },
+            "東銀座": {
+              "arrival": null,
+              "departure": "19:42"
+            },
+            "築地": {
+              "arrival": null,
+              "departure": "19:44"
+            },
+            "八丁堀": {
+              "arrival": null,
+              "departure": "19:46"
+            },
+            "茅場町": {
+              "arrival": null,
+              "departure": "19:48"
+            },
+            "人形町": {
+              "arrival": null,
+              "departure": "19:50"
+            },
+            "小伝馬町": {
+              "arrival": null,
+              "departure": "19:52"
+            },
+            "秋葉原": {
+              "arrival": null,
+              "departure": "19:54"
+            },
+            "仲御徒町": {
+              "arrival": null,
+              "departure": "19:56"
+            },
+            "上野": {
+              "arrival": null,
+              "departure": "19:58"
+            },
+            "入谷": {
+              "arrival": null,
+              "departure": "20:00"
+            },
+            "三ノ輪": {
+              "arrival": null,
+              "departure": "20:02"
+            },
+            "南千住": {
+              "arrival": null,
+              "departure": "20:05"
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.B1930S",
+            "odpt.Train:TokyoMetro.Hibiya.B1930S"
+          ],
+          "through_service_id": "tokyo-metro-hibiya-平日-B1930S-中目黒-北春日部"
+        },
+        {
+          "train_number": "B1930S",
+          "type": "普通",
+          "cars": "",
+          "direction": "下り",
+          "origin": "中目黒",
+          "destination": "竹ノ塚",
+          "note": "",
+          "stops": {
+            "北千住": {
+              "arrival": "20:41",
+              "departure": "20:44"
+            },
+            "小菅": {
+              "arrival": "20:46",
+              "departure": "20:46"
+            },
+            "五反野": {
+              "arrival": "20:48",
+              "departure": "20:48"
+            },
+            "梅島": {
+              "arrival": "20:50",
+              "departure": "20:51"
+            },
+            "西新井": {
+              "arrival": "20:52",
+              "departure": "20:53"
+            },
+            "竹ノ塚": {
+              "arrival": "20:55",
+              "departure": null
+            },
+            "谷塚": {
+              "arrival": null,
+              "departure": null
+            },
+            "草加": {
+              "arrival": null,
+              "departure": null
+            },
+            "獨協大学前": {
+              "arrival": null,
+              "departure": null
+            },
+            "新田": {
+              "arrival": null,
+              "departure": null
+            },
+            "蒲生": {
+              "arrival": null,
+              "departure": null
+            },
+            "新越谷": {
+              "arrival": null,
+              "departure": null
+            },
+            "越谷": {
+              "arrival": null,
+              "departure": null
+            },
+            "北越谷": {
+              "arrival": null,
+              "departure": null
+            },
+            "大袋": {
+              "arrival": null,
+              "departure": null
+            },
+            "せんげん台": {
+              "arrival": null,
+              "departure": null
+            },
+            "武里": {
+              "arrival": null,
+              "departure": null
+            },
+            "一ノ割": {
+              "arrival": null,
+              "departure": null
+            },
+            "春日部": {
+              "arrival": null,
+              "departure": null
+            },
+            "北春日部": {
+              "arrival": null,
+              "departure": null
+            },
+            "中目黒": {
+              "arrival": null,
               "departure": "19:55"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "20:01"
             },
             "恵比寿": {
               "arrival": null,
@@ -272614,16 +274157,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.B1930S"
+            "odpt.Train:Tobu.TobuSkytree.B1930S",
+            "odpt.Train:TokyoMetro.Hibiya.B1930S"
           ],
-          "through_service_id": "tokyo-metro-hibiya-SaturdayHoliday-B1930S-中目黒-竹ノ塚"
+          "through_service_id": "tokyo-metro-hibiya-土休日-B1930S-中目黒-竹ノ塚"
         },
         {
           "train_number": "B1933T",
@@ -274143,7 +275686,7 @@
           "note": "",
           "stops": {
             "北千住": {
-              "arrival": "21:39",
+              "arrival": "21:31",
               "departure": "21:32"
             },
             "小菅": {
@@ -274200,7 +275743,173 @@
             },
             "中目黒": {
               "arrival": null,
+              "departure": "20:44"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "20:50"
+            },
+            "恵比寿": {
+              "arrival": null,
+              "departure": "20:47"
+            },
+            "六本木": {
+              "arrival": null,
+              "departure": "20:53"
+            },
+            "神谷町": {
+              "arrival": null,
+              "departure": "20:56"
+            },
+            "虎ノ門ヒルズ": {
+              "arrival": null,
+              "departure": "20:57"
+            },
+            "霞ケ関": {
+              "arrival": null,
+              "departure": "20:59"
+            },
+            "日比谷": {
+              "arrival": null,
+              "departure": "21:02"
+            },
+            "銀座": {
+              "arrival": null,
+              "departure": "21:03"
+            },
+            "東銀座": {
+              "arrival": null,
+              "departure": "21:05"
+            },
+            "築地": {
+              "arrival": null,
+              "departure": "21:07"
+            },
+            "八丁堀": {
+              "arrival": null,
+              "departure": "21:09"
+            },
+            "茅場町": {
+              "arrival": null,
+              "departure": "21:11"
+            },
+            "人形町": {
+              "arrival": null,
+              "departure": "21:14"
+            },
+            "小伝馬町": {
+              "arrival": null,
+              "departure": "21:15"
+            },
+            "秋葉原": {
+              "arrival": null,
+              "departure": "21:17"
+            },
+            "仲御徒町": {
+              "arrival": null,
+              "departure": "21:20"
+            },
+            "上野": {
+              "arrival": null,
+              "departure": "21:22"
+            },
+            "入谷": {
+              "arrival": null,
+              "departure": "21:24"
+            },
+            "三ノ輪": {
+              "arrival": null,
+              "departure": "21:26"
+            },
+            "南千住": {
+              "arrival": null,
+              "departure": "21:28"
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.B2023T",
+            "odpt.Train:TokyoMetro.Hibiya.B2023T"
+          ],
+          "through_service_id": "tokyo-metro-hibiya-平日-B2023T-中目黒-北越谷"
+        },
+        {
+          "train_number": "B2023T",
+          "type": "普通",
+          "cars": "",
+          "direction": "下り",
+          "origin": "中目黒",
+          "destination": "北越谷",
+          "note": "",
+          "stops": {
+            "北千住": {
+              "arrival": "21:39",
+              "departure": "21:40"
+            },
+            "小菅": {
+              "arrival": "21:42",
+              "departure": "21:43"
+            },
+            "五反野": {
+              "arrival": "21:44",
+              "departure": "21:45"
+            },
+            "梅島": {
+              "arrival": "21:46",
+              "departure": "21:47"
+            },
+            "西新井": {
+              "arrival": "21:48",
+              "departure": "21:50"
+            },
+            "竹ノ塚": {
+              "arrival": "21:53",
+              "departure": "21:53"
+            },
+            "谷塚": {
+              "arrival": "21:56",
+              "departure": "21:57"
+            },
+            "草加": {
+              "arrival": "21:58",
+              "departure": "21:59"
+            },
+            "獨協大学前": {
+              "arrival": "22:01",
+              "departure": "22:01"
+            },
+            "新田": {
+              "arrival": "22:03",
+              "departure": "22:03"
+            },
+            "蒲生": {
+              "arrival": "22:05",
+              "departure": "22:06"
+            },
+            "新越谷": {
+              "arrival": "22:07",
+              "departure": "22:08"
+            },
+            "越谷": {
+              "arrival": "22:09",
+              "departure": "22:10"
+            },
+            "北越谷": {
+              "arrival": "22:12",
+              "departure": null
+            },
+            "中目黒": {
+              "arrival": null,
               "departure": "20:54"
+            },
+            "広尾": {
+              "arrival": null,
+              "departure": "21:00"
             },
             "恵比寿": {
               "arrival": null,
@@ -274280,16 +275989,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.B2023T"
+            "odpt.Train:Tobu.TobuSkytree.B2023T",
+            "odpt.Train:TokyoMetro.Hibiya.B2023T"
           ],
-          "through_service_id": "tokyo-metro-hibiya-SaturdayHoliday-B2023T-中目黒-北越谷"
+          "through_service_id": "tokyo-metro-hibiya-土休日-B2023T-中目黒-北越谷"
         },
         {
           "train_number": "B2026S",
@@ -302025,6 +303734,120 @@
             },
             "押上": {
               "arrival": null,
+              "departure": "18:41"
+            },
+            "錦糸町": {
+              "arrival": null,
+              "departure": "18:43"
+            },
+            "住吉": {
+              "arrival": null,
+              "departure": "18:45"
+            },
+            "清澄白河": {
+              "arrival": null,
+              "departure": "18:48"
+            },
+            "水天宮前": {
+              "arrival": null,
+              "departure": "18:52"
+            },
+            "三越前": {
+              "arrival": null,
+              "departure": "18:54"
+            },
+            "大手町": {
+              "arrival": null,
+              "departure": "18:56"
+            },
+            "神保町": {
+              "arrival": null,
+              "departure": "18:59"
+            },
+            "九段下": {
+              "arrival": null,
+              "departure": "19:01"
+            },
+            "半蔵門": {
+              "arrival": null,
+              "departure": "19:04"
+            },
+            "永田町": {
+              "arrival": null,
+              "departure": "19:06"
+            },
+            "青山一丁目": {
+              "arrival": null,
+              "departure": "19:08"
+            },
+            "表参道": {
+              "arrival": null,
+              "departure": "19:11"
+            },
+            "渋谷": {
+              "arrival": "19:13",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.E1765S",
+            "odpt.Train:TokyoMetro.Hanzomon.B1765S"
+          ],
+          "through_service_id": "tokyo-metro-hanzomon-平日-E1765S-久喜-中央林間"
+        },
+        {
+          "train_number": "E1765S",
+          "type": "急行",
+          "cars": "",
+          "direction": "上り",
+          "origin": "久喜",
+          "destination": "中央林間",
+          "note": "",
+          "stops": {
+            "東武動物公園": {
+              "arrival": null,
+              "departure": "17:31"
+            },
+            "春日部": {
+              "arrival": "17:37",
+              "departure": "17:39"
+            },
+            "せんげん台": {
+              "arrival": "17:44",
+              "departure": "17:44"
+            },
+            "越谷": {
+              "arrival": "17:49",
+              "departure": "17:51"
+            },
+            "新越谷": {
+              "arrival": "17:53",
+              "departure": "17:53"
+            },
+            "草加": {
+              "arrival": "17:58",
+              "departure": "17:58"
+            },
+            "西新井": {
+              "arrival": "18:03",
+              "departure": "18:04"
+            },
+            "北千住": {
+              "arrival": "18:08",
+              "departure": "18:09"
+            },
+            "曳舟": {
+              "arrival": "18:15",
+              "departure": null
+            },
+            "押上": {
+              "arrival": null,
               "departure": "18:21"
             },
             "錦糸町": {
@@ -302081,16 +303904,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.E1765S"
+            "odpt.Train:Tobu.TobuSkytree.E1765S",
+            "odpt.Train:TokyoMetro.Hanzomon.B1765S"
           ],
-          "through_service_id": "tokyo-metro-hanzomon-SaturdayHoliday-1765-久喜-ChuoRinkan"
+          "through_service_id": "tokyo-metro-hanzomon-土休日-E1765S-久喜-中央林間"
         },
         {
           "train_number": "E1766T",
@@ -306611,6 +308434,120 @@
             },
             "渋谷": {
               "arrival": null,
+              "departure": "17:59"
+            },
+            "表参道": {
+              "arrival": null,
+              "departure": "18:02"
+            },
+            "青山一丁目": {
+              "arrival": null,
+              "departure": "18:04"
+            },
+            "永田町": {
+              "arrival": null,
+              "departure": "18:07"
+            },
+            "半蔵門": {
+              "arrival": null,
+              "departure": "18:09"
+            },
+            "九段下": {
+              "arrival": null,
+              "departure": "18:12"
+            },
+            "神保町": {
+              "arrival": null,
+              "departure": "18:13"
+            },
+            "大手町": {
+              "arrival": null,
+              "departure": "18:16"
+            },
+            "三越前": {
+              "arrival": null,
+              "departure": "18:18"
+            },
+            "水天宮前": {
+              "arrival": null,
+              "departure": "18:21"
+            },
+            "清澄白河": {
+              "arrival": null,
+              "departure": "18:24"
+            },
+            "住吉": {
+              "arrival": null,
+              "departure": "18:27"
+            },
+            "錦糸町": {
+              "arrival": null,
+              "departure": "18:30"
+            },
+            "押上": {
+              "arrival": "18:32",
+              "departure": null
+            }
+          },
+          "operating_days": [
+            "平日"
+          ],
+          "operating_dates": [],
+          "excluded_dates": [],
+          "train_name": "",
+          "odpt_train_ids": [
+            "odpt.Train:Tobu.TobuSkytree.F1760T",
+            "odpt.Train:TokyoMetro.Hanzomon.A1760T"
+          ],
+          "through_service_id": "tokyo-metro-hanzomon-平日-F1760T-中央林間-久喜"
+        },
+        {
+          "train_number": "F1760T",
+          "type": "急行",
+          "cars": "",
+          "direction": "下り",
+          "origin": "中央林間",
+          "destination": "久喜",
+          "note": "",
+          "stops": {
+            "曳舟": {
+              "arrival": null,
+              "departure": "18:58"
+            },
+            "北千住": {
+              "arrival": "19:05",
+              "departure": "19:06"
+            },
+            "西新井": {
+              "arrival": "19:10",
+              "departure": "19:11"
+            },
+            "草加": {
+              "arrival": "19:16",
+              "departure": "19:17"
+            },
+            "新越谷": {
+              "arrival": "19:21",
+              "departure": "19:22"
+            },
+            "越谷": {
+              "arrival": "19:24",
+              "departure": "19:26"
+            },
+            "せんげん台": {
+              "arrival": "19:31",
+              "departure": "19:31"
+            },
+            "春日部": {
+              "arrival": "19:36",
+              "departure": "19:37"
+            },
+            "東武動物公園": {
+              "arrival": "19:42",
+              "departure": null
+            },
+            "渋谷": {
+              "arrival": null,
               "departure": "18:21"
             },
             "表参道": {
@@ -306667,16 +308604,16 @@
             }
           },
           "operating_days": [
-            "平日",
             "土休日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.F1760T"
+            "odpt.Train:Tobu.TobuSkytree.F1760T",
+            "odpt.Train:TokyoMetro.Hanzomon.A1760T"
           ],
-          "through_service_id": "tokyo-metro-hanzomon-SaturdayHoliday-1760-ChuoRinkan-久喜"
+          "through_service_id": "tokyo-metro-hanzomon-土休日-F1760T-中央林間-久喜"
         },
         {
           "train_number": "F1762T",
@@ -362164,9 +364101,10 @@
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.E1712K"
+            "odpt.Train:Tobu.TobuSkytree.E1712K",
+            "odpt.Train:TokyoMetro.Hanzomon.B1712K"
           ],
-          "through_service_id": "tokyo-metro-hanzomon-SaturdayHoliday-1712-久喜-ChuoRinkan"
+          "through_service_id": "tokyo-metro-hanzomon-土休日-E1712K-久喜-中央林間"
         },
         {
           "train_number": "E1808K",
@@ -365408,9 +367346,10 @@
           "excluded_dates": [],
           "train_name": "",
           "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.F1676T"
+            "odpt.Train:Tobu.TobuSkytree.F1676T",
+            "odpt.Train:TokyoMetro.Hanzomon.A1676T"
           ],
-          "through_service_id": "tokyo-metro-hanzomon-SaturdayHoliday-1676-ChuoRinkan-久喜"
+          "through_service_id": "tokyo-metro-hanzomon-土休日-F1676T-中央林間-久喜"
         },
         {
           "train_number": "F1751S",
