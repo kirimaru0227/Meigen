@@ -172808,12 +172808,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "06:00"
+            },
+            "栗橋": {
+              "arrival": "06:03",
+              "departure": "06:04"
+            },
+            "新古河": {
+              "arrival": "06:10",
+              "departure": "06:10"
+            },
+            "柳生": {
+              "arrival": "06:13",
+              "departure": "06:14"
+            },
+            "板倉東洋大前": {
+              "arrival": "06:16",
+              "departure": "06:17"
+            },
+            "藤岡": {
+              "arrival": "06:20",
+              "departure": "06:21"
+            },
+            "静和": {
+              "arrival": "06:27",
+              "departure": "06:28"
+            },
+            "新大平下": {
+              "arrival": "06:30",
+              "departure": "06:31"
+            },
+            "栃木": {
+              "arrival": "06:35",
               "departure": "06:36"
             },
             "新栃木": {
@@ -172872,12 +172904,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "06:19"
+            },
+            "栗橋": {
+              "arrival": "06:22",
+              "departure": "06:22"
+            },
+            "新古河": {
+              "arrival": "06:28",
+              "departure": "06:29"
+            },
+            "柳生": {
+              "arrival": "06:32",
+              "departure": "06:32"
+            },
+            "板倉東洋大前": {
+              "arrival": "06:35",
+              "departure": "06:35"
+            },
+            "藤岡": {
+              "arrival": "06:39",
+              "departure": "06:39"
+            },
+            "静和": {
+              "arrival": "06:46",
+              "departure": "06:46"
+            },
+            "新大平下": {
+              "arrival": "06:49",
+              "departure": "06:50"
+            },
+            "栃木": {
+              "arrival": "06:54",
               "departure": "06:54"
             },
             "新栃木": {
@@ -172996,12 +173060,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "06:48"
+            },
+            "栗橋": {
+              "arrival": "06:51",
+              "departure": "06:52"
+            },
+            "新古河": {
+              "arrival": "06:58",
+              "departure": "06:58"
+            },
+            "柳生": {
+              "arrival": "07:01",
+              "departure": "07:02"
+            },
+            "板倉東洋大前": {
+              "arrival": "07:04",
+              "departure": "07:05"
+            },
+            "藤岡": {
+              "arrival": "07:08",
+              "departure": "07:09"
+            },
+            "静和": {
+              "arrival": "07:15",
+              "departure": "07:16"
+            },
+            "新大平下": {
+              "arrival": "07:19",
+              "departure": "07:19"
+            },
+            "栃木": {
+              "arrival": "07:23",
               "departure": "07:24"
             },
             "新栃木": {
@@ -173060,12 +173156,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "07:07"
+            },
+            "栗橋": {
+              "arrival": "07:10",
+              "departure": "07:11"
+            },
+            "新古河": {
+              "arrival": "07:17",
+              "departure": "07:17"
+            },
+            "柳生": {
+              "arrival": "07:20",
+              "departure": "07:21"
+            },
+            "板倉東洋大前": {
+              "arrival": "07:23",
+              "departure": "07:29"
+            },
+            "藤岡": {
+              "arrival": "07:32",
+              "departure": "07:33"
+            },
+            "静和": {
+              "arrival": "07:39",
+              "departure": "07:40"
+            },
+            "新大平下": {
+              "arrival": "07:43",
+              "departure": "07:43"
+            },
+            "栃木": {
+              "arrival": "07:47",
               "departure": "07:48"
             },
             "新栃木": {
@@ -173188,12 +173316,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "07:38"
+            },
+            "栗橋": {
+              "arrival": "07:42",
+              "departure": "07:42"
+            },
+            "新古河": {
+              "arrival": "07:48",
+              "departure": "07:49"
+            },
+            "柳生": {
+              "arrival": "07:52",
+              "departure": "07:52"
+            },
+            "板倉東洋大前": {
+              "arrival": "07:55",
+              "departure": "08:00"
+            },
+            "藤岡": {
+              "arrival": "08:03",
+              "departure": "08:04"
+            },
+            "静和": {
+              "arrival": "08:10",
+              "departure": "08:11"
+            },
+            "新大平下": {
+              "arrival": "08:13",
+              "departure": "08:14"
+            },
+            "栃木": {
+              "arrival": "08:18",
               "departure": "08:19"
             },
             "新栃木": {
@@ -173252,12 +173412,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "07:57"
+            },
+            "栗橋": {
+              "arrival": "08:00",
+              "departure": "08:01"
+            },
+            "新古河": {
+              "arrival": "08:07",
+              "departure": "08:07"
+            },
+            "柳生": {
+              "arrival": "08:10",
+              "departure": "08:11"
+            },
+            "板倉東洋大前": {
+              "arrival": "08:13",
+              "departure": "08:19"
+            },
+            "藤岡": {
+              "arrival": "08:23",
+              "departure": "08:23"
+            },
+            "静和": {
+              "arrival": "08:30",
+              "departure": "08:30"
+            },
+            "新大平下": {
+              "arrival": "08:33",
+              "departure": "08:46"
+            },
+            "栃木": {
+              "arrival": "08:50",
               "departure": "08:50"
             },
             "新栃木": {
@@ -173316,12 +173508,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "08:48"
+            },
+            "栗橋": {
+              "arrival": "08:52",
+              "departure": "08:52"
+            },
+            "新古河": {
+              "arrival": "08:58",
+              "departure": "08:59"
+            },
+            "柳生": {
+              "arrival": "09:02",
+              "departure": "09:02"
+            },
+            "板倉東洋大前": {
+              "arrival": "09:05",
+              "departure": "09:15"
+            },
+            "藤岡": {
+              "arrival": "09:18",
+              "departure": "09:18"
+            },
+            "静和": {
+              "arrival": "09:25",
+              "departure": "09:25"
+            },
+            "新大平下": {
+              "arrival": "09:28",
+              "departure": "09:29"
+            },
+            "栃木": {
+              "arrival": "09:33",
               "departure": "09:33"
             },
             "新栃木": {
@@ -173440,12 +173664,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "09:38"
+            },
+            "栗橋": {
+              "arrival": "09:41",
+              "departure": "09:42"
+            },
+            "新古河": {
+              "arrival": "09:48",
+              "departure": "09:48"
+            },
+            "柳生": {
+              "arrival": "09:51",
+              "departure": "09:52"
+            },
+            "板倉東洋大前": {
+              "arrival": "09:54",
+              "departure": "09:58"
+            },
+            "藤岡": {
+              "arrival": "10:01",
+              "departure": "10:02"
+            },
+            "静和": {
+              "arrival": "10:08",
+              "departure": "10:09"
+            },
+            "新大平下": {
+              "arrival": "10:12",
+              "departure": "10:12"
+            },
+            "栃木": {
+              "arrival": "10:16",
               "departure": "10:17"
             },
             "新栃木": {
@@ -173564,12 +173820,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "10:46"
+            },
+            "栗橋": {
+              "arrival": "10:49",
+              "departure": "10:50"
+            },
+            "新古河": {
+              "arrival": "10:56",
+              "departure": "10:56"
+            },
+            "柳生": {
+              "arrival": "10:59",
+              "departure": "11:00"
+            },
+            "板倉東洋大前": {
+              "arrival": "11:02",
+              "departure": "11:03"
+            },
+            "藤岡": {
+              "arrival": "11:06",
+              "departure": "11:07"
+            },
+            "静和": {
+              "arrival": "11:13",
+              "departure": "11:14"
+            },
+            "新大平下": {
+              "arrival": "11:17",
+              "departure": "11:17"
+            },
+            "栃木": {
+              "arrival": "11:21",
               "departure": "11:22"
             },
             "新栃木": {
@@ -173628,12 +173916,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "11:02"
+            },
+            "栗橋": {
+              "arrival": "11:05",
+              "departure": "11:06"
+            },
+            "新古河": {
+              "arrival": "11:12",
+              "departure": "11:12"
+            },
+            "柳生": {
+              "arrival": "11:15",
+              "departure": "11:16"
+            },
+            "板倉東洋大前": {
+              "arrival": "11:18",
+              "departure": "11:19"
+            },
+            "藤岡": {
+              "arrival": "11:22",
+              "departure": "11:23"
+            },
+            "静和": {
+              "arrival": "11:29",
+              "departure": "11:30"
+            },
+            "新大平下": {
+              "arrival": "11:33",
+              "departure": "11:47"
+            },
+            "栃木": {
+              "arrival": "11:51",
               "departure": "11:52"
             },
             "新栃木": {
@@ -173812,12 +174132,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "12:32"
+            },
+            "栗橋": {
+              "arrival": "12:35",
+              "departure": "12:36"
+            },
+            "新古河": {
+              "arrival": "12:42",
+              "departure": "12:42"
+            },
+            "柳生": {
+              "arrival": "12:45",
+              "departure": "12:46"
+            },
+            "板倉東洋大前": {
+              "arrival": "12:48",
+              "departure": "12:49"
+            },
+            "藤岡": {
+              "arrival": "12:52",
+              "departure": "12:53"
+            },
+            "静和": {
+              "arrival": "12:59",
+              "departure": "13:00"
+            },
+            "新大平下": {
+              "arrival": "13:03",
+              "departure": "13:07"
+            },
+            "栃木": {
+              "arrival": "13:11",
               "departure": "13:14"
             },
             "新栃木": {
@@ -173936,12 +174288,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "13:32"
+            },
+            "栗橋": {
+              "arrival": "13:35",
+              "departure": "13:36"
+            },
+            "新古河": {
+              "arrival": "13:42",
+              "departure": "13:42"
+            },
+            "柳生": {
+              "arrival": "13:45",
+              "departure": "13:46"
+            },
+            "板倉東洋大前": {
+              "arrival": "13:48",
+              "departure": "13:49"
+            },
+            "藤岡": {
+              "arrival": "13:52",
+              "departure": "13:53"
+            },
+            "静和": {
+              "arrival": "13:59",
+              "departure": "14:00"
+            },
+            "新大平下": {
+              "arrival": "14:03",
+              "departure": "14:11"
+            },
+            "栃木": {
+              "arrival": "14:16",
               "departure": "14:16"
             },
             "新栃木": {
@@ -174060,12 +174444,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "14:32"
+            },
+            "栗橋": {
+              "arrival": "14:35",
+              "departure": "14:36"
+            },
+            "新古河": {
+              "arrival": "14:42",
+              "departure": "14:42"
+            },
+            "柳生": {
+              "arrival": "14:45",
+              "departure": "14:46"
+            },
+            "板倉東洋大前": {
+              "arrival": "14:48",
+              "departure": "14:49"
+            },
+            "藤岡": {
+              "arrival": "14:52",
+              "departure": "14:53"
+            },
+            "静和": {
+              "arrival": "14:59",
+              "departure": "15:00"
+            },
+            "新大平下": {
+              "arrival": "15:03",
+              "departure": "15:07"
+            },
+            "栃木": {
+              "arrival": "15:11",
               "departure": "15:14"
             },
             "新栃木": {
@@ -174248,12 +174664,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "15:32"
+            },
+            "栗橋": {
+              "arrival": "15:35",
+              "departure": "15:36"
+            },
+            "新古河": {
+              "arrival": "15:42",
+              "departure": "15:42"
+            },
+            "柳生": {
+              "arrival": "15:45",
+              "departure": "15:46"
+            },
+            "板倉東洋大前": {
+              "arrival": "15:48",
+              "departure": "15:49"
+            },
+            "藤岡": {
+              "arrival": "15:52",
+              "departure": "15:53"
+            },
+            "静和": {
+              "arrival": "15:59",
+              "departure": "16:00"
+            },
+            "新大平下": {
+              "arrival": "16:03",
+              "departure": "16:08"
+            },
+            "栃木": {
+              "arrival": "16:12",
               "departure": "16:15"
             },
             "新栃木": {
@@ -174372,12 +174820,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "16:24"
+            },
+            "栗橋": {
+              "arrival": "16:27",
+              "departure": "16:27"
+            },
+            "新古河": {
+              "arrival": "16:33",
+              "departure": "16:34"
+            },
+            "柳生": {
+              "arrival": "16:37",
+              "departure": "16:37"
+            },
+            "板倉東洋大前": {
+              "arrival": "16:40",
+              "departure": "16:40"
+            },
+            "藤岡": {
+              "arrival": "16:44",
+              "departure": "16:44"
+            },
+            "静和": {
+              "arrival": "16:51",
+              "departure": "16:51"
+            },
+            "新大平下": {
+              "arrival": "16:54",
+              "departure": "16:55"
+            },
+            "栃木": {
+              "arrival": "16:59",
               "departure": "16:59"
             },
             "新栃木": {
@@ -174556,12 +175036,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "17:30"
+            },
+            "栗橋": {
+              "arrival": "17:33",
+              "departure": "17:34"
+            },
+            "新古河": {
+              "arrival": "17:40",
+              "departure": "17:40"
+            },
+            "柳生": {
+              "arrival": "17:43",
+              "departure": "17:44"
+            },
+            "板倉東洋大前": {
+              "arrival": "17:46",
+              "departure": "17:47"
+            },
+            "藤岡": {
+              "arrival": "17:50",
+              "departure": "17:50"
+            },
+            "静和": {
+              "arrival": "17:57",
+              "departure": "17:57"
+            },
+            "新大平下": {
+              "arrival": "18:00",
+              "departure": "18:01"
+            },
+            "栃木": {
+              "arrival": "18:05",
               "departure": "18:05"
             },
             "新栃木": {
@@ -174680,12 +175192,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "18:12"
+            },
+            "栗橋": {
+              "arrival": "18:15",
+              "departure": "18:15"
+            },
+            "新古河": {
+              "arrival": "18:21",
+              "departure": "18:22"
+            },
+            "柳生": {
+              "arrival": "18:25",
+              "departure": "18:25"
+            },
+            "板倉東洋大前": {
+              "arrival": "18:28",
+              "departure": "18:28"
+            },
+            "藤岡": {
+              "arrival": "18:32",
+              "departure": "18:32"
+            },
+            "静和": {
+              "arrival": "18:39",
+              "departure": "18:39"
+            },
+            "新大平下": {
+              "arrival": "18:42",
+              "departure": "18:43"
+            },
+            "栃木": {
+              "arrival": "18:47",
               "departure": "18:47"
             },
             "新栃木": {
@@ -174744,12 +175288,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "18:35"
+            },
+            "栗橋": {
+              "arrival": "18:38",
+              "departure": "18:38"
+            },
+            "新古河": {
+              "arrival": "18:44",
+              "departure": "18:45"
+            },
+            "柳生": {
+              "arrival": "18:48",
+              "departure": "18:48"
+            },
+            "板倉東洋大前": {
+              "arrival": "18:51",
+              "departure": "18:51"
+            },
+            "藤岡": {
+              "arrival": "18:55",
+              "departure": "18:55"
+            },
+            "静和": {
+              "arrival": "19:02",
+              "departure": "19:02"
+            },
+            "新大平下": {
+              "arrival": "19:05",
+              "departure": "19:11"
+            },
+            "栃木": {
+              "arrival": "19:15",
               "departure": "19:16"
             },
             "新栃木": {
@@ -174868,12 +175444,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "19:13"
+            },
+            "栗橋": {
+              "arrival": "19:16",
+              "departure": "19:17"
+            },
+            "新古河": {
+              "arrival": "19:23",
+              "departure": "19:23"
+            },
+            "柳生": {
+              "arrival": "19:26",
+              "departure": "19:27"
+            },
+            "板倉東洋大前": {
+              "arrival": "19:29",
+              "departure": "19:30"
+            },
+            "藤岡": {
+              "arrival": "19:33",
+              "departure": "19:34"
+            },
+            "静和": {
+              "arrival": "19:40",
+              "departure": "19:41"
+            },
+            "新大平下": {
+              "arrival": "19:44",
+              "departure": "19:44"
+            },
+            "栃木": {
+              "arrival": "19:48",
               "departure": "19:49"
             },
             "新栃木": {
@@ -175052,12 +175660,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "20:52"
+            },
+            "栗橋": {
+              "arrival": "20:56",
+              "departure": "20:56"
+            },
+            "新古河": {
+              "arrival": "21:02",
+              "departure": "21:03"
+            },
+            "柳生": {
+              "arrival": "21:06",
+              "departure": "21:06"
+            },
+            "板倉東洋大前": {
+              "arrival": "21:09",
+              "departure": "21:09"
+            },
+            "藤岡": {
+              "arrival": "21:13",
+              "departure": "21:13"
+            },
+            "静和": {
+              "arrival": "21:20",
+              "departure": "21:20"
+            },
+            "新大平下": {
+              "arrival": "21:23",
+              "departure": "21:23"
+            },
+            "栃木": {
+              "arrival": "21:28",
               "departure": "21:28"
             },
             "新栃木": {
@@ -177353,43 +177993,6 @@
           ]
         },
         {
-          "train_number": "1127",
-          "type": "特急",
-          "cars": "3両",
-          "direction": "下り",
-          "origin": "下今市",
-          "destination": "鬼怒川温泉",
-          "note": "",
-          "stops": {
-            "下今市": {
-              "arrival": null,
-              "departure": "15:14"
-            },
-            "新高徳": {
-              "arrival": "15:29",
-              "departure": "15:33"
-            },
-            "東武ワールドスクウェア": {
-              "arrival": "15:39",
-              "departure": "15:40"
-            },
-            "鬼怒川温泉": {
-              "arrival": "15:43",
-              "departure": null
-            }
-          },
-          "operating_days": [
-            "平日",
-            "土休日"
-          ],
-          "operating_dates": [],
-          "excluded_dates": [],
-          "train_name": "リバティきぬ127号",
-          "odpt_train_ids": [
-            "odpt.Train:Tobu.Kinugawa.1127"
-          ]
-        },
-        {
           "train_number": "1128",
           "type": "特急",
           "cars": "3両",
@@ -177744,39 +178347,6 @@
           "train_name": "スペーシアX10号",
           "odpt_train_ids": [
             "odpt.Train:Tobu.Kinugawa.1144"
-          ]
-        },
-        {
-          "train_number": "1146",
-          "type": "特急",
-          "cars": "3両",
-          "direction": "上り",
-          "origin": "鬼怒川温泉",
-          "destination": "下今市",
-          "note": "",
-          "stops": {
-            "鬼怒川温泉": {
-              "arrival": null,
-              "departure": "17:04"
-            },
-            "東武ワールドスクウェア": {
-              "arrival": "17:07",
-              "departure": "17:07"
-            },
-            "下今市": {
-              "arrival": "17:27",
-              "departure": null
-            }
-          },
-          "operating_days": [
-            "平日",
-            "土休日"
-          ],
-          "operating_dates": [],
-          "excluded_dates": [],
-          "train_name": "リバティきぬ146号",
-          "odpt_train_ids": [
-            "odpt.Train:Tobu.Kinugawa.1146"
           ]
         },
         {
@@ -179239,12 +179809,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "06:00"
+            },
+            "栗橋": {
+              "arrival": "06:03",
+              "departure": "06:04"
+            },
+            "新古河": {
+              "arrival": "06:10",
+              "departure": "06:10"
+            },
+            "柳生": {
+              "arrival": "06:13",
+              "departure": "06:14"
+            },
+            "板倉東洋大前": {
+              "arrival": "06:16",
+              "departure": "06:17"
+            },
+            "藤岡": {
+              "arrival": "06:20",
+              "departure": "06:21"
+            },
+            "静和": {
+              "arrival": "06:27",
+              "departure": "06:28"
+            },
+            "新大平下": {
+              "arrival": "06:30",
+              "departure": "06:31"
+            },
+            "栃木": {
+              "arrival": "06:35",
               "departure": "06:36"
             },
             "新栃木": {
@@ -179361,12 +179963,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "06:19"
+            },
+            "栗橋": {
+              "arrival": "06:22",
+              "departure": "06:22"
+            },
+            "新古河": {
+              "arrival": "06:28",
+              "departure": "06:29"
+            },
+            "柳生": {
+              "arrival": "06:32",
+              "departure": "06:32"
+            },
+            "板倉東洋大前": {
+              "arrival": "06:35",
+              "departure": "06:35"
+            },
+            "藤岡": {
+              "arrival": "06:39",
+              "departure": "06:39"
+            },
+            "静和": {
+              "arrival": "06:46",
+              "departure": "06:46"
+            },
+            "新大平下": {
+              "arrival": "06:49",
+              "departure": "06:50"
+            },
+            "栃木": {
+              "arrival": "06:54",
               "departure": "06:54"
             },
             "新栃木": {
@@ -179602,12 +180236,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "06:48"
+            },
+            "栗橋": {
+              "arrival": "06:51",
+              "departure": "06:52"
+            },
+            "新古河": {
+              "arrival": "06:58",
+              "departure": "06:58"
+            },
+            "柳生": {
+              "arrival": "07:01",
+              "departure": "07:02"
+            },
+            "板倉東洋大前": {
+              "arrival": "07:04",
+              "departure": "07:05"
+            },
+            "藤岡": {
+              "arrival": "07:08",
+              "departure": "07:09"
+            },
+            "静和": {
+              "arrival": "07:15",
+              "departure": "07:16"
+            },
+            "新大平下": {
+              "arrival": "07:19",
+              "departure": "07:19"
+            },
+            "栃木": {
+              "arrival": "07:23",
               "departure": "07:24"
             },
             "新栃木": {
@@ -179725,12 +180391,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "07:07"
+            },
+            "栗橋": {
+              "arrival": "07:10",
+              "departure": "07:11"
+            },
+            "新古河": {
+              "arrival": "07:17",
+              "departure": "07:17"
+            },
+            "柳生": {
+              "arrival": "07:20",
+              "departure": "07:21"
+            },
+            "板倉東洋大前": {
+              "arrival": "07:23",
+              "departure": "07:29"
+            },
+            "藤岡": {
+              "arrival": "07:32",
+              "departure": "07:33"
+            },
+            "静和": {
+              "arrival": "07:39",
+              "departure": "07:40"
+            },
+            "新大平下": {
+              "arrival": "07:43",
+              "departure": "07:43"
+            },
+            "栃木": {
+              "arrival": "07:47",
               "departure": "07:48"
             },
             "新栃木": {
@@ -179969,12 +180667,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "07:38"
+            },
+            "栗橋": {
+              "arrival": "07:42",
+              "departure": "07:42"
+            },
+            "新古河": {
+              "arrival": "07:48",
+              "departure": "07:49"
+            },
+            "柳生": {
+              "arrival": "07:52",
+              "departure": "07:52"
+            },
+            "板倉東洋大前": {
+              "arrival": "07:55",
+              "departure": "08:00"
+            },
+            "藤岡": {
+              "arrival": "08:03",
+              "departure": "08:04"
+            },
+            "静和": {
+              "arrival": "08:10",
+              "departure": "08:11"
+            },
+            "新大平下": {
+              "arrival": "08:13",
+              "departure": "08:14"
+            },
+            "栃木": {
+              "arrival": "08:18",
               "departure": "08:19"
             },
             "新栃木": {
@@ -180092,12 +180822,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "07:57"
+            },
+            "栗橋": {
+              "arrival": "08:00",
+              "departure": "08:01"
+            },
+            "新古河": {
+              "arrival": "08:07",
+              "departure": "08:07"
+            },
+            "柳生": {
+              "arrival": "08:10",
+              "departure": "08:11"
+            },
+            "板倉東洋大前": {
+              "arrival": "08:13",
+              "departure": "08:19"
+            },
+            "藤岡": {
+              "arrival": "08:23",
+              "departure": "08:23"
+            },
+            "静和": {
+              "arrival": "08:30",
+              "departure": "08:30"
+            },
+            "新大平下": {
+              "arrival": "08:33",
+              "departure": "08:46"
+            },
+            "栃木": {
+              "arrival": "08:50",
               "departure": "08:50"
             },
             "新栃木": {
@@ -180272,12 +181034,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "08:48"
+            },
+            "栗橋": {
+              "arrival": "08:52",
+              "departure": "08:52"
+            },
+            "新古河": {
+              "arrival": "08:58",
+              "departure": "08:59"
+            },
+            "柳生": {
+              "arrival": "09:02",
+              "departure": "09:02"
+            },
+            "板倉東洋大前": {
+              "arrival": "09:05",
+              "departure": "09:15"
+            },
+            "藤岡": {
+              "arrival": "09:18",
+              "departure": "09:18"
+            },
+            "静和": {
+              "arrival": "09:25",
+              "departure": "09:25"
+            },
+            "新大平下": {
+              "arrival": "09:28",
+              "departure": "09:29"
+            },
+            "栃木": {
+              "arrival": "09:33",
               "departure": "09:33"
             },
             "新栃木": {
@@ -180455,12 +181249,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "09:38"
+            },
+            "栗橋": {
+              "arrival": "09:41",
+              "departure": "09:42"
+            },
+            "新古河": {
+              "arrival": "09:48",
+              "departure": "09:48"
+            },
+            "柳生": {
+              "arrival": "09:51",
+              "departure": "09:52"
+            },
+            "板倉東洋大前": {
+              "arrival": "09:54",
+              "departure": "09:58"
+            },
+            "藤岡": {
+              "arrival": "10:01",
+              "departure": "10:02"
+            },
+            "静和": {
+              "arrival": "10:08",
+              "departure": "10:09"
+            },
+            "新大平下": {
+              "arrival": "10:12",
+              "departure": "10:12"
+            },
+            "栃木": {
+              "arrival": "10:16",
               "departure": "10:17"
             },
             "新栃木": {
@@ -180755,12 +181581,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "10:46"
+            },
+            "栗橋": {
+              "arrival": "10:49",
+              "departure": "10:50"
+            },
+            "新古河": {
+              "arrival": "10:56",
+              "departure": "10:56"
+            },
+            "柳生": {
+              "arrival": "10:59",
+              "departure": "11:00"
+            },
+            "板倉東洋大前": {
+              "arrival": "11:02",
+              "departure": "11:03"
+            },
+            "藤岡": {
+              "arrival": "11:06",
+              "departure": "11:07"
+            },
+            "静和": {
+              "arrival": "11:13",
+              "departure": "11:14"
+            },
+            "新大平下": {
+              "arrival": "11:17",
+              "departure": "11:17"
+            },
+            "栃木": {
+              "arrival": "11:21",
               "departure": "11:22"
             },
             "新栃木": {
@@ -180878,12 +181736,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "11:02"
+            },
+            "栗橋": {
+              "arrival": "11:05",
+              "departure": "11:06"
+            },
+            "新古河": {
+              "arrival": "11:12",
+              "departure": "11:12"
+            },
+            "柳生": {
+              "arrival": "11:15",
+              "departure": "11:16"
+            },
+            "板倉東洋大前": {
+              "arrival": "11:18",
+              "departure": "11:19"
+            },
+            "藤岡": {
+              "arrival": "11:22",
+              "departure": "11:23"
+            },
+            "静和": {
+              "arrival": "11:29",
+              "departure": "11:30"
+            },
+            "新大平下": {
+              "arrival": "11:33",
+              "departure": "11:47"
+            },
+            "栃木": {
+              "arrival": "11:51",
               "departure": "11:52"
             },
             "新栃木": {
@@ -181178,12 +182068,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "12:32"
+            },
+            "栗橋": {
+              "arrival": "12:35",
+              "departure": "12:36"
+            },
+            "新古河": {
+              "arrival": "12:42",
+              "departure": "12:42"
+            },
+            "柳生": {
+              "arrival": "12:45",
+              "departure": "12:46"
+            },
+            "板倉東洋大前": {
+              "arrival": "12:48",
+              "departure": "12:49"
+            },
+            "藤岡": {
+              "arrival": "12:52",
+              "departure": "12:53"
+            },
+            "静和": {
+              "arrival": "12:59",
+              "departure": "13:00"
+            },
+            "新大平下": {
+              "arrival": "13:03",
+              "departure": "13:07"
+            },
+            "栃木": {
+              "arrival": "13:11",
               "departure": "13:14"
             },
             "新栃木": {
@@ -181419,12 +182341,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "13:32"
+            },
+            "栗橋": {
+              "arrival": "13:35",
+              "departure": "13:36"
+            },
+            "新古河": {
+              "arrival": "13:42",
+              "departure": "13:42"
+            },
+            "柳生": {
+              "arrival": "13:45",
+              "departure": "13:46"
+            },
+            "板倉東洋大前": {
+              "arrival": "13:48",
+              "departure": "13:49"
+            },
+            "藤岡": {
+              "arrival": "13:52",
+              "departure": "13:53"
+            },
+            "静和": {
+              "arrival": "13:59",
+              "departure": "14:00"
+            },
+            "新大平下": {
+              "arrival": "14:03",
+              "departure": "14:11"
+            },
+            "栃木": {
+              "arrival": "14:16",
               "departure": "14:16"
             },
             "新栃木": {
@@ -181718,12 +182672,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "14:32"
+            },
+            "栗橋": {
+              "arrival": "14:35",
+              "departure": "14:36"
+            },
+            "新古河": {
+              "arrival": "14:42",
+              "departure": "14:42"
+            },
+            "柳生": {
+              "arrival": "14:45",
+              "departure": "14:46"
+            },
+            "板倉東洋大前": {
+              "arrival": "14:48",
+              "departure": "14:49"
+            },
+            "藤岡": {
+              "arrival": "14:52",
+              "departure": "14:53"
+            },
+            "静和": {
+              "arrival": "14:59",
+              "departure": "15:00"
+            },
+            "新大平下": {
+              "arrival": "15:03",
+              "departure": "15:07"
+            },
+            "栃木": {
+              "arrival": "15:11",
               "departure": "15:14"
             },
             "新栃木": {
@@ -182023,12 +183009,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "15:32"
+            },
+            "栗橋": {
+              "arrival": "15:35",
+              "departure": "15:36"
+            },
+            "新古河": {
+              "arrival": "15:42",
+              "departure": "15:42"
+            },
+            "柳生": {
+              "arrival": "15:45",
+              "departure": "15:46"
+            },
+            "板倉東洋大前": {
+              "arrival": "15:48",
+              "departure": "15:49"
+            },
+            "藤岡": {
+              "arrival": "15:52",
+              "departure": "15:53"
+            },
+            "静和": {
+              "arrival": "15:59",
+              "departure": "16:00"
+            },
+            "新大平下": {
+              "arrival": "16:03",
+              "departure": "16:08"
+            },
+            "栃木": {
+              "arrival": "16:12",
               "departure": "16:15"
             },
             "新栃木": {
@@ -182264,12 +183282,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "16:24"
+            },
+            "栗橋": {
+              "arrival": "16:27",
+              "departure": "16:27"
+            },
+            "新古河": {
+              "arrival": "16:33",
+              "departure": "16:34"
+            },
+            "柳生": {
+              "arrival": "16:37",
+              "departure": "16:37"
+            },
+            "板倉東洋大前": {
+              "arrival": "16:40",
+              "departure": "16:40"
+            },
+            "藤岡": {
+              "arrival": "16:44",
+              "departure": "16:44"
+            },
+            "静和": {
+              "arrival": "16:51",
+              "departure": "16:51"
+            },
+            "新大平下": {
+              "arrival": "16:54",
+              "departure": "16:55"
+            },
+            "栃木": {
+              "arrival": "16:59",
               "departure": "16:59"
             },
             "新栃木": {
@@ -182623,12 +183673,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "17:30"
+            },
+            "栗橋": {
+              "arrival": "17:33",
+              "departure": "17:34"
+            },
+            "新古河": {
+              "arrival": "17:40",
+              "departure": "17:40"
+            },
+            "柳生": {
+              "arrival": "17:43",
+              "departure": "17:44"
+            },
+            "板倉東洋大前": {
+              "arrival": "17:46",
+              "departure": "17:47"
+            },
+            "藤岡": {
+              "arrival": "17:50",
+              "departure": "17:50"
+            },
+            "静和": {
+              "arrival": "17:57",
+              "departure": "17:57"
+            },
+            "新大平下": {
+              "arrival": "18:00",
+              "departure": "18:01"
+            },
+            "栃木": {
+              "arrival": "18:05",
               "departure": "18:05"
             },
             "新栃木": {
@@ -182864,12 +183946,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "18:12"
+            },
+            "栗橋": {
+              "arrival": "18:15",
+              "departure": "18:15"
+            },
+            "新古河": {
+              "arrival": "18:21",
+              "departure": "18:22"
+            },
+            "柳生": {
+              "arrival": "18:25",
+              "departure": "18:25"
+            },
+            "板倉東洋大前": {
+              "arrival": "18:28",
+              "departure": "18:28"
+            },
+            "藤岡": {
+              "arrival": "18:32",
+              "departure": "18:32"
+            },
+            "静和": {
+              "arrival": "18:39",
+              "departure": "18:39"
+            },
+            "新大平下": {
+              "arrival": "18:42",
+              "departure": "18:43"
+            },
+            "栃木": {
+              "arrival": "18:47",
               "departure": "18:47"
             },
             "新栃木": {
@@ -183046,12 +184160,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "18:35"
+            },
+            "栗橋": {
+              "arrival": "18:38",
+              "departure": "18:38"
+            },
+            "新古河": {
+              "arrival": "18:44",
+              "departure": "18:45"
+            },
+            "柳生": {
+              "arrival": "18:48",
+              "departure": "18:48"
+            },
+            "板倉東洋大前": {
+              "arrival": "18:51",
+              "departure": "18:51"
+            },
+            "藤岡": {
+              "arrival": "18:55",
+              "departure": "18:55"
+            },
+            "静和": {
+              "arrival": "19:02",
+              "departure": "19:02"
+            },
+            "新大平下": {
+              "arrival": "19:05",
+              "departure": "19:11"
+            },
+            "栃木": {
+              "arrival": "19:15",
               "departure": "19:16"
             },
             "新栃木": {
@@ -183228,12 +184374,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "19:13"
+            },
+            "栗橋": {
+              "arrival": "19:16",
+              "departure": "19:17"
+            },
+            "新古河": {
+              "arrival": "19:23",
+              "departure": "19:23"
+            },
+            "柳生": {
+              "arrival": "19:26",
+              "departure": "19:27"
+            },
+            "板倉東洋大前": {
+              "arrival": "19:29",
+              "departure": "19:30"
+            },
+            "藤岡": {
+              "arrival": "19:33",
+              "departure": "19:34"
+            },
+            "静和": {
+              "arrival": "19:40",
+              "departure": "19:41"
+            },
+            "新大平下": {
+              "arrival": "19:44",
+              "departure": "19:44"
+            },
+            "栃木": {
+              "arrival": "19:48",
               "departure": "19:49"
             },
             "新栃木": {
@@ -183587,12 +184765,44 @@
           "type": "普通",
           "cars": "4両",
           "direction": "下り",
-          "origin": "栃木",
+          "origin": "南栗橋",
           "destination": "東武宇都宮",
           "note": "",
           "stops": {
-            "栃木": {
+            "南栗橋": {
               "arrival": null,
+              "departure": "20:52"
+            },
+            "栗橋": {
+              "arrival": "20:56",
+              "departure": "20:56"
+            },
+            "新古河": {
+              "arrival": "21:02",
+              "departure": "21:03"
+            },
+            "柳生": {
+              "arrival": "21:06",
+              "departure": "21:06"
+            },
+            "板倉東洋大前": {
+              "arrival": "21:09",
+              "departure": "21:09"
+            },
+            "藤岡": {
+              "arrival": "21:13",
+              "departure": "21:13"
+            },
+            "静和": {
+              "arrival": "21:20",
+              "departure": "21:20"
+            },
+            "新大平下": {
+              "arrival": "21:23",
+              "departure": "21:23"
+            },
+            "栃木": {
+              "arrival": "21:28",
               "departure": "21:28"
             },
             "新栃木": {
@@ -204462,38 +205672,38 @@
           "stops": {
             "館林": {
               "arrival": null,
-              "departure": "21:14"
+              "departure": "20:05"
             },
             "茂林寺前": {
-              "arrival": "21:17",
-              "departure": "21:17"
+              "arrival": "20:08",
+              "departure": "20:08"
             },
             "川俣": {
-              "arrival": "21:20",
-              "departure": "21:20"
+              "arrival": "20:11",
+              "departure": "20:11"
             },
             "羽生": {
-              "arrival": "21:24",
-              "departure": "21:24"
+              "arrival": "20:15",
+              "departure": "20:16"
             },
             "南羽生": {
-              "arrival": "21:27",
-              "departure": "21:28"
+              "arrival": "20:19",
+              "departure": "20:19"
             },
             "加須": {
-              "arrival": "21:32",
-              "departure": "21:32"
+              "arrival": "20:23",
+              "departure": "20:23"
             },
             "花崎": {
-              "arrival": "21:36",
-              "departure": "21:36"
+              "arrival": "20:27",
+              "departure": "20:27"
             },
             "鷲宮": {
-              "arrival": "21:39",
-              "departure": "21:39"
+              "arrival": "20:30",
+              "departure": "20:30"
             },
             "久喜": {
-              "arrival": "21:43",
+              "arrival": "20:34",
               "departure": null
             }
           },
@@ -204519,38 +205729,38 @@
           "stops": {
             "久喜": {
               "arrival": null,
-              "departure": "21:59"
+              "departure": "21:16"
             },
             "鷲宮": {
-              "arrival": "22:03",
-              "departure": "22:03"
+              "arrival": "21:20",
+              "departure": "21:20"
             },
             "花崎": {
-              "arrival": "22:06",
-              "departure": "22:06"
+              "arrival": "21:23",
+              "departure": "21:23"
             },
             "加須": {
-              "arrival": "22:09",
-              "departure": "22:10"
+              "arrival": "21:27",
+              "departure": "21:27"
             },
             "南羽生": {
-              "arrival": "22:14",
-              "departure": "22:14"
+              "arrival": "21:31",
+              "departure": "21:32"
             },
             "羽生": {
-              "arrival": "22:18",
-              "departure": "22:18"
+              "arrival": "21:35",
+              "departure": "21:43"
             },
             "川俣": {
-              "arrival": "22:22",
-              "departure": "22:22"
+              "arrival": "21:48",
+              "departure": "21:48"
             },
             "茂林寺前": {
-              "arrival": "22:25",
-              "departure": "22:25"
+              "arrival": "21:50",
+              "departure": "21:50"
             },
             "館林": {
-              "arrival": "22:28",
+              "arrival": "21:53",
               "departure": null
             }
           },
@@ -207540,6 +208750,7 @@
             }
           },
           "operating_days": [
+            "平日",
             "土休日"
           ],
           "operating_dates": [],
@@ -207660,6 +208871,7 @@
             }
           },
           "operating_days": [
+            "平日",
             "土休日"
           ],
           "operating_dates": [],
@@ -228511,8 +229723,7 @@
             }
           },
           "operating_days": [
-            "平日",
-            "土休日"
+            "平日"
           ],
           "operating_dates": [],
           "excluded_dates": [],
