@@ -2028,12 +2028,6 @@ def timetable_page():
                     )
                 )
             ]
-                if any(
-                    item.get("upcoming_rank", 0) > 0
-                    and item.get("upcoming_rank", 0) <= 2
-                    for item in group
-                )
-            ]
 
             # テンプレートへ渡す従来形式の next_trains も、選ばれた連結グループ全体で作る。
             # v14ではグループ化に伴い ranked_now の代入が抜け、駅時刻表表示時に NameError になっていた。
