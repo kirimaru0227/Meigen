@@ -7206,3 +7206,43 @@ body.dark .flash-message,
     min-height: clamp(32px, calc((100vw - 54px) / 7 * .68), 44px) !important;
   }
 }
+
+
+/* 時刻表情報の取得元 */
+.operation-source-section {
+    margin-top: 28px;
+    padding-bottom: 10px;
+}
+
+.operation-source-section .operation-section-heading {
+    margin-bottom: 10px;
+}
+
+.operation-source-section .operation-section-heading h2 {
+    font-size: 18px;
+}
+
+.operation-source-card {
+    padding: 14px 16px;
+}
+
+.operation-source-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-secondary, #777);
+}
+
+.operation-source-card p + p {
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .operation-source-section .operation-section-heading h2 {
+        font-size: 16px;
+    }
+
+    .operation-source-card p {
+        font-size: 12px;
+    }
+}
