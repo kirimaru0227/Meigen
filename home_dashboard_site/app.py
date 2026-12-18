@@ -1954,23 +1954,29 @@ def timetable_page():
                         pass
                 return None
 
+
             stopped_groups = [
                 group for group in rank_groups.values()
                 if any(item["is_stopped"] for item in group)
             ]
+
+            # 発車時刻が現在時刻より後の列車を抽出する。
             future_groups = [
                 group for group in rank_groups.values()
-                if not any(item["is_stopped"] for item in group)
-                and any(
+                if any(
                     (departure_dt := rank_departure_datetime(item)) is not None
                     and departure_dt > now
                     for item in group
                 )
             ]
-            stopped_groups.sort(key=lambda group: min(
-                (rank_departure_datetime(item) or item["sort_dt"] for item in group),
-                default=now,
-            ))
+
+            # 停車中の列車は、複数あってもすべて「停車中」と表示する。
+            for group in stopped_groups:
+                for item in group:
+                    if item["is_stopped"]:
+                        item["status_label"] = "停車中"
+
+            # 各列車グループの最も早い発車時刻で並べる。
             future_groups.sort(key=lambda group: min(
                 rank_departure_datetime(item)
                 for item in group
@@ -1978,17 +1984,11 @@ def timetable_page():
                 and rank_departure_datetime(item) > now
             ))
 
-            # 停車中の列車は複数あっても、すべて「停車中」として表示する。
-            for group in stopped_groups:
-                for item in group:
-                    item["upcoming_rank"] = 1
-                    if item["is_stopped"]:
-                        item["status_label"] = "停車中"
-
-            # 発車時刻が同じ列車には同じ順位を付与する。
-            # 到着時刻や駅への到着順は順位判定に使用しない。
-            next_rank = 2 if stopped_groups else 1
+            # 発車時刻が同じ列車には同じ順位を付ける。
+            # 停車中かどうか、到着時刻は順位に影響させない。
+            next_rank = 1
             previous_departure_minute = None
+
             for group in future_groups:
                 eligible_departures = [
                     rank_departure_datetime(item)
@@ -1996,27 +1996,45 @@ def timetable_page():
                     if rank_departure_datetime(item) is not None
                     and rank_departure_datetime(item) > now
                 ]
+
                 if not eligible_departures:
                     continue
+
                 departure_minute = min(
                     value.replace(second=0, microsecond=0)
                     for value in eligible_departures
                 )
-                if previous_departure_minute is not None and departure_minute != previous_departure_minute:
+
+                if (
+                    previous_departure_minute is not None
+                    and departure_minute != previous_departure_minute
+                ):
                     next_rank += 1
+
                 for item in group:
                     item["upcoming_rank"] = next_rank
+
                 previous_departure_minute = departure_minute
 
-            # next_trainsには停車中の全列車と、先発・次発に該当する列車を全て含める。
+            # 停車中の全列車と、発車時刻順で先発・次発となる列車を含める。
             ranked_groups = [
-                group for group in (stopped_groups + future_groups)
+                group for group in rank_groups.values()
+                if (
+                    any(item["is_stopped"] for item in group)
+                    or any(
+                        item.get("upcoming_rank", 0) <= 2
+                        and item.get("upcoming_rank", 0) > 0
+                        for item in group
+                    )
+                )
+            ]
                 if any(
                     item.get("upcoming_rank", 0) > 0
                     and item.get("upcoming_rank", 0) <= 2
                     for item in group
                 )
             ]
+
             # テンプレートへ渡す従来形式の next_trains も、選ばれた連結グループ全体で作る。
             # v14ではグループ化に伴い ranked_now の代入が抜け、駅時刻表表示時に NameError になっていた。
             ranked_now = [item for group in ranked_groups for item in group]
