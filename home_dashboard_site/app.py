@@ -2385,10 +2385,25 @@ def train_detail(train_number, line_id):
         or str(train.get("destination", "")).strip() in {"中央林間", "長津田", "鷺沼"}
         or str(train.get("origin", "")).strip() in {"中央林間", "長津田", "鷺沼"}
     )
-    is_hibiya_through = (
-        str(through_service_id or "").startswith("tokyo-metro-hibiya-")
-        or str(train.get("destination", "")).strip() in {"中目黒", "南千住", "六本木"}
-        or str(train.get("origin", "")).strip() == "中目黒"
+    # 日比谷線直通は、運転日と列車番号が完全一致するIDだけを対象にする。
+    # 行先・始発駅だけでの推測や、列車番号の部分一致による誤判定は行わない。
+    hibiya_train_number = str(train.get("train_number", "")).strip()
+    hibiya_days = set(train.get("operating_days") or [])
+    if hibiya_days >= {"平日", "土休日"}:
+        hibiya_day_key = "毎日"
+    elif "平日" in hibiya_days:
+        hibiya_day_key = "平日"
+    elif "土休日" in hibiya_days:
+        hibiya_day_key = "土休日"
+    else:
+        hibiya_day_key = "・".join(sorted(hibiya_days)) if hibiya_days else "不明"
+    expected_hibiya_service_id = (
+        f"tokyo-metro-hibiya-{hibiya_day_key}-{hibiya_train_number}"
+        if hibiya_train_number else ""
+    )
+    is_hibiya_through = bool(
+        hibiya_train_number
+        and str(through_service_id or "") == expected_hibiya_service_id
     )
 
     if is_th_liner:
