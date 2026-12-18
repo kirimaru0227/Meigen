@@ -1907,10 +1907,7 @@ def timetable_page():
             if line_id == "tobu_nikko" and station == "新栃木" and direction == "下り":
                 combined = [
                     item for item in combined
-                    if not (
-                        item.get("source_line_id") == "tobu_nikko"
-                        and str(item.get("destination", "")).strip() == "東武宇都宮"
-                    )
+                    if str(item.get("destination", "")).strip() != "東武宇都宮"
                 ]
             # 新栃木駅では宇都宮線側・日光線側の両方に同じ直通列車が登録されるため、
             # 同一列車番号・同一時刻の重複だけを除いて表示する。
@@ -1940,15 +1937,59 @@ def timetable_page():
             rank_groups = {}
             for item in combined:
                 rank_groups.setdefault(item.get("rank_group", item["train_number"]), []).append(item)
-            stopped_groups = [group for group in rank_groups.values() if any(item["is_stopped"] for item in group)]
-            future_groups = [group for group in rank_groups.values() if not any(item["is_stopped"] for item in group)
-                             and any(not item["is_past"] and item["sort_dt"] > now for item in group)]
+            stopped_groups = [
+                group for group in rank_groups.values()
+                if any(item["is_stopped"] for item in group)
+            ]
+            future_groups = [
+                group for group in rank_groups.values()
+                if not any(item["is_stopped"] for item in group)
+                and any(not item["is_past"] and item["sort_dt"] > now for item in group)
+            ]
             stopped_groups.sort(key=lambda group: min(item["sort_dt"] for item in group))
-            future_groups.sort(key=lambda group: min(item["sort_dt"] for item in group if not item["is_past"] and item["sort_dt"] > now))
-            ranked_groups = (stopped_groups[:1] + future_groups[:1]) if stopped_groups else future_groups[:2]
-            for index, group in enumerate(ranked_groups, start=1):
+            future_groups.sort(key=lambda group: min(
+                item["sort_dt"] for item in group
+                if not item["is_past"] and item["sort_dt"] > now
+            ))
+
+            # 停車中の列車は複数あっても全て「停車中」として同じ順位にする。
+            # 発車時刻が同じ列車も同じ順位にし、先発・次発の表示から漏れないようにする。
+            for group in stopped_groups:
                 for item in group:
-                    item["upcoming_rank"] = index
+                    item["upcoming_rank"] = 1
+                    if item["is_stopped"]:
+                        item["status_label"] = "停車中"
+
+            next_rank = 2 if stopped_groups else 1
+            previous_departure_minute = None
+            for group in future_groups:
+                eligible = [
+                    item for item in group
+                    if not item["is_past"] and item["sort_dt"] > now
+                ]
+                if not eligible:
+                    continue
+                departure_minute = min(
+                    item["sort_dt"].replace(second=0, microsecond=0)
+                    for item in eligible
+                )
+                if previous_departure_minute is not None and departure_minute != previous_departure_minute:
+                    next_rank += 1
+                elif previous_departure_minute is None:
+                    pass
+                for item in group:
+                    item["upcoming_rank"] = next_rank
+                previous_departure_minute = departure_minute
+
+            # next_trainsには停車中の全列車と、先発・次発に該当する列車を全て含める。
+            ranked_groups = [
+                group for group in (stopped_groups + future_groups)
+                if any(
+                    item.get("upcoming_rank", 0) > 0
+                    and item.get("upcoming_rank", 0) <= 2
+                    for item in group
+                )
+            ]
             # テンプレートへ渡す従来形式の next_trains も、選ばれた連結グループ全体で作る。
             # v14ではグループ化に伴い ranked_now の代入が抜け、駅時刻表表示時に NameError になっていた。
             ranked_now = [item for group in ranked_groups for item in group]
@@ -2163,8 +2204,23 @@ def train_detail(train_number, line_id):
     train_candidates = [item for item in line_data.get("trains", [])
                         if str(item.get("train_number", "")) == str(train_number)]
     requested_station = request.args.get("station", "").strip()
-    # 同じ列車番号が平日・土休日や別区間に複数登録されている場合、
-    # 駅時刻表から開いた駅を含むレコードを優先して選ぶ。
+
+    # 同じ列車番号の平日版・土休日版を取り違えないよう、
+    # URLで運転日が指定されていればそれを優先し、なければ現在の日付で選ぶ。
+    requested_day = request.args.get("operating_day", "").strip()
+    if requested_day not in {"平日", "土休日"}:
+        local_today = datetime.now(timezone(timedelta(hours=9))).date()
+        requested_day = "土休日" if local_today.weekday() >= 5 or jpholiday.is_holiday(local_today) else "平日"
+
+    day_candidates = [
+        item for item in train_candidates
+        if requested_day in item.get("operating_days", ["毎日"])
+        or "毎日" in item.get("operating_days", [])
+    ]
+    if day_candidates:
+        train_candidates = day_candidates
+
+    # 駅時刻表から開いた駅を含むレコードを優先する。
     train = next((item for item in train_candidates
                   if requested_station and requested_station in item.get("stops", {})),
                  train_candidates[0] if train_candidates else None)
@@ -2342,8 +2398,9 @@ def train_detail(train_number, line_id):
         try:
             hour, minute = (int(part) for part in value.split(":"))
             total_minutes = hour * 60 + minute
-            # 始発時刻より12時間以上前の時刻は、日付をまたいだ翌日分とみなす。
-            if origin_minutes is not None and total_minutes < origin_minutes - 12 * 60:
+            # 始発時刻より前の時刻は翌日分として扱う。
+            # 0時台は24時台、1時台は25時台となり、23時台の後ろに並ぶ。
+            if origin_minutes is not None and total_minutes < origin_minutes:
                 total_minutes += 24 * 60
             return total_minutes
         except (TypeError, ValueError):
