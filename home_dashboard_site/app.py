@@ -1807,13 +1807,19 @@ def timetable_page():
                 "" if source_station == "東武動物公園" and source_line_id.startswith("tobu_")
                 else arrival_dt.isoformat() if arrival_dt else ""
             )
+            actual_origin = full_service_origin(train)
+            is_origin_at_station = actual_origin == source_station
+            # 今回、東武動物公園までの時刻を補完した地下鉄直通列車は、
+            # 東武動物公園が始発駅ではないため、同駅で「始」を表示しない。
+            if source_station == "東武動物公園" and train_number_text in {"B1416S", "B1625T", "F1760T"}:
+                is_origin_at_station = False
             trains.append({
                 "time": departure or arrival, "time_minutes": display_dt.hour * 60 + display_dt.minute,
                 "train_number": train.get("train_number", ""),
                 "type": train.get("train_name") if train.get("type") == "特急" and train.get("train_name") else train.get("type", "普通"),
                 "cars": cars, "destination": destination,
                 "destination_display": destination, "destination_via": destination_via,
-                "origin": full_service_origin(train), "is_origin": full_service_origin(train) == source_station,
+                "origin": actual_origin, "is_origin": is_origin_at_station,
                 "note": "" if train.get("operating_dates") else train.get("note", ""),
                 "operating_days": train.get("operating_days", ["毎日"]),
                 "minutes_until": int((event_dt - now).total_seconds() // 60), "is_past": is_past, "is_stopped": is_stopped,
@@ -1933,10 +1939,21 @@ def timetable_page():
                 return (minutes, 0 if "けごん" in str(item.get("type", "")) else 1)
 
             combined.sort(key=station_display_sort_key)
-            # 連結列車は2本を1組として先発・次発を判定する。
+            # 連結列車は2本を1組として扱い、先発・次発の順位は発車時刻で判定する。
             rank_groups = {}
             for item in combined:
                 rank_groups.setdefault(item.get("rank_group", item["train_number"]), []).append(item)
+
+            def rank_departure_datetime(item):
+                """順位判定用の発車日時。到着時刻では順位を決めない。"""
+                value = item.get("departure_iso")
+                if value:
+                    try:
+                        return datetime.fromisoformat(value)
+                    except (TypeError, ValueError):
+                        pass
+                return None
+
             stopped_groups = [
                 group for group in rank_groups.values()
                 if any(item["is_stopped"] for item in group)
@@ -1944,39 +1961,49 @@ def timetable_page():
             future_groups = [
                 group for group in rank_groups.values()
                 if not any(item["is_stopped"] for item in group)
-                and any(not item["is_past"] and item["sort_dt"] > now for item in group)
+                and any(
+                    (departure_dt := rank_departure_datetime(item)) is not None
+                    and departure_dt > now
+                    for item in group
+                )
             ]
-            stopped_groups.sort(key=lambda group: min(item["sort_dt"] for item in group))
+            stopped_groups.sort(key=lambda group: min(
+                (rank_departure_datetime(item) or item["sort_dt"] for item in group),
+                default=now,
+            ))
             future_groups.sort(key=lambda group: min(
-                item["sort_dt"] for item in group
-                if not item["is_past"] and item["sort_dt"] > now
+                rank_departure_datetime(item)
+                for item in group
+                if rank_departure_datetime(item) is not None
+                and rank_departure_datetime(item) > now
             ))
 
-            # 停車中の列車は複数あっても全て「停車中」として同じ順位にする。
-            # 発車時刻が同じ列車も同じ順位にし、先発・次発の表示から漏れないようにする。
+            # 停車中の列車は複数あっても、すべて「停車中」として表示する。
             for group in stopped_groups:
                 for item in group:
                     item["upcoming_rank"] = 1
                     if item["is_stopped"]:
                         item["status_label"] = "停車中"
 
+            # 発車時刻が同じ列車には同じ順位を付与する。
+            # 到着時刻や駅への到着順は順位判定に使用しない。
             next_rank = 2 if stopped_groups else 1
             previous_departure_minute = None
             for group in future_groups:
-                eligible = [
-                    item for item in group
-                    if not item["is_past"] and item["sort_dt"] > now
+                eligible_departures = [
+                    rank_departure_datetime(item)
+                    for item in group
+                    if rank_departure_datetime(item) is not None
+                    and rank_departure_datetime(item) > now
                 ]
-                if not eligible:
+                if not eligible_departures:
                     continue
                 departure_minute = min(
-                    item["sort_dt"].replace(second=0, microsecond=0)
-                    for item in eligible
+                    value.replace(second=0, microsecond=0)
+                    for value in eligible_departures
                 )
                 if previous_departure_minute is not None and departure_minute != previous_departure_minute:
                     next_rank += 1
-                elif previous_departure_minute is None:
-                    pass
                 for item in group:
                     item["upcoming_rank"] = next_rank
                 previous_departure_minute = departure_minute
