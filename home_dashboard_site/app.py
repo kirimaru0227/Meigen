@@ -2400,26 +2400,9 @@ def train_detail(train_number, line_id):
                 if sequence:
                     segment_stop_sequences.append(sequence)
 
-        # 区間ごとの origin/destination ではなく、through_service_id 全体の
-        # 最初と最後の停車駅を始発駅・終着駅として扱う。
-        service_events = []
-        for station_name, station_times in combined_stops.items():
-            for time_key in ("arrival", "departure"):
-                value = station_times.get(time_key)
-                if not value:
-                    continue
-                try:
-                    hour, minute = (int(part) for part in value.split(":"))
-                    service_events.append((hour * 60 + minute, station_name))
-                except (TypeError, ValueError):
-                    continue
-        if service_events:
-            display_train["origin"] = min(service_events)[1]
-            # 半蔵門線直通は区間データの末端ではなく、JSONの行先欄を維持する。
-            if not str(through_service_id).startswith("tokyo-metro-hanzomon-"):
-                display_train["destination"] = max(service_events)[1]
-            else:
-                display_train["destination"] = train.get("destination", display_train.get("destination", ""))
+        # 始発駅・終着駅は、区間データの時刻を単純な数値比較で決めない。
+        # 23時台から0時台へ日付をまたぐ列車では、00:xxの方が小さくなるため、
+        # min()/max() で判定すると始発駅を誤る。元データの始発・終着駅を維持する。
 
     # 路線をまたいで結合した場合も、始発駅を基準に実際の時系列で停車駅を並べる。
     # 23時台→0時台のように日付をまたぐ列車は、0時台の時刻を翌日分として扱う。
@@ -2589,6 +2572,29 @@ def train_detail(train_number, line_id):
             and str(train.get("destination", "")).strip() == "赤城"
             and "赤城" not in combined_stops):
         ordered_stops.append(("赤城", {"arrival": None, "departure": None}))
+
+    # 停車駅の並び順に沿って、到着・発車時刻の日付を補正する。
+    # 前の時刻より小さくなった時点で翌日へ進めるため、
+    # 23:59→00:00 は 23:59→24:00、00:59→01:00 は 24:59→25:00 となる。
+    previous_service_minute = None
+    day_offset = 0
+    for _, station_times in ordered_stops:
+        for time_key in ("arrival", "departure"):
+            raw_time = station_times.get(time_key)
+            if not raw_time:
+                continue
+            try:
+                raw_hour, raw_minute = (int(part) for part in str(raw_time).split(":"))
+                service_minute = raw_hour * 60 + raw_minute + day_offset
+                while (previous_service_minute is not None
+                       and service_minute < previous_service_minute):
+                    day_offset += 24 * 60
+                    service_minute += 24 * 60
+                display_hour, display_minute = divmod(service_minute, 60)
+                station_times[time_key] = f"{display_hour:02d}:{display_minute:02d}"
+                previous_service_minute = service_minute
+            except (TypeError, ValueError):
+                continue
 
     # 直通列車では、駅ごとに公開されている路線の時刻表へリンクする。
     stop_line_candidates = [line_id]
