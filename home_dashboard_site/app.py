@@ -1918,8 +1918,13 @@ if line_id not in {"tobu_kinugawa", "hanzomon"}
             # 東武動物公園駅の駅時刻表では、到着時刻を表示しない。
 
             # 両数表示の最終調整
-            # 数字部分がない場合は、アルファベットも含めて非表示にする。
+            # タプルやリストで取得された場合は、中身を取り出す。
+            if isinstance(cars, (tuple, list)):
+                cars = cars[0] if cars else ""
+
             cars_text = str(cars or "").strip()
+
+            # 数字部分だけを取り出す。
             cars_digits = "".join(ch for ch in cars_text if ch.isdigit())
 
             if not cars_digits:
@@ -1930,9 +1935,8 @@ if line_id not in {"tobu_kinugawa", "hanzomon"}
                 "ueno_tokyo",
                 "shonan_shinjuku",
             }:
-                # 両毛線・宇都宮線・上野東京ライン・湘南新宿ラインは
-                # アルファベットを付けず、数字部分だけを表示する。
-                cars = f"{cars_digits}両",
+                # 対象路線ではアルファベットなどを付けず、数字だけ表示する。
+                cars = f"{cars_digits}両"
 
             # 列車の運行判定・並び順には元の到着時刻を残し、表示用データだけ空欄にする。
             display_arrival_iso = (
