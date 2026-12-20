@@ -1775,7 +1775,9 @@ def timetable_page():
                     _a, _b = sorted((_station_order.index("館林"), _station_order.index("太田")))
                     is_isesaki_tatebayashi_ota_section = _a <= _station_order.index(source_station) <= _b
             hide_via = (source_line_id == "utsunomiya" and direction == "下り") or (source_line_id in {"ueno_tokyo", "shonan_shinjuku"} and display_direction_for_label == "北行") or source_line_id == "tobu_sano" or is_isesaki_tatebayashi_ota_section
-            if source_line_id.startswith("tobu_") and str(train.get("type", "")).strip() == "THライナー":
+            if (source_line_id.startswith("tobu_")
+                    and str(train.get("type", "")).strip() == "THライナー"
+                    and destination != "久喜"):
                 destination_via = "日比谷線直通"
             elif source_line_id.startswith("tobu_") and destination in {"中目黒", "南千住", "六本木"}:
                 destination_via = "日比谷線直通"
@@ -1792,12 +1794,9 @@ def timetable_page():
             cars = stop.get("cars", train.get("cars", ""))
             # 東武の地下鉄直通列車は、路線と列車番号末尾のアルファベットで両数を判定する。
             # 半蔵門線直通：T・S・K は10両、日比谷線直通：T・S は7両。
-            if source_line_id.startswith("tobu_") and str(train.get("type", "")).strip() == "THライナー":
-                cars = f"{train_number_text[-1:]}7両" if train_number_text else "7両"
-            elif source_line_id.startswith("tobu_") and destination_via == "半蔵門線直通" and train_number_text[-1:] in {"T", "S", "K"}:
-                cars = f"{train_number_text[-1]}10両"
-            elif source_line_id.startswith("tobu_") and destination_via == "日比谷線直通" and train_number_text[-1:] in {"T", "S"}:
-                cars = f"{train_number_text[-1]}7両"
+            if re.search(r"[A-Za-z]$", train_number_text):
+                suffix_cars = cars or (7 if str(train.get("type", "")).strip() == "THライナー" else 10)
+                cars = f"{train_number_text[-1].upper()}{suffix_cars}両"
             elif train_number_text in {"2521Y", "1529E", "2523Y", "532M", "2551Y", "4533Y", "1641E", "2559Y", "1653E", "524M"} and source_line_id == "utsunomiya":
                 station_order = list(source_stations.keys())
                 koganei_index = station_order.index("小金井") if "小金井" in station_order else -1
@@ -2244,6 +2243,56 @@ def timetable_page():
         operating_day_label="土休日" if now.weekday() >= 5 or jpholiday.is_holiday(now.date()) else "平日",
     )
 
+# 地下鉄駅ページ（列車時刻表の駅名リンクからのみアクセス）
+HIBIYA_STATIONS = [
+    "中目黒", "恵比寿", "広尾", "六本木", "神谷町", "虎ノ門ヒルズ",
+    "霞ケ関", "日比谷", "銀座", "東銀座", "築地", "八丁堀", "茅場町",
+    "人形町", "小伝馬町", "秋葉原", "仲御徒町", "上野", "入谷", "三ノ輪",
+    "南千住", "北千住",
+]
+HANZOMON_STATIONS = [
+    "渋谷", "表参道", "青山一丁目", "永田町", "半蔵門", "九段下",
+    "神保町", "大手町", "三越前", "水天宮前", "清澄白河", "住吉",
+    "錦糸町", "押上",
+]
+
+@app.route("/metro/<line_id>/<station>", methods=["GET"])
+def metro_station_page(line_id, station):
+    routes = {
+        "hibiya": ("日比谷線", HIBIYA_STATIONS),
+        "hanzomon": ("半蔵門線", HANZOMON_STATIONS),
+    }
+    if line_id not in routes or station not in routes[line_id][1]:
+        abort(404)
+    line_name = routes[line_id][0]
+    data = load_timetable_data()
+    entries = []
+    seen = set()
+    for source_line in data.get("lines", []):
+        source_id = source_line.get("id")
+        for item in source_line.get("trains", []):
+            times = item.get("stops", {}).get(station)
+            if not times:
+                continue
+            key = (source_id, item.get("train_number"), tuple(item.get("operating_days", [])),
+                   item.get("operating_dates", []), item.get("direction"))
+            if key in seen:
+                continue
+            seen.add(key)
+            entries.append({
+                "train_number": item.get("train_number", ""),
+                "type": item.get("type", ""),
+                "destination": item.get("destination", ""),
+                "arrival": times.get("arrival"),
+                "departure": times.get("departure"),
+                "direction": item.get("direction", ""),
+                "operating_days": item.get("operating_days", ["毎日"]),
+                "source_line": source_id,
+            })
+    entries.sort(key=lambda x: (x["departure"] or x["arrival"] or "99:99", x["train_number"]))
+    return render_template("metro_station.html", line_name=line_name, line_id=line_id,
+                           station=station, entries=entries)
+
 @app.route("/train/<train_number>", defaults={"line_id": "ryomo"}, methods=["GET"])
 @app.route("/train/<line_id>/<train_number>", methods=["GET"])
 def train_detail(train_number, line_id):
@@ -2278,9 +2327,6 @@ def train_detail(train_number, line_id):
         abort(404)
 
     display_train = dict(train)
-    if str(train.get("type", "")).strip() == "THライナー":
-        # THライナーは列車時刻表でも列車番号末尾を含めて両数を表示する。
-        display_train["cars"] = f"{str(train.get('train_number', ''))[-1:]}7両"
     combined_stops = {name: dict(times) for name, times in train.get("stops", {}).items()}
     # 路線境界駅に時刻が登録されていない列車もあるため、
     # 時刻順だけでなく各区間の停車駅登録順も保持して結合する。
@@ -2301,6 +2347,10 @@ def train_detail(train_number, line_id):
         display_train["cars"] = "5両(小金井から15両)"
     elif train_number_text in {"1589E", "1657E"}:
         display_train["cars"] = "15両(平塚から10両)"
+    # 列車番号末尾がアルファベットの列車は、末尾記号と両数を併記する。
+    elif re.search(r"[A-Za-z]$", train_number_text):
+        suffix_cars = train.get("cars") or (7 if str(train.get("type", "")).strip() == "THライナー" else 10)
+        display_train["cars"] = f"{train_number_text[-1].upper()}{suffix_cars}両"
 
     # 宇都宮線から上野東京ライン・湘南新宿ラインへ直通する列車。
     route_segments = {
@@ -2505,13 +2555,14 @@ def train_detail(train_number, line_id):
         # 北千住は通過駅なので、時刻が登録されていない状態のまま経路上に残す。
         if train.get("direction") == "下り":
             th_route_order = [
-                "霞ケ関", "上野", "北千住", "新越谷", "せんげん台",
-                "春日部", "東武動物公園", "久喜",
+                "霞ケ関", "銀座", "茅場町", "秋葉原", "上野",
+                "新越谷", "せんげん台", "春日部", "東武動物公園", "久喜",
             ]
         else:
             th_route_order = [
                 "久喜", "東武動物公園", "春日部", "せんげん台",
-                "新越谷", "北千住", "上野", "恵比寿",
+                "新越谷", "上野", "秋葉原", "茅場町", "銀座",
+                "霞ケ関", "虎ノ門ヒルズ", "神谷町", "六本木", "広尾", "恵比寿",
             ]
         for station_name in th_route_order:
             combined_stops.setdefault(station_name, {"arrival": None, "departure": None})
@@ -2731,6 +2782,11 @@ def train_detail(train_number, line_id):
         if name in {"桐生", "岩宿", "国定", "伊勢崎", "駒形", "前橋大島", "前橋", "新前橋", "井野", "高崎問屋町", "高崎",
                     "黒磯", "那須塩原", "西那須野", "野崎", "矢板", "片岡", "蒲須坂", "氏家", "宝積寺", "岡本"}:
             stop_line_id = None
+        # 日比谷線・半蔵門線の駅は、列車時刻表から専用駅ページへリンクする。
+        if name in HIBIYA_STATIONS:
+            stop_line_id = "metro_hibiya"
+        elif name in HANZOMON_STATIONS:
+            stop_line_id = "metro_hanzomon"
         stops.append({
             "station": name,
             "arrival": times.get("arrival"),
