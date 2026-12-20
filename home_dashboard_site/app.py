@@ -2274,8 +2274,12 @@ def metro_station_page(line_id, station):
             times = item.get("stops", {}).get(station)
             if not times:
                 continue
-            key = (source_id, item.get("train_number"), tuple(item.get("operating_days", [])),
-                   item.get("operating_dates", []), item.get("direction"))
+            # operating_dates はリスト形式の場合があるため、集合のキーに使える文字列へ変換する。
+            import json
+            key = (source_id, item.get("train_number"),
+                   json.dumps(item.get("operating_days", []), ensure_ascii=False, sort_keys=True),
+                   json.dumps(item.get("operating_dates", []), ensure_ascii=False, sort_keys=True),
+                   item.get("direction"))
             if key in seen:
                 continue
             seen.add(key)
