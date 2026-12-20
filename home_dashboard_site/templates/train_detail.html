@@ -41,7 +41,7 @@
         <span class="td-stop-dot" aria-hidden="true"></span>
         <div class="td-stop-name">
           {% if stop.line_id %}
-            <a href="{{ url_for('timetable_page', line=stop.line_id, station=stop.station) }}" aria-label="{{ stop.station }}駅の時刻表を見る">
+            <a href="{% if stop.line_id == 'metro_hibiya' %}{{ url_for('metro_station_page', line_id='hibiya', station=stop.station) }}{% elif stop.line_id == 'metro_hanzomon' %}{{ url_for('metro_station_page', line_id='hanzomon', station=stop.station) }}{% else %}{{ url_for('timetable_page', line=stop.line_id, station=stop.station) }}{% endif %}" aria-label="{{ stop.station }}駅の時刻表を見る">
               {% if stop.station == 'あしかがフラワーパーク' %}
                 <span class="td-flower-park-name">あしかが<br>フラワーパーク</span>
               {% elif stop.station == 'とうきょうスカイツリー' %}
