@@ -1846,10 +1846,14 @@ def timetable_page():
             cars = stop.get("cars", train.get("cars", ""))
             # 東武の地下鉄直通列車は、路線と列車番号末尾のアルファベットで両数を判定する。
             # 半蔵門線直通：T・S・K は10両、日比谷線直通：T・S は7両。
-            if train_number_text and train_number_text[-1:].isalpha():
-                # 始発駅に応じて両数を統一する。東武日光線・宇都宮線・鬼怒川線では
-                # 列車番号末尾のアルファベットを両数の前に付けない。
-                service_origin = str(get_train_service_origin(train) or train.get("origin", "")).strip()
+            suffix = train_number_text[-1] if train_number_text and train_number_text[-1].isalpha() else ""
+
+            if suffix:
+                # 始発駅に応じて両数を統一する
+                service_origin = str(
+                    get_train_service_origin(train) or train.get("origin", "")
+                ).strip()
+
                 if service_origin in {"渋谷", "清澄白河", "押上"}:
                     cars_text = "10"
                 elif service_origin in {"中目黒", "霞ケ関", "南千住"}:
@@ -1861,13 +1865,29 @@ def timetable_page():
                             cars_text = "7"
                         elif destination_via == "半蔵門線直通" or destination in {"中央林間", "長津田", "鷺沼"}:
                             cars_text = "10"
+
                 if source_line_id in {"tobu_nikko", "tobu_utsunomiya", "tobu_kinugawa"}:
-                    cars = f"{cars_text}両" if cars_text else ""
+                    # 東武日光線の指定駅と南栗橋上りだけアルファベットを表示
+                    show_suffix = (
+                        source_line_id == "tobu_nikko"
+                        and (
+                            source_station in {"東武動物公園", "幸手", "杉戸高野台"}
+                            or (source_station == "南栗橋" and direction == "上り")
+                        )
+                    )
+
+                    if show_suffix:
+                        cars = f"{suffix}{cars_text}両" if cars_text else suffix
+                    else:
+                        cars = f"{cars_text}両" if cars_text else ""
                 else:
-                    cars = f"{train_number_text[-1]}{cars_text}両" if cars_text else train_number_text[-1]
+                    cars = f"{suffix}{cars_text}両" if cars_text else suffix
+
             elif source_line_id.startswith("tobu_") and destination_via == "半蔵門線直通" and train_number_text[-1:] in {"T", "S", "K"}:
                 cars = f"{train_number_text[-1]}10両"
+
             elif source_line_id.startswith("tobu_") and destination_via == "日比谷線直通" and train_number_text[-1:] in {"T", "S"}:
+                cars = f"{train_number_text[-1]}7両"
                 cars = f"{train_number_text[-1]}7両"
             elif train_number_text in {"2521Y", "1529E", "2523Y", "532M", "2551Y", "4533Y", "1641E", "2559Y", "1653E", "524M"} and source_line_id == "utsunomiya":
                 station_order = list(source_stations.keys())
@@ -2367,10 +2387,22 @@ def train_detail(train_number, line_id):
                     base_cars = "7"
                 elif destination in {"中央林間", "長津田", "鷺沼"}:
                     base_cars = "10"
-        if line_id in {"tobu_nikko", "tobu_utsunomiya", "tobu_kinugawa"}:
-            display_train["cars"] = f"{base_cars}両" if base_cars else ""
-        else:
+    if line_id in {"tobu_nikko", "tobu_utsunomiya", "tobu_kinugawa"}:
+        # 東武日光線の指定駅ではアルファベットを表示する
+        show_suffix = (
+            line_id == "tobu_nikko"
+            and (
+                requested_station in {"東武動物公園", "幸手", "杉戸高野台"}
+                or requested_station == "南栗橋"
+            )
+        )
+
+        if show_suffix:
             display_train["cars"] = f"{suffix}{base_cars}両" if base_cars else suffix
+        else:
+            display_train["cars"] = f"{base_cars}両" if base_cars else ""
+    else:
+        display_train["cars"] = f"{suffix}{base_cars}両" if base_cars else suffix
     combined_stops = {name: dict(times) for name, times in train.get("stops", {}).items()}
     # 路線境界駅に時刻が登録されていない列車もあるため、
     # 時刻順だけでなく各区間の停車駅登録順も保持して結合する。
