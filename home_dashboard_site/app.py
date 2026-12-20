@@ -2370,25 +2370,34 @@ def train_detail(train_number, line_id):
 
     display_train = dict(train)
 
-    if str(train.get("train_number", "")) and str(train.get("train_number", ""))[-1:].isalpha():
-        # 始発駅に応じて両数を統一し、東武日光線・宇都宮線・鬼怒川線では
-        # 列車番号末尾のアルファベットを表示しない。
-        suffix = str(train.get("train_number", ""))[-1:]
-        service_origin = str(get_train_service_origin(train) or train.get("origin", "")).strip()
+    train_number_text = str(train.get("train_number", ""))
+    suffix = train_number_text[-1] if train_number_text and train_number_text[-1].isalpha() else ""
+
+    # 両数を初期化
+    base_cars = str(train.get("cars", "")).replace("両", "")
+
+    if suffix:
+        # 始発駅に応じて両数を統一
+        service_origin = str(
+            get_train_service_origin(train) or train.get("origin", "")
+        ).strip()
+
         if service_origin in {"渋谷", "清澄白河", "押上"}:
             base_cars = "10"
         elif service_origin in {"中目黒", "霞ケ関", "南千住"}:
             base_cars = "7"
-        else:
-            base_cars = str(train.get("cars", "")).replace("両", "")
-            if not base_cars:
-                destination = str(train.get("destination", "")).strip()
-                if str(train.get("type", "")).strip() == "THライナー" or destination in {"中目黒", "南千住", "六本木"}:
-                    base_cars = "7"
-                elif destination in {"中央林間", "長津田", "鷺沼"}:
-                    base_cars = "10"
+        elif not base_cars:
+            destination = str(train.get("destination", "")).strip()
+
+            if str(train.get("type", "")).strip() == "THライナー" or destination in {"中目黒", "南千住", "六本木"}:
+                base_cars = "7"
+            elif destination in {"中央林間", "長津田", "鷺沼"}:
+                base_cars = "10"
+
+    # 東武各線の両数表示
     if line_id in {"tobu_nikko", "tobu_utsunomiya", "tobu_kinugawa"}:
-        # 東武日光線の指定駅ではアルファベットを表示する
+
+        # 東武日光線の指定駅だけアルファベットを表示
         show_suffix = (
             line_id == "tobu_nikko"
             and (
@@ -2397,12 +2406,13 @@ def train_detail(train_number, line_id):
             )
         )
 
-        if show_suffix:
+        if show_suffix and suffix:
             display_train["cars"] = f"{suffix}{base_cars}両" if base_cars else suffix
         else:
             display_train["cars"] = f"{base_cars}両" if base_cars else ""
+
     else:
-        display_train["cars"] = f"{suffix}{base_cars}両" if base_cars else suffix
+        display_train["cars"] = f"{suffix}{base_cars}両" if suffix and base_cars else f"{base_cars}両" if base_cars else suffix
     combined_stops = {name: dict(times) for name, times in train.get("stops", {}).items()}
     # 路線境界駅に時刻が登録されていない列車もあるため、
     # 時刻順だけでなく各区間の停車駅登録順も保持して結合する。
