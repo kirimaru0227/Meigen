@@ -1605,8 +1605,12 @@ def timetable_page():
     def full_service_destination(train):
         """直通列車は全区間の終着駅、それ以外はJSONのdestinationをそのまま返す。"""
         service_id = train.get("through_service_id")
-        # 半蔵門線直通は、データに登録された行先（中央林間・長津田など）を優先する。
-        if (not service_id or str(service_id).startswith("tokyo-metro-hanzomon-")):
+        # 半蔵門線・日比谷線直通は、各区間データに登録された全区間の行先を優先する。
+        # 日比谷線は運転日別の service_id が区間間で一致しない場合があるため、
+        # 区間内の時刻だけから終着駅を推定せず、明示された destination を維持する。
+        if (not service_id
+                or str(service_id).startswith("tokyo-metro-hanzomon-")
+                or str(service_id).startswith("tokyo-metro-hibiya-")):
             return train.get("destination", "")
         if service_id not in full_service_destination_cache:
             candidates = full_service_events(service_id)
@@ -1809,15 +1813,24 @@ def timetable_page():
             # 東武の地下鉄直通列車は、路線と列車番号末尾のアルファベットで両数を判定する。
             # 半蔵門線直通：T・S・K は10両、日比谷線直通：T・S は7両。
             if train_number_text and train_number_text[-1:].isalpha():
-                # 列車番号末尾のアルファベットを、両数表示の先頭にも付ける。
-                # 地下鉄直通列車以外のアルファベット付き列車も対象。
-                cars_text = str(cars or "").replace("両", "")
-                if not cars_text:
-                    if str(train.get("type", "")).strip() == "THライナー" or destination in {"中目黒", "南千住", "六本木"}:
-                        cars_text = "7"
-                    elif destination_via == "半蔵門線直通" or destination in {"中央林間", "長津田", "鷺沼"}:
-                        cars_text = "10"
-                cars = f"{train_number_text[-1]}{cars_text}両" if cars_text else train_number_text[-1]
+                # 始発駅に応じて両数を統一する。東武日光線・宇都宮線・鬼怒川線では
+                # 列車番号末尾のアルファベットを両数の前に付けない。
+                service_origin = str(full_service_origin(train) or train.get("origin", "")).strip()
+                if service_origin in {"渋谷", "清澄白河", "押上"}:
+                    cars_text = "10"
+                elif service_origin in {"中目黒", "霞ケ関", "南千住"}:
+                    cars_text = "7"
+                else:
+                    cars_text = str(cars or "").replace("両", "")
+                    if not cars_text:
+                        if str(train.get("type", "")).strip() == "THライナー" or destination in {"中目黒", "南千住", "六本木"}:
+                            cars_text = "7"
+                        elif destination_via == "半蔵門線直通" or destination in {"中央林間", "長津田", "鷺沼"}:
+                            cars_text = "10"
+                if source_line_id in {"tobu_nikko", "tobu_utsunomiya", "tobu_kinugawa"}:
+                    cars = f"{cars_text}両" if cars_text else ""
+                else:
+                    cars = f"{train_number_text[-1]}{cars_text}両" if cars_text else train_number_text[-1]
             elif source_line_id.startswith("tobu_") and destination_via == "半蔵門線直通" and train_number_text[-1:] in {"T", "S", "K"}:
                 cars = f"{train_number_text[-1]}10両"
             elif source_line_id.startswith("tobu_") and destination_via == "日比谷線直通" and train_number_text[-1:] in {"T", "S"}:
@@ -2303,16 +2316,26 @@ def train_detail(train_number, line_id):
 
     display_train = dict(train)
     if str(train.get("train_number", "")) and str(train.get("train_number", ""))[-1:].isalpha():
-        # 列車番号末尾にアルファベットがある列車は、列車時刻表でも両数表示に付記する。
+        # 始発駅に応じて両数を統一し、東武日光線・宇都宮線・鬼怒川線では
+        # 列車番号末尾のアルファベットを表示しない。
         suffix = str(train.get("train_number", ""))[-1:]
-        base_cars = str(train.get("cars", "")).replace("両", "")
-        if not base_cars:
-            destination = str(train.get("destination", "")).strip()
-            if str(train.get("type", "")).strip() == "THライナー" or destination in {"中目黒", "南千住", "六本木"}:
-                base_cars = "7"
-            elif destination in {"中央林間", "長津田", "鷺沼"}:
-                base_cars = "10"
-        display_train["cars"] = f"{suffix}{base_cars}両" if base_cars else suffix
+        service_origin = str(full_service_origin(train) or train.get("origin", "")).strip()
+        if service_origin in {"渋谷", "清澄白河", "押上"}:
+            base_cars = "10"
+        elif service_origin in {"中目黒", "霞ケ関", "南千住"}:
+            base_cars = "7"
+        else:
+            base_cars = str(train.get("cars", "")).replace("両", "")
+            if not base_cars:
+                destination = str(train.get("destination", "")).strip()
+                if str(train.get("type", "")).strip() == "THライナー" or destination in {"中目黒", "南千住", "六本木"}:
+                    base_cars = "7"
+                elif destination in {"中央林間", "長津田", "鷺沼"}:
+                    base_cars = "10"
+        if line_id in {"tobu_nikko", "tobu_utsunomiya", "tobu_kinugawa"}:
+            display_train["cars"] = f"{base_cars}両" if base_cars else ""
+        else:
+            display_train["cars"] = f"{suffix}{base_cars}両" if base_cars else suffix
     combined_stops = {name: dict(times) for name, times in train.get("stops", {}).items()}
     # 路線境界駅に時刻が登録されていない列車もあるため、
     # 時刻順だけでなく各区間の停車駅登録順も保持して結合する。
@@ -2445,6 +2468,59 @@ def train_detail(train_number, line_id):
                 sequence = list(matching_train.get("stops", {}).keys())
                 if sequence:
                     segment_stop_sequences.append(sequence)
+
+        # 日比谷線直通は、東武日光線側とスカイツリーライン側で
+        # 運転日別 through_service_id が異なるデータがある。
+        # 東武動物公園の発着時刻が一致する同一列車を手掛かりに区間を接続する。
+        if str(through_service_id).startswith("tokyo-metro-hibiya-") and len(segment_stop_sequences) == 1:
+            source_stops = train.get("stops", {})
+            matched_segment = None
+            for candidate_line in all_data:
+                if candidate_line.get("id") != "tobu_skytree":
+                    continue
+                for candidate_train in candidate_line.get("trains", []):
+                    if (str(candidate_train.get("train_number", "")) != train_number_text
+                            or candidate_train.get("origin") != train.get("origin")
+                            or candidate_train.get("destination") != train.get("destination")):
+                        continue
+                    candidate_stops = candidate_train.get("stops", {})
+                    for station_name in set(source_stops).intersection(candidate_stops):
+                        source_time = source_stops[station_name]
+                        candidate_time = candidate_stops[station_name]
+                        if any(source_time.get(key) and source_time.get(key) == candidate_time.get(key)
+                               for key in ("arrival", "departure")):
+                            matched_segment = candidate_train
+                            break
+                    if matched_segment:
+                        break
+                if matched_segment:
+                    break
+            if matched_segment:
+                matched_service_id = matched_segment.get("through_service_id")
+                for candidate_line in all_data:
+                    for candidate_train in candidate_line.get("trains", []):
+                        is_matched_skytree = candidate_train is matched_segment
+                        is_matching_hibiya_segment = (
+                            candidate_line.get("id") == "hibiya"
+                            and str(candidate_train.get("train_number", "")) == train_number_text
+                            and candidate_train.get("origin") == train.get("origin")
+                            and candidate_train.get("destination") == train.get("destination")
+                            and any(
+                                any(
+                                    candidate_train.get("stops", {}).get(station_name, {}).get(key)
+                                    and candidate_train.get("stops", {}).get(station_name, {}).get(key)
+                                    == matched_segment.get("stops", {}).get(station_name, {}).get(key)
+                                    for key in ("arrival", "departure")
+                                )
+                                for station_name in set(candidate_train.get("stops", {})).intersection(matched_segment.get("stops", {}))
+                            )
+                        )
+                        if is_matched_skytree or is_matching_hibiya_segment:
+                            candidate_stops = candidate_train.get("stops", {})
+                            merge_stop_times(candidate_stops)
+                            sequence = list(candidate_stops.keys())
+                            if sequence:
+                                segment_stop_sequences.append(sequence)
 
         # 始発駅・終着駅は、区間データの時刻を単純な数値比較で決めない。
         # 23時台から0時台へ日付をまたぐ列車では、00:xxの方が小さくなるため、
@@ -2583,9 +2659,9 @@ def train_detail(train_number, line_id):
             anchor = next((i + 1 for i, (name, _) in enumerate(base_stops) if name == "曳舟"), len(base_stops))
             ordered_stops = base_stops[:anchor] + hanzomon_stops + base_stops[anchor:]
         # origin / destination はデータに登録された値を維持する。
-    elif is_hibiya_through and str(train.get("direction", "")) == "下り":
-        # 日比谷線下りは中目黒から北千住へ進み、東武スカイツリーライン・
-        # 東武日光線方面へ続く順番で表示する。欠けた駅名も順路上に補う。
+    elif is_hibiya_through:
+        # 日比谷線直通は、始発・終着駅に合わせて東武線区間と日比谷線区間を
+        # 正しい向きで連結する。特に南栗橋発・中目黒行は北千住から中目黒へ進む。
         hibiya_route = [
             "中目黒", "恵比寿", "広尾", "六本木", "神谷町", "虎ノ門ヒルズ",
             "霞ケ関", "日比谷", "銀座", "東銀座", "築地", "八丁堀",
@@ -2600,7 +2676,14 @@ def train_detail(train_number, line_id):
             (name, combined_stops.get(name, {"arrival": None, "departure": None}))
             for name in hibiya_route
         ]
-        ordered_stops = hibiya_stops + base_stops
+        origin_name = str(train.get("origin", "")).strip()
+        destination_name = str(train.get("destination", "")).strip()
+        if origin_name in {"中目黒", "霞ケ関", "南千住"}:
+            # 日比谷線始発で東武線方面へ向かう列車。
+            ordered_stops = hibiya_stops + base_stops
+        else:
+            # 東武線始発で日比谷線終着へ向かう列車。北千住を重複させない。
+            ordered_stops = base_stops + list(reversed(hibiya_stops[:-1]))
     elif line_id in TOBU_THROUGH_SEGMENT_LINES and len(segment_stop_sequences) > 1:
         ordered_stops = [(name, combined_stops[name]) for name in ordered_station_names if name in combined_stops]
         ordered_stops.extend(sorted(
