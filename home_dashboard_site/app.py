@@ -1841,7 +1841,8 @@ if line_id not in {"tobu_kinugawa", "hanzomon"}
             hide_via = (source_line_id == "utsunomiya" and direction == "下り") or (source_line_id in {"ueno_tokyo", "shonan_shinjuku"} and display_direction_for_label == "北行") or source_line_id == "tobu_sano" or is_isesaki_tatebayashi_ota_section
             if (source_line_id.startswith("tobu_")
                     and str(train.get("type", "")).strip() == "THライナー"
-                    and destination != "久喜"):
+                    and destination != "久喜"
+                    and line_id != "hibiya"):
                 destination_via = "日比谷線直通"
             elif source_line_id.startswith("tobu_") and destination in {"中目黒", "南千住", "六本木"}:
                 destination_via = "日比谷線直通"
