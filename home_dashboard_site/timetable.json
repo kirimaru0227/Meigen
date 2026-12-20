@@ -230955,7 +230955,7 @@
         {
           "train_number": "A4643T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "上り",
           "origin": "久喜",
           "destination": "恵比寿",
@@ -230966,60 +230966,56 @@
               "departure": "06:12"
             },
             "東武動物公園": {
-              "arrival": "06:19",
+              "arrival": "06:18",
               "departure": "06:19"
             },
             "春日部": {
-              "arrival": "06:26",
-              "departure": null
+              "arrival": "06:25",
+              "departure": "06:26"
             },
             "せんげん台": {
-              "arrival": "06:32",
-              "departure": null
+              "arrival": "06:31",
+              "departure": "06:32"
             },
             "新越谷": {
-              "arrival": "06:39",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "06:38",
+              "departure": "06:39"
             },
             "上野": {
-              "arrival": "07:08",
-              "departure": null
+              "arrival": "07:07",
+              "departure": "07:08"
             },
             "秋葉原": {
-              "arrival": "07:13",
-              "departure": null
+              "arrival": "07:11",
+              "departure": "07:13"
             },
             "茅場町": {
-              "arrival": "07:19",
-              "departure": null
+              "arrival": "07:18",
+              "departure": "07:19"
             },
             "銀座": {
-              "arrival": "07:28",
-              "departure": null
+              "arrival": "07:27",
+              "departure": "07:28"
             },
             "霞ケ関": {
-              "arrival": "07:32",
-              "departure": null
+              "arrival": "07:31",
+              "departure": "07:32"
             },
             "虎ノ門ヒルズ": {
-              "arrival": "07:34",
-              "departure": null
+              "arrival": "07:33",
+              "departure": "07:34"
             },
             "神谷町": {
               "arrival": "07:35",
-              "departure": null
+              "departure": "07:35"
             },
             "六本木": {
-              "arrival": "07:39",
-              "departure": null
+              "arrival": "07:38",
+              "departure": "07:39"
             },
             "広尾": {
-              "arrival": "07:42",
-              "departure": null
+              "arrival": "07:41",
+              "departure": "07:42"
             },
             "恵比寿": {
               "arrival": "07:44",
@@ -231039,7 +231035,7 @@
         {
           "train_number": "A4845T",
           "type": "THライナー",
-          "cars": "",
+          "cars": 7,
           "direction": "上り",
           "origin": "久喜",
           "destination": "恵比寿",
@@ -231052,86 +231048,54 @@
             "東武動物公園": {
               "arrival": "08:20",
               "departure": "08:21"
-            }
-          },
-          "operating_days": [
-            "平日"
-          ],
-          "operating_dates": [],
-          "excluded_dates": [],
-          "train_name": "",
-          "odpt_train_ids": [
-            "odpt.Train:Tobu.Isesaki.A4845T"
-          ]
-        },
-        {
-          "train_number": "A4845T",
-          "type": "THライナー",
-          "cars": "7",
-          "direction": "上り",
-          "origin": "久喜",
-          "destination": "恵比寿",
-          "note": "",
-          "stops": {
-            "久喜": {
-              "arrival": null,
-              "departure": "08:14"
-            },
-            "東武動物公園": {
-              "arrival": "08:21",
-              "departure": "08:20"
             },
             "春日部": {
-              "arrival": "08:27",
-              "departure": null
+              "arrival": "08:26",
+              "departure": "08:27"
             },
             "せんげん台": {
-              "arrival": "08:33",
-              "departure": null
+              "arrival": "08:32",
+              "departure": "08:33"
             },
             "新越谷": {
-              "arrival": "08:41",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "08:39",
+              "departure": "08:41"
             },
             "上野": {
-              "arrival": "09:10",
-              "departure": null
+              "arrival": "09:08",
+              "departure": "09:10"
             },
             "秋葉原": {
-              "arrival": "09:14",
-              "departure": null
+              "arrival": "09:13",
+              "departure": "09:14"
             },
             "茅場町": {
-              "arrival": "09:21",
-              "departure": null
+              "arrival": "09:19",
+              "departure": "09:21"
             },
             "銀座": {
-              "arrival": "09:29",
-              "departure": null
+              "arrival": "09:28",
+              "departure": "09:29"
             },
             "霞ケ関": {
-              "arrival": "09:33",
-              "departure": null
+              "arrival": "09:32",
+              "departure": "09:33"
             },
             "虎ノ門ヒルズ": {
               "arrival": "09:35",
-              "departure": null
+              "departure": "09:35"
             },
             "神谷町": {
-              "arrival": "09:37",
-              "departure": null
+              "arrival": "09:36",
+              "departure": "09:37"
             },
             "六本木": {
-              "arrival": "09:40",
-              "departure": null
+              "arrival": "09:39",
+              "departure": "09:40"
             },
             "広尾": {
               "arrival": "09:43",
-              "departure": null
+              "departure": "09:43"
             },
             "恵比寿": {
               "arrival": "09:46",
@@ -231143,7 +231107,7 @@
           ],
           "operating_dates": [],
           "excluded_dates": [],
-          "train_name": "THライナー2号",
+          "train_name": "THライナー4号",
           "odpt_train_ids": [
             "odpt.Train:Tobu.Isesaki.A4845T"
           ]
@@ -231151,7 +231115,7 @@
         {
           "train_number": "B4041T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -231162,39 +231126,35 @@
               "departure": "20:02"
             },
             "銀座": {
-              "arrival": "20:06",
-              "departure": null
+              "arrival": "20:05",
+              "departure": "20:06"
             },
             "茅場町": {
-              "arrival": "20:14",
-              "departure": null
+              "arrival": "20:13",
+              "departure": "20:14"
             },
             "秋葉原": {
-              "arrival": "20:21",
-              "departure": null
+              "arrival": "20:20",
+              "departure": "20:21"
             },
             "上野": {
-              "arrival": "20:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "20:24",
+              "departure": "20:25"
             },
             "新越谷": {
-              "arrival": "20:54",
-              "departure": null
+              "arrival": "20:53",
+              "departure": "20:54"
             },
             "せんげん台": {
               "arrival": "21:00",
-              "departure": null
+              "departure": "21:00"
             },
             "春日部": {
-              "arrival": "21:06",
-              "departure": null
+              "arrival": "21:05",
+              "departure": "21:06"
             },
             "東武動物公園": {
-              "arrival": "21:12",
+              "arrival": "21:11",
               "departure": "21:12"
             },
             "久喜": {
@@ -231215,7 +231175,7 @@
         {
           "train_number": "B4143T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -231226,39 +231186,35 @@
               "departure": "21:02"
             },
             "銀座": {
-              "arrival": "21:06",
-              "departure": null
+              "arrival": "21:05",
+              "departure": "21:06"
             },
             "茅場町": {
-              "arrival": "21:14",
-              "departure": null
+              "arrival": "21:13",
+              "departure": "21:14"
             },
             "秋葉原": {
-              "arrival": "21:21",
-              "departure": null
+              "arrival": "21:20",
+              "departure": "21:21"
             },
             "上野": {
-              "arrival": "21:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "21:24",
+              "departure": "21:25"
             },
             "新越谷": {
-              "arrival": "21:54",
-              "departure": null
+              "arrival": "21:53",
+              "departure": "21:54"
             },
             "せんげん台": {
               "arrival": "22:00",
-              "departure": null
+              "departure": "22:00"
             },
             "春日部": {
-              "arrival": "22:06",
-              "departure": null
+              "arrival": "22:05",
+              "departure": "22:06"
             },
             "東武動物公園": {
-              "arrival": "22:13",
+              "arrival": "22:12",
               "departure": "22:13"
             },
             "久喜": {
@@ -231279,7 +231235,7 @@
         {
           "train_number": "B4743T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -231290,39 +231246,35 @@
               "departure": "17:02"
             },
             "銀座": {
-              "arrival": "17:06",
-              "departure": null
+              "arrival": "17:05",
+              "departure": "17:06"
             },
             "茅場町": {
-              "arrival": "17:14",
-              "departure": null
+              "arrival": "17:13",
+              "departure": "17:14"
             },
             "秋葉原": {
-              "arrival": "17:21",
-              "departure": null
+              "arrival": "17:20",
+              "departure": "17:21"
             },
             "上野": {
-              "arrival": "17:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "17:24",
+              "departure": "17:25"
             },
             "新越谷": {
-              "arrival": "17:54",
-              "departure": null
+              "arrival": "17:53",
+              "departure": "17:54"
             },
             "せんげん台": {
               "arrival": "18:00",
-              "departure": null
+              "departure": "18:00"
             },
             "春日部": {
-              "arrival": "18:06",
-              "departure": null
+              "arrival": "18:05",
+              "departure": "18:06"
             },
             "東武動物公園": {
-              "arrival": "18:12",
+              "arrival": "18:11",
               "departure": "18:12"
             },
             "久喜": {
@@ -231343,7 +231295,7 @@
         {
           "train_number": "B4743T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -231354,39 +231306,35 @@
               "departure": "17:02"
             },
             "銀座": {
-              "arrival": "17:06",
-              "departure": null
+              "arrival": "17:05",
+              "departure": "17:06"
             },
             "茅場町": {
-              "arrival": "17:14",
-              "departure": null
+              "arrival": "17:13",
+              "departure": "17:14"
             },
             "秋葉原": {
-              "arrival": "17:21",
-              "departure": null
+              "arrival": "17:20",
+              "departure": "17:21"
             },
             "上野": {
-              "arrival": "17:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "17:24",
+              "departure": "17:25"
             },
             "新越谷": {
-              "arrival": "17:54",
-              "departure": null
+              "arrival": "17:53",
+              "departure": "17:54"
             },
             "せんげん台": {
               "arrival": "18:00",
-              "departure": null
+              "departure": "18:00"
             },
             "春日部": {
-              "arrival": "18:06",
-              "departure": null
+              "arrival": "18:05",
+              "departure": "18:06"
             },
             "東武動物公園": {
-              "arrival": "18:12",
+              "arrival": "18:11",
               "departure": "18:12"
             },
             "久喜": {
@@ -231407,7 +231355,7 @@
         {
           "train_number": "B4847T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -231419,38 +231367,34 @@
             },
             "銀座": {
               "arrival": "18:06",
-              "departure": null
+              "departure": "18:06"
             },
             "茅場町": {
-              "arrival": "18:14",
-              "departure": null
+              "arrival": "18:13",
+              "departure": "18:14"
             },
             "秋葉原": {
-              "arrival": "18:21",
-              "departure": null
+              "arrival": "18:20",
+              "departure": "18:21"
             },
             "上野": {
-              "arrival": "18:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "18:24",
+              "departure": "18:25"
             },
             "新越谷": {
-              "arrival": "18:54",
-              "departure": null
+              "arrival": "18:53",
+              "departure": "18:54"
             },
             "せんげん台": {
               "arrival": "19:00",
-              "departure": null
+              "departure": "19:00"
             },
             "春日部": {
-              "arrival": "19:06",
-              "departure": null
+              "arrival": "19:05",
+              "departure": "19:06"
             },
             "東武動物公園": {
-              "arrival": "19:12",
+              "arrival": "19:11",
               "departure": "19:12"
             },
             "久喜": {
@@ -231471,7 +231415,7 @@
         {
           "train_number": "B4945T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -231483,38 +231427,34 @@
             },
             "銀座": {
               "arrival": "19:06",
-              "departure": null
+              "departure": "19:06"
             },
             "茅場町": {
-              "arrival": "19:14",
-              "departure": null
+              "arrival": "19:13",
+              "departure": "19:14"
             },
             "秋葉原": {
-              "arrival": "19:21",
-              "departure": null
+              "arrival": "19:20",
+              "departure": "19:21"
             },
             "上野": {
-              "arrival": "19:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "19:24",
+              "departure": "19:25"
             },
             "新越谷": {
-              "arrival": "19:54",
-              "departure": null
+              "arrival": "19:53",
+              "departure": "19:54"
             },
             "せんげん台": {
               "arrival": "20:00",
-              "departure": null
+              "departure": "20:00"
             },
             "春日部": {
-              "arrival": "20:06",
-              "departure": null
+              "arrival": "20:05",
+              "departure": "20:06"
             },
             "東武動物公園": {
-              "arrival": "20:12",
+              "arrival": "20:11",
               "departure": "20:12"
             },
             "久喜": {
@@ -234697,7 +234637,7 @@
         {
           "train_number": "A4947T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "上り",
           "origin": "久喜",
           "destination": "恵比寿",
@@ -234708,60 +234648,56 @@
               "departure": "09:21"
             },
             "東武動物公園": {
-              "arrival": "09:28",
+              "arrival": "09:27",
               "departure": "09:28"
             },
             "春日部": {
-              "arrival": "09:35",
-              "departure": null
+              "arrival": "09:33",
+              "departure": "09:35"
             },
             "せんげん台": {
-              "arrival": "09:41",
-              "departure": null
+              "arrival": "09:39",
+              "departure": "09:41"
             },
             "新越谷": {
-              "arrival": "09:48",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "09:47",
+              "departure": "09:48"
             },
             "上野": {
-              "arrival": "10:18",
-              "departure": null
+              "arrival": "10:17",
+              "departure": "10:18"
             },
             "秋葉原": {
-              "arrival": "10:22",
-              "departure": null
+              "arrival": "10:21",
+              "departure": "10:22"
             },
             "茅場町": {
-              "arrival": "10:28",
-              "departure": null
+              "arrival": "10:27",
+              "departure": "10:28"
             },
             "銀座": {
-              "arrival": "10:37",
-              "departure": null
+              "arrival": "10:36",
+              "departure": "10:37"
             },
             "霞ケ関": {
-              "arrival": "10:41",
-              "departure": null
+              "arrival": "10:40",
+              "departure": "10:41"
             },
             "虎ノ門ヒルズ": {
-              "arrival": "10:43",
-              "departure": null
+              "arrival": "10:42",
+              "departure": "10:43"
             },
             "神谷町": {
               "arrival": "10:44",
-              "departure": null
+              "departure": "10:44"
             },
             "六本木": {
-              "arrival": "10:48",
-              "departure": null
+              "arrival": "10:47",
+              "departure": "10:48"
             },
             "広尾": {
-              "arrival": "10:51",
-              "departure": null
+              "arrival": "10:50",
+              "departure": "10:51"
             },
             "恵比寿": {
               "arrival": "10:53",
@@ -234781,7 +234717,7 @@
         {
           "train_number": "B4045T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -234792,39 +234728,35 @@
               "departure": "20:02"
             },
             "銀座": {
-              "arrival": "20:06",
-              "departure": null
+              "arrival": "20:05",
+              "departure": "20:06"
             },
             "茅場町": {
-              "arrival": "20:14",
-              "departure": null
+              "arrival": "20:13",
+              "departure": "20:14"
             },
             "秋葉原": {
-              "arrival": "20:21",
-              "departure": null
+              "arrival": "20:20",
+              "departure": "20:21"
             },
             "上野": {
-              "arrival": "20:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "20:24",
+              "departure": "20:25"
             },
             "新越谷": {
-              "arrival": "20:54",
-              "departure": null
+              "arrival": "20:53",
+              "departure": "20:54"
             },
             "せんげん台": {
               "arrival": "21:00",
-              "departure": null
+              "departure": "21:00"
             },
             "春日部": {
-              "arrival": "21:06",
-              "departure": null
+              "arrival": "21:05",
+              "departure": "21:06"
             },
             "東武動物公園": {
-              "arrival": "21:12",
+              "arrival": "21:11",
               "departure": "21:12"
             },
             "久喜": {
@@ -234845,7 +234777,7 @@
         {
           "train_number": "B4645T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -234856,39 +234788,35 @@
               "departure": "16:02"
             },
             "銀座": {
-              "arrival": "16:06",
-              "departure": null
+              "arrival": "16:05",
+              "departure": "16:06"
             },
             "茅場町": {
-              "arrival": "16:14",
-              "departure": null
+              "arrival": "16:13",
+              "departure": "16:14"
             },
             "秋葉原": {
-              "arrival": "16:21",
-              "departure": null
+              "arrival": "16:20",
+              "departure": "16:21"
             },
             "上野": {
-              "arrival": "16:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "16:24",
+              "departure": "16:25"
             },
             "新越谷": {
-              "arrival": "16:53",
-              "departure": null
+              "arrival": "16:52",
+              "departure": "16:53"
             },
             "せんげん台": {
-              "arrival": "17:00",
-              "departure": null
+              "arrival": "16:59",
+              "departure": "17:00"
             },
             "春日部": {
-              "arrival": "17:05",
-              "departure": null
+              "arrival": "17:04",
+              "departure": "17:05"
             },
             "東武動物公園": {
-              "arrival": "17:11",
+              "arrival": "17:10",
               "departure": "17:11"
             },
             "久喜": {
@@ -234909,7 +234837,7 @@
         {
           "train_number": "B4841T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -234920,39 +234848,35 @@
               "departure": "18:02"
             },
             "銀座": {
-              "arrival": "18:06",
-              "departure": null
+              "arrival": "18:05",
+              "departure": "18:06"
             },
             "茅場町": {
-              "arrival": "18:14",
-              "departure": null
+              "arrival": "18:13",
+              "departure": "18:14"
             },
             "秋葉原": {
-              "arrival": "18:21",
-              "departure": null
+              "arrival": "18:20",
+              "departure": "18:21"
             },
             "上野": {
-              "arrival": "18:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "18:24",
+              "departure": "18:25"
             },
             "新越谷": {
-              "arrival": "18:54",
-              "departure": null
+              "arrival": "18:53",
+              "departure": "18:54"
             },
             "せんげん台": {
               "arrival": "19:00",
-              "departure": null
+              "departure": "19:00"
             },
             "春日部": {
-              "arrival": "19:06",
-              "departure": null
+              "arrival": "19:05",
+              "departure": "19:06"
             },
             "東武動物公園": {
-              "arrival": "19:12",
+              "arrival": "19:11",
               "departure": "19:12"
             },
             "久喜": {
@@ -234973,7 +234897,7 @@
         {
           "train_number": "B4947T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -234984,39 +234908,35 @@
               "departure": "19:02"
             },
             "銀座": {
-              "arrival": "19:06",
-              "departure": null
+              "arrival": "19:05",
+              "departure": "19:06"
             },
             "茅場町": {
-              "arrival": "19:14",
-              "departure": null
+              "arrival": "19:13",
+              "departure": "19:14"
             },
             "秋葉原": {
-              "arrival": "19:21",
-              "departure": null
+              "arrival": "19:20",
+              "departure": "19:21"
             },
             "上野": {
-              "arrival": "19:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "19:24",
+              "departure": "19:25"
             },
             "新越谷": {
-              "arrival": "19:54",
-              "departure": null
+              "arrival": "19:53",
+              "departure": "19:54"
             },
             "せんげん台": {
               "arrival": "20:00",
-              "departure": null
+              "departure": "20:00"
             },
             "春日部": {
-              "arrival": "20:06",
-              "departure": null
+              "arrival": "20:05",
+              "departure": "20:06"
             },
             "東武動物公園": {
-              "arrival": "20:12",
+              "arrival": "20:11",
               "departure": "20:12"
             },
             "久喜": {
@@ -295612,7 +295532,7 @@
         {
           "train_number": "A4643T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "上り",
           "origin": "久喜",
           "destination": "恵比寿",
@@ -295623,60 +295543,56 @@
               "departure": "06:12"
             },
             "東武動物公園": {
-              "arrival": "06:19",
+              "arrival": "06:18",
               "departure": "06:19"
             },
             "春日部": {
-              "arrival": "06:26",
+              "arrival": "06:25",
               "departure": "06:26"
             },
             "せんげん台": {
-              "arrival": "06:32",
+              "arrival": "06:31",
               "departure": "06:32"
             },
             "新越谷": {
-              "arrival": "06:39",
+              "arrival": "06:38",
               "departure": "06:39"
             },
-            "北千住": {
-              "arrival": null,
-              "departure": null
-            },
             "上野": {
-              "arrival": "07:08",
-              "departure": null
+              "arrival": "07:07",
+              "departure": "07:08"
             },
             "秋葉原": {
-              "arrival": "07:13",
-              "departure": null
+              "arrival": "07:11",
+              "departure": "07:13"
             },
             "茅場町": {
-              "arrival": "07:19",
-              "departure": null
+              "arrival": "07:18",
+              "departure": "07:19"
             },
             "銀座": {
-              "arrival": "07:28",
-              "departure": null
+              "arrival": "07:27",
+              "departure": "07:28"
             },
             "霞ケ関": {
-              "arrival": "07:32",
-              "departure": null
+              "arrival": "07:31",
+              "departure": "07:32"
             },
             "虎ノ門ヒルズ": {
-              "arrival": "07:34",
-              "departure": null
+              "arrival": "07:33",
+              "departure": "07:34"
             },
             "神谷町": {
               "arrival": "07:35",
-              "departure": null
+              "departure": "07:35"
             },
             "六本木": {
-              "arrival": "07:39",
-              "departure": null
+              "arrival": "07:38",
+              "departure": "07:39"
             },
             "広尾": {
-              "arrival": "07:42",
-              "departure": null
+              "arrival": "07:41",
+              "departure": "07:42"
             },
             "恵比寿": {
               "arrival": "07:44",
@@ -295696,12 +295612,16 @@
         {
           "train_number": "A4845T",
           "type": "THライナー",
-          "cars": "",
+          "cars": 7,
           "direction": "上り",
           "origin": "久喜",
           "destination": "恵比寿",
           "note": "",
           "stops": {
+            "久喜": {
+              "arrival": null,
+              "departure": "08:14"
+            },
             "東武動物公園": {
               "arrival": "08:20",
               "departure": "08:21"
@@ -295718,89 +295638,41 @@
               "arrival": "08:39",
               "departure": "08:41"
             },
-            "北千住": {
-              "arrival": null,
-              "departure": null
-            }
-          },
-          "operating_days": [
-            "平日"
-          ],
-          "operating_dates": [],
-          "excluded_dates": [],
-          "train_name": "",
-          "odpt_train_ids": [
-            "odpt.Train:Tobu.TobuSkytree.A4845T"
-          ]
-        },
-        {
-          "train_number": "A4845T",
-          "type": "THライナー",
-          "cars": "7",
-          "direction": "上り",
-          "origin": "久喜",
-          "destination": "恵比寿",
-          "note": "",
-          "stops": {
-            "久喜": {
-              "arrival": null,
-              "departure": "08:14"
-            },
-            "東武動物公園": {
-              "arrival": "08:21",
-              "departure": "08:20"
-            },
-            "春日部": {
-              "arrival": "08:27",
-              "departure": "08:26"
-            },
-            "せんげん台": {
-              "arrival": "08:33",
-              "departure": "08:32"
-            },
-            "新越谷": {
-              "arrival": "08:41",
-              "departure": "08:39"
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
-            },
             "上野": {
-              "arrival": "09:10",
-              "departure": null
+              "arrival": "09:08",
+              "departure": "09:10"
             },
             "秋葉原": {
-              "arrival": "09:14",
-              "departure": null
+              "arrival": "09:13",
+              "departure": "09:14"
             },
             "茅場町": {
-              "arrival": "09:21",
-              "departure": null
+              "arrival": "09:19",
+              "departure": "09:21"
             },
             "銀座": {
-              "arrival": "09:29",
-              "departure": null
+              "arrival": "09:28",
+              "departure": "09:29"
             },
             "霞ケ関": {
-              "arrival": "09:33",
-              "departure": null
+              "arrival": "09:32",
+              "departure": "09:33"
             },
             "虎ノ門ヒルズ": {
               "arrival": "09:35",
-              "departure": null
+              "departure": "09:35"
             },
             "神谷町": {
-              "arrival": "09:37",
-              "departure": null
+              "arrival": "09:36",
+              "departure": "09:37"
             },
             "六本木": {
-              "arrival": "09:40",
-              "departure": null
+              "arrival": "09:39",
+              "departure": "09:40"
             },
             "広尾": {
               "arrival": "09:43",
-              "departure": null
+              "departure": "09:43"
             },
             "恵比寿": {
               "arrival": "09:46",
@@ -295812,7 +295684,7 @@
           ],
           "operating_dates": [],
           "excluded_dates": [],
-          "train_name": "THライナー2号",
+          "train_name": "THライナー4号",
           "odpt_train_ids": [
             "odpt.Train:Tobu.TobuSkytree.A4845T"
           ]
@@ -330244,7 +330116,7 @@
         {
           "train_number": "B4041T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -330255,27 +330127,23 @@
               "departure": "20:02"
             },
             "銀座": {
-              "arrival": "20:06",
-              "departure": null
+              "arrival": "20:05",
+              "departure": "20:06"
             },
             "茅場町": {
-              "arrival": "20:14",
-              "departure": null
+              "arrival": "20:13",
+              "departure": "20:14"
             },
             "秋葉原": {
-              "arrival": "20:21",
-              "departure": null
+              "arrival": "20:20",
+              "departure": "20:21"
             },
             "上野": {
-              "arrival": "20:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "20:24",
+              "departure": "20:25"
             },
             "新越谷": {
-              "arrival": "20:54",
+              "arrival": "20:53",
               "departure": "20:54"
             },
             "せんげん台": {
@@ -330283,11 +330151,11 @@
               "departure": "21:00"
             },
             "春日部": {
-              "arrival": "21:06",
+              "arrival": "21:05",
               "departure": "21:06"
             },
             "東武動物公園": {
-              "arrival": "21:12",
+              "arrival": "21:11",
               "departure": "21:12"
             },
             "久喜": {
@@ -330308,7 +330176,7 @@
         {
           "train_number": "B4143T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -330319,27 +330187,23 @@
               "departure": "21:02"
             },
             "銀座": {
-              "arrival": "21:06",
-              "departure": null
+              "arrival": "21:05",
+              "departure": "21:06"
             },
             "茅場町": {
-              "arrival": "21:14",
-              "departure": null
+              "arrival": "21:13",
+              "departure": "21:14"
             },
             "秋葉原": {
-              "arrival": "21:21",
-              "departure": null
+              "arrival": "21:20",
+              "departure": "21:21"
             },
             "上野": {
-              "arrival": "21:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "21:24",
+              "departure": "21:25"
             },
             "新越谷": {
-              "arrival": "21:54",
+              "arrival": "21:53",
               "departure": "21:54"
             },
             "せんげん台": {
@@ -330347,11 +330211,11 @@
               "departure": "22:00"
             },
             "春日部": {
-              "arrival": "22:06",
+              "arrival": "22:05",
               "departure": "22:06"
             },
             "東武動物公園": {
-              "arrival": "22:13",
+              "arrival": "22:12",
               "departure": "22:13"
             },
             "久喜": {
@@ -330372,7 +330236,7 @@
         {
           "train_number": "B4743T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -330383,27 +330247,23 @@
               "departure": "17:02"
             },
             "銀座": {
-              "arrival": "17:06",
-              "departure": null
+              "arrival": "17:05",
+              "departure": "17:06"
             },
             "茅場町": {
-              "arrival": "17:14",
-              "departure": null
+              "arrival": "17:13",
+              "departure": "17:14"
             },
             "秋葉原": {
-              "arrival": "17:21",
-              "departure": null
+              "arrival": "17:20",
+              "departure": "17:21"
             },
             "上野": {
-              "arrival": "17:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "17:24",
+              "departure": "17:25"
             },
             "新越谷": {
-              "arrival": "17:54",
+              "arrival": "17:53",
               "departure": "17:54"
             },
             "せんげん台": {
@@ -330411,11 +330271,11 @@
               "departure": "18:00"
             },
             "春日部": {
-              "arrival": "18:06",
+              "arrival": "18:05",
               "departure": "18:06"
             },
             "東武動物公園": {
-              "arrival": "18:12",
+              "arrival": "18:11",
               "departure": "18:12"
             },
             "久喜": {
@@ -330436,7 +330296,7 @@
         {
           "train_number": "B4743T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -330447,27 +330307,23 @@
               "departure": "17:02"
             },
             "銀座": {
-              "arrival": "17:06",
-              "departure": null
+              "arrival": "17:05",
+              "departure": "17:06"
             },
             "茅場町": {
-              "arrival": "17:14",
-              "departure": null
+              "arrival": "17:13",
+              "departure": "17:14"
             },
             "秋葉原": {
-              "arrival": "17:21",
-              "departure": null
+              "arrival": "17:20",
+              "departure": "17:21"
             },
             "上野": {
-              "arrival": "17:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "17:24",
+              "departure": "17:25"
             },
             "新越谷": {
-              "arrival": "17:54",
+              "arrival": "17:53",
               "departure": "17:54"
             },
             "せんげん台": {
@@ -330475,11 +330331,11 @@
               "departure": "18:00"
             },
             "春日部": {
-              "arrival": "18:06",
+              "arrival": "18:05",
               "departure": "18:06"
             },
             "東武動物公園": {
-              "arrival": "18:12",
+              "arrival": "18:11",
               "departure": "18:12"
             },
             "久喜": {
@@ -330500,7 +330356,7 @@
         {
           "train_number": "B4847T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -330512,26 +330368,22 @@
             },
             "銀座": {
               "arrival": "18:06",
-              "departure": null
+              "departure": "18:06"
             },
             "茅場町": {
-              "arrival": "18:14",
-              "departure": null
+              "arrival": "18:13",
+              "departure": "18:14"
             },
             "秋葉原": {
-              "arrival": "18:21",
-              "departure": null
+              "arrival": "18:20",
+              "departure": "18:21"
             },
             "上野": {
-              "arrival": "18:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "18:24",
+              "departure": "18:25"
             },
             "新越谷": {
-              "arrival": "18:54",
+              "arrival": "18:53",
               "departure": "18:54"
             },
             "せんげん台": {
@@ -330539,11 +330391,11 @@
               "departure": "19:00"
             },
             "春日部": {
-              "arrival": "19:06",
+              "arrival": "19:05",
               "departure": "19:06"
             },
             "東武動物公園": {
-              "arrival": "19:12",
+              "arrival": "19:11",
               "departure": "19:12"
             },
             "久喜": {
@@ -330564,7 +330416,7 @@
         {
           "train_number": "B4945T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -330576,26 +330428,22 @@
             },
             "銀座": {
               "arrival": "19:06",
-              "departure": null
+              "departure": "19:06"
             },
             "茅場町": {
-              "arrival": "19:14",
-              "departure": null
+              "arrival": "19:13",
+              "departure": "19:14"
             },
             "秋葉原": {
-              "arrival": "19:21",
-              "departure": null
+              "arrival": "19:20",
+              "departure": "19:21"
             },
             "上野": {
-              "arrival": "19:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "19:24",
+              "departure": "19:25"
             },
             "新越谷": {
-              "arrival": "19:54",
+              "arrival": "19:53",
               "departure": "19:54"
             },
             "せんげん台": {
@@ -330603,11 +330451,11 @@
               "departure": "20:00"
             },
             "春日部": {
-              "arrival": "20:06",
+              "arrival": "20:05",
               "departure": "20:06"
             },
             "東武動物公園": {
-              "arrival": "20:12",
+              "arrival": "20:11",
               "departure": "20:12"
             },
             "久喜": {
@@ -380892,7 +380740,7 @@
         {
           "train_number": "A4947T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "上り",
           "origin": "久喜",
           "destination": "恵比寿",
@@ -380903,60 +380751,56 @@
               "departure": "09:21"
             },
             "東武動物公園": {
-              "arrival": "09:28",
+              "arrival": "09:27",
               "departure": "09:28"
             },
             "春日部": {
-              "arrival": "09:35",
+              "arrival": "09:33",
               "departure": "09:35"
             },
             "せんげん台": {
-              "arrival": "09:41",
+              "arrival": "09:39",
               "departure": "09:41"
             },
             "新越谷": {
-              "arrival": "09:48",
+              "arrival": "09:47",
               "departure": "09:48"
             },
-            "北千住": {
-              "arrival": null,
-              "departure": null
-            },
             "上野": {
-              "arrival": "10:18",
-              "departure": null
+              "arrival": "10:17",
+              "departure": "10:18"
             },
             "秋葉原": {
-              "arrival": "10:22",
-              "departure": null
+              "arrival": "10:21",
+              "departure": "10:22"
             },
             "茅場町": {
-              "arrival": "10:28",
-              "departure": null
+              "arrival": "10:27",
+              "departure": "10:28"
             },
             "銀座": {
-              "arrival": "10:37",
-              "departure": null
+              "arrival": "10:36",
+              "departure": "10:37"
             },
             "霞ケ関": {
-              "arrival": "10:41",
-              "departure": null
+              "arrival": "10:40",
+              "departure": "10:41"
             },
             "虎ノ門ヒルズ": {
-              "arrival": "10:43",
-              "departure": null
+              "arrival": "10:42",
+              "departure": "10:43"
             },
             "神谷町": {
               "arrival": "10:44",
-              "departure": null
+              "departure": "10:44"
             },
             "六本木": {
-              "arrival": "10:48",
-              "departure": null
+              "arrival": "10:47",
+              "departure": "10:48"
             },
             "広尾": {
-              "arrival": "10:51",
-              "departure": null
+              "arrival": "10:50",
+              "departure": "10:51"
             },
             "恵比寿": {
               "arrival": "10:53",
@@ -400118,7 +399962,7 @@
         {
           "train_number": "B4045T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -400129,27 +399973,23 @@
               "departure": "20:02"
             },
             "銀座": {
-              "arrival": "20:06",
-              "departure": null
+              "arrival": "20:05",
+              "departure": "20:06"
             },
             "茅場町": {
-              "arrival": "20:14",
-              "departure": null
+              "arrival": "20:13",
+              "departure": "20:14"
             },
             "秋葉原": {
-              "arrival": "20:21",
-              "departure": null
+              "arrival": "20:20",
+              "departure": "20:21"
             },
             "上野": {
-              "arrival": "20:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "20:24",
+              "departure": "20:25"
             },
             "新越谷": {
-              "arrival": "20:54",
+              "arrival": "20:53",
               "departure": "20:54"
             },
             "せんげん台": {
@@ -400157,11 +399997,11 @@
               "departure": "21:00"
             },
             "春日部": {
-              "arrival": "21:06",
+              "arrival": "21:05",
               "departure": "21:06"
             },
             "東武動物公園": {
-              "arrival": "21:12",
+              "arrival": "21:11",
               "departure": "21:12"
             },
             "久喜": {
@@ -400182,7 +400022,7 @@
         {
           "train_number": "B4645T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -400193,39 +400033,35 @@
               "departure": "16:02"
             },
             "銀座": {
-              "arrival": "16:06",
-              "departure": null
+              "arrival": "16:05",
+              "departure": "16:06"
             },
             "茅場町": {
-              "arrival": "16:14",
-              "departure": null
+              "arrival": "16:13",
+              "departure": "16:14"
             },
             "秋葉原": {
-              "arrival": "16:21",
-              "departure": null
+              "arrival": "16:20",
+              "departure": "16:21"
             },
             "上野": {
-              "arrival": "16:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "16:24",
+              "departure": "16:25"
             },
             "新越谷": {
-              "arrival": "16:53",
+              "arrival": "16:52",
               "departure": "16:53"
             },
             "せんげん台": {
-              "arrival": "17:00",
+              "arrival": "16:59",
               "departure": "17:00"
             },
             "春日部": {
-              "arrival": "17:05",
+              "arrival": "17:04",
               "departure": "17:05"
             },
             "東武動物公園": {
-              "arrival": "17:11",
+              "arrival": "17:10",
               "departure": "17:11"
             },
             "久喜": {
@@ -400246,7 +400082,7 @@
         {
           "train_number": "B4841T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -400257,27 +400093,23 @@
               "departure": "18:02"
             },
             "銀座": {
-              "arrival": "18:06",
-              "departure": null
+              "arrival": "18:05",
+              "departure": "18:06"
             },
             "茅場町": {
-              "arrival": "18:14",
-              "departure": null
+              "arrival": "18:13",
+              "departure": "18:14"
             },
             "秋葉原": {
-              "arrival": "18:21",
-              "departure": null
+              "arrival": "18:20",
+              "departure": "18:21"
             },
             "上野": {
-              "arrival": "18:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "18:24",
+              "departure": "18:25"
             },
             "新越谷": {
-              "arrival": "18:54",
+              "arrival": "18:53",
               "departure": "18:54"
             },
             "せんげん台": {
@@ -400285,11 +400117,11 @@
               "departure": "19:00"
             },
             "春日部": {
-              "arrival": "19:06",
+              "arrival": "19:05",
               "departure": "19:06"
             },
             "東武動物公園": {
-              "arrival": "19:12",
+              "arrival": "19:11",
               "departure": "19:12"
             },
             "久喜": {
@@ -400310,7 +400142,7 @@
         {
           "train_number": "B4947T",
           "type": "THライナー",
-          "cars": "7",
+          "cars": 7,
           "direction": "下り",
           "origin": "霞ケ関",
           "destination": "久喜",
@@ -400321,27 +400153,23 @@
               "departure": "19:02"
             },
             "銀座": {
-              "arrival": "19:06",
-              "departure": null
+              "arrival": "19:05",
+              "departure": "19:06"
             },
             "茅場町": {
-              "arrival": "19:14",
-              "departure": null
+              "arrival": "19:13",
+              "departure": "19:14"
             },
             "秋葉原": {
-              "arrival": "19:21",
-              "departure": null
+              "arrival": "19:20",
+              "departure": "19:21"
             },
             "上野": {
-              "arrival": "19:25",
-              "departure": null
-            },
-            "北千住": {
-              "arrival": null,
-              "departure": null
+              "arrival": "19:24",
+              "departure": "19:25"
             },
             "新越谷": {
-              "arrival": "19:54",
+              "arrival": "19:53",
               "departure": "19:54"
             },
             "せんげん台": {
@@ -400349,11 +400177,11 @@
               "departure": "20:00"
             },
             "春日部": {
-              "arrival": "20:06",
+              "arrival": "20:05",
               "departure": "20:06"
             },
             "東武動物公園": {
-              "arrival": "20:12",
+              "arrival": "20:11",
               "departure": "20:12"
             },
             "久喜": {

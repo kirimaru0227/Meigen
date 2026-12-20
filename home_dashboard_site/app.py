@@ -1775,7 +1775,9 @@ def timetable_page():
                     _a, _b = sorted((_station_order.index("館林"), _station_order.index("太田")))
                     is_isesaki_tatebayashi_ota_section = _a <= _station_order.index(source_station) <= _b
             hide_via = (source_line_id == "utsunomiya" and direction == "下り") or (source_line_id in {"ueno_tokyo", "shonan_shinjuku"} and display_direction_for_label == "北行") or source_line_id == "tobu_sano" or is_isesaki_tatebayashi_ota_section
-            if source_line_id.startswith("tobu_") and destination in {"中目黒", "南千住", "六本木"}:
+            if source_line_id.startswith("tobu_") and str(train.get("type", "")).strip() == "THライナー":
+                destination_via = "日比谷線直通"
+            elif source_line_id.startswith("tobu_") and destination in {"中目黒", "南千住", "六本木"}:
                 destination_via = "日比谷線直通"
             elif source_line_id.startswith("tobu_") and destination in {"中央林間", "長津田", "鷺沼"}:
                 destination_via = "半蔵門線直通"
@@ -1790,7 +1792,9 @@ def timetable_page():
             cars = stop.get("cars", train.get("cars", ""))
             # 東武の地下鉄直通列車は、路線と列車番号末尾のアルファベットで両数を判定する。
             # 半蔵門線直通：T・S・K は10両、日比谷線直通：T・S は7両。
-            if source_line_id.startswith("tobu_") and destination_via == "半蔵門線直通" and train_number_text[-1:] in {"T", "S", "K"}:
+            if source_line_id.startswith("tobu_") and str(train.get("type", "")).strip() == "THライナー":
+                cars = f"{train_number_text[-1:]}7両" if train_number_text else "7両"
+            elif source_line_id.startswith("tobu_") and destination_via == "半蔵門線直通" and train_number_text[-1:] in {"T", "S", "K"}:
                 cars = f"{train_number_text[-1]}10両"
             elif source_line_id.startswith("tobu_") and destination_via == "日比谷線直通" and train_number_text[-1:] in {"T", "S"}:
                 cars = f"{train_number_text[-1]}7両"
@@ -1926,6 +1930,7 @@ def timetable_page():
             if (
                 (line_id in {"tobu_utsunomiya", "tobu_nikko"} and station == "新栃木" and direction == "上り")
                 or (line_id in {"tobu_skytree", "tobu_isesaki"} and station == "東武動物公園" and direction == "上り")
+                or (line_id == "tobu_skytree" and station in SKYTREE_STATIONS)
             ):
                 unique_trains = []
                 seen_trains = set()
@@ -2273,6 +2278,9 @@ def train_detail(train_number, line_id):
         abort(404)
 
     display_train = dict(train)
+    if str(train.get("type", "")).strip() == "THライナー":
+        # THライナーは列車時刻表でも列車番号末尾を含めて両数を表示する。
+        display_train["cars"] = f"{str(train.get('train_number', ''))[-1:]}7両"
     combined_stops = {name: dict(times) for name, times in train.get("stops", {}).items()}
     # 路線境界駅に時刻が登録されていない列車もあるため、
     # 時刻順だけでなく各区間の停車駅登録順も保持して結合する。
@@ -2587,6 +2595,10 @@ def train_detail(train_number, line_id):
     for _, station_times in ordered_stops:
         for time_key in ("arrival", "departure"):
             raw_time = station_times.get(time_key)
+            if is_th_liner:
+                # THライナーは同日内の運転。路線区間の結合順で時刻が逆転しても、
+                # 24時間加算を繰り返して34:44等に変換しない。
+                continue
             if not raw_time:
                 continue
             try:
@@ -2626,6 +2638,9 @@ def train_detail(train_number, line_id):
 
     stops = []
     for name, times in ordered_stops:
+        # 時刻が両方とも空欄の駅は通過駅。列車時刻表には停車駅だけを表示する。
+        if not times.get("arrival") and not times.get("departure"):
+            continue
         service_id = str(train.get("through_service_id", ""))
         is_nikko_to_utsunomiya = (
             line_id == "tobu_nikko"
