@@ -1941,6 +1941,17 @@ if line_id not in {"tobu_kinugawa", "hanzomon"}
             )
             actual_origin = get_train_service_origin(train)
             is_origin_at_station = actual_origin == source_station
+
+            # JR宇都宮線の宇都宮駅始発列車を正しく判定する。
+            # 宇都宮駅で到着時刻がなく、発車時刻だけ登録されている列車は始発扱い。
+            if (
+                source_line_id == "utsunomiya"
+                and source_station == "宇都宮"
+                and departure
+                and not arrival
+            ):
+                is_origin_at_station = True
+
             # 今回、東武動物公園までの時刻を補完した地下鉄直通列車は、
             # 東武動物公園が始発駅ではないため、同駅で「始」を表示しない。
             if source_station == "東武動物公園" and train_number_text in {"B1416S", "B1625T", "F1760T"}:
