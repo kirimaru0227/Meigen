@@ -1564,7 +1564,7 @@ def timetable_page():
     available_lines = [
         {"id": line_id, "name": config["name"], "color": config.get("color", "#00A650"), "text_color": config.get("text_color", "#FFFFFF")}
         for line_id, config in TIMETABLE_LINE_CONFIG.items()
-        if line_id not in {"tobu_kinugawa", "hibiya", "hanzomon"}
+if line_id not in {"tobu_kinugawa", "hanzomon"}
     ]
     supported_ids = {line_id for line_id in TIMETABLE_LINE_CONFIG if line_id != "tobu_kinugawa"}
     requested_line = request.args.get("line", "").strip()
@@ -1667,11 +1667,23 @@ def timetable_page():
             source_info = TIMETABLE_LINE_CONFIG["tobu_isesaki"]["stations"].get(source_station, {}).get(direction)
         if not source_info and source_line_id == "tobu_skytree" and source_station == "東武動物公園" and direction == "上り":
             source_info = {"direction_label": "北千住・曳舟・浅草方面", "platform": ""}
+        # 日比谷線の駅時刻表に東武線側のTHライナーを表示する場合、
+        # 表示先である日比谷線の駅情報（方面・番線）を利用する。
+        if line_id == "hibiya" and source_line_id.startswith("tobu_"):
+            source_info = (
+                TIMETABLE_LINE_CONFIG["hibiya"]["stations"]
+                .get(source_station, {})
+                .get(direction)
+            )
         if not source_info:
             return None
         source_data = timetable_line_data(source_line_id) or {"trains": []}
         trains = []
         for train in source_data.get("trains", []):
+            # 日比谷線側に取り込む東武線の列車はTHライナーに限定する。
+            if line_id == "hibiya" and source_line_id.startswith("tobu_"):
+                if str(train.get("type", "")).strip() != "THライナー":
+                    continue
             # 駅時刻表の1日は午前3時から翌日午前3時まで。
             # 0～2時台に閲覧している場合は、前日の運行日指定で判定する。
             service_date = now.date() - timedelta(days=1) if now.hour < 3 else now.date()
@@ -1959,6 +1971,11 @@ def timetable_page():
     departures_by_direction = {}
     if station:
         direction_sources = {"上り": [(line_id, station)], "下り": [(line_id, station)]}
+        # 日比谷線の駅時刻表には、東武伊勢崎線側に登録された
+        # THライナーの日比谷線内の停車時刻も表示する。
+        if line_id == "hibiya" and station in HIBIYA_STATIONS:
+            direction_sources["上り"].append(("tobu_isesaki", station))
+            direction_sources["下り"].append(("tobu_isesaki", station))
         # 湘南新宿ライン北行には、新宿発・東武日光／鬼怒川温泉行の直通特急を
         # 宇都宮線側に登録された新宿～大宮間の時刻データから取り込む。
         if line_id == "shonan_shinjuku" and station in SHONAN_STATIONS:
