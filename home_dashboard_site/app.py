@@ -1815,7 +1815,7 @@ def timetable_page():
             if train_number_text and train_number_text[-1:].isalpha():
                 # 始発駅に応じて両数を統一する。東武日光線・宇都宮線・鬼怒川線では
                 # 列車番号末尾のアルファベットを両数の前に付けない。
-                service_origin = str(full_service_origin(train) or train.get("origin", "")).strip()
+                service_origin = str(get_train_service_origin(train) or train.get("origin", "")).strip()
                 if service_origin in {"渋谷", "清澄白河", "押上"}:
                     cars_text = "10"
                 elif service_origin in {"中目黒", "霞ケ関", "南千住"}:
@@ -2315,6 +2315,39 @@ def train_detail(train_number, line_id):
         abort(404)
 
     display_train = dict(train)
+
+    def get_train_service_origin(target_train):
+        """列車詳細画面でも直通列車全区間から本当の始発駅を取得する。"""
+        service_id = target_train.get("through_service_id")
+        if not service_id:
+            return target_train.get("origin", "")
+        timetable_data = load_timetable_data()
+        events = []
+        for candidate_line in timetable_data.get("lines", []):
+            for candidate_train in candidate_line.get("trains", []):
+                if candidate_train.get("through_service_id") != service_id:
+                    continue
+                for station_name, times in candidate_train.get("stops", {}).items():
+                    value = times.get("departure") or times.get("arrival")
+                    if not value:
+                        continue
+                    try:
+                        hour, minute = (int(part) for part in value.split(":"))
+                    except (TypeError, ValueError):
+                        continue
+                    minutes = hour * 60 + minute
+                    events.append((minutes, station_name))
+        if not events:
+            return target_train.get("origin", "")
+        # 日付をまたぐ直通列車では深夜帯を翌日として扱う。
+        has_late_night = any(minutes >= 23 * 60 for minutes, _ in events)
+        if has_late_night:
+            events = [
+                (minutes + 24 * 60 if minutes < 3 * 60 else minutes, station_name)
+                for minutes, station_name in events
+            ]
+        return min(events)[1]
+
     if str(train.get("train_number", "")) and str(train.get("train_number", ""))[-1:].isalpha():
         # 始発駅に応じて両数を統一し、東武日光線・宇都宮線・鬼怒川線では
         # 列車番号末尾のアルファベットを表示しない。
