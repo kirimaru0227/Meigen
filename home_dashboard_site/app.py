@@ -1131,8 +1131,6 @@ TIMETABLE_LINE_CONFIG = {
     "tobu_utsunomiya": {"name": "東武宇都宮線", "stations": _make_route_stations(UTSUNOMIYA_TOHBU_STATIONS), "color": "#D0A248", "text_color": "#292524"},
     "tobu_isesaki": {"name": "東武伊勢崎線", "stations": _make_route_stations(ISESAKI_STATIONS), "color": "#B00339"},
     "tobu_sano": {"name": "東武佐野線", "stations": _make_route_stations(SANO_STATIONS), "color": "#A065AA"},
-    "tobu_kiryu": {"name": "東武桐生線", "stations": _make_route_stations(["太田", "藪塚", "新桐生", "相老", "赤城"]), "color": "#E66B22", "text_color": "#FFFFFF"},
-    "th_liner": {"name": "THライナー", "stations": _make_route_stations(["恵比寿", "広尾", "六本木", "神谷町", "虎ノ門ヒルズ", "霞ケ関", "銀座", "茅場町", "秋葉原", "上野", "北千住", "新越谷", "せんげん台", "春日部", "東武動物公園", "久喜"]), "color": "#1D8A78", "text_color": "#FFFFFF"},
 }
 
 # 添付「各駅の時刻表と方面.txt」に基づく駅別方面表示
@@ -1790,7 +1788,13 @@ def timetable_page():
             # 宇都宮線系統は小金井まで10両（524Mのみ5両）、小金井から15両。
             # 1589E・1657Eは平塚まで15両、平塚発車後は10両。
             cars = stop.get("cars", train.get("cars", ""))
-            if train_number_text in {"2521Y", "1529E", "2523Y", "532M", "2551Y", "4533Y", "1641E", "2559Y", "1653E", "524M"} and source_line_id == "utsunomiya":
+            # 東武の地下鉄直通列車は、路線と列車番号末尾のアルファベットで両数を判定する。
+            # 半蔵門線直通：T・S・K は10両、日比谷線直通：T・S は7両。
+            if source_line_id.startswith("tobu_") and destination_via == "半蔵門線直通" and train_number_text[-1:] in {"T", "S", "K"}:
+                cars = f"{train_number_text[-1]}10両"
+            elif source_line_id.startswith("tobu_") and destination_via == "日比谷線直通" and train_number_text[-1:] in {"T", "S"}:
+                cars = f"{train_number_text[-1]}7両"
+            elif train_number_text in {"2521Y", "1529E", "2523Y", "532M", "2551Y", "4533Y", "1641E", "2559Y", "1653E", "524M"} and source_line_id == "utsunomiya":
                 station_order = list(source_stations.keys())
                 koganei_index = station_order.index("小金井") if "小金井" in station_order else -1
                 station_index = station_order.index(source_station) if source_station in source_stations else -1
@@ -1803,14 +1807,6 @@ def timetable_page():
                     hiratsuka_index = station_order.index("平塚") if "平塚" in station_order else -1
                     station_index = station_order.index(source_station) if source_station in source_stations else -1
                     cars = 15 if hiratsuka_index >= 0 and station_index <= hiratsuka_index else 10
-            # 地下鉄直通列車は列車番号末尾のアルファベットで両数を表示する。
-            # T：半蔵門線直通（10両）、S：日比谷線直通（7両）。
-            # THライナーは専用データの7両表記を維持する。
-            if source_line_id != "th_liner" and source_line_id.startswith("tobu_"):
-                if train_number_text.endswith("T"):
-                    cars = "T10"
-                elif train_number_text.endswith("S"):
-                    cars = "S7"
             # 東武動物公園駅の駅時刻表では、到着時刻を表示しない。
             # 列車の運行判定・並び順には元の到着時刻を残し、表示用データだけ空欄にする。
             display_arrival_iso = (
