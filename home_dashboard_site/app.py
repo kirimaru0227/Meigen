@@ -1813,7 +1813,10 @@ def timetable_page():
                 # 地下鉄直通列車以外のアルファベット付き列車も対象。
                 cars_text = str(cars or "").replace("両", "")
                 if not cars_text:
-                    cars_text = "7" if str(train.get("type", "")).strip() == "THライナー" else ""
+                    if str(train.get("type", "")).strip() == "THライナー" or destination in {"中目黒", "南千住", "六本木"}:
+                        cars_text = "7"
+                    elif destination_via == "半蔵門線直通" or destination in {"中央林間", "長津田", "鷺沼"}:
+                        cars_text = "10"
                 cars = f"{train_number_text[-1]}{cars_text}両" if cars_text else train_number_text[-1]
             elif source_line_id.startswith("tobu_") and destination_via == "半蔵門線直通" and train_number_text[-1:] in {"T", "S", "K"}:
                 cars = f"{train_number_text[-1]}10両"
@@ -2303,8 +2306,12 @@ def train_detail(train_number, line_id):
         # 列車番号末尾にアルファベットがある列車は、列車時刻表でも両数表示に付記する。
         suffix = str(train.get("train_number", ""))[-1:]
         base_cars = str(train.get("cars", "")).replace("両", "")
-        if not base_cars and str(train.get("type", "")).strip() == "THライナー":
-            base_cars = "7"
+        if not base_cars:
+            destination = str(train.get("destination", "")).strip()
+            if str(train.get("type", "")).strip() == "THライナー" or destination in {"中目黒", "南千住", "六本木"}:
+                base_cars = "7"
+            elif destination in {"中央林間", "長津田", "鷺沼"}:
+                base_cars = "10"
         display_train["cars"] = f"{suffix}{base_cars}両" if base_cars else suffix
     combined_stops = {name: dict(times) for name, times in train.get("stops", {}).items()}
     # 路線境界駅に時刻が登録されていない列車もあるため、
