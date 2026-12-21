@@ -2403,8 +2403,8 @@ def train_detail(train_number, line_id):
     # 同じ列車番号の平日版・土休日版を取り違えないよう、
     # URLで運転日が指定されていればそれを優先し、なければ現在の日付で選ぶ。
     requested_day = request.args.get("operating_day", "").strip()
+    local_today = datetime.now(timezone(timedelta(hours=9))).date()
     if requested_day not in {"平日", "土休日"}:
-        local_today = datetime.now(timezone(timedelta(hours=9))).date()
         requested_day = "土休日" if local_today.weekday() >= 5 or jpholiday.is_holiday(local_today) else "平日"
 
     day_candidates = [
@@ -2414,6 +2414,21 @@ def train_detail(train_number, line_id):
     ]
     if day_candidates:
         train_candidates = day_candidates
+
+    # 同じ列車番号に日付限定版と通常版がある場合、今日の運転条件に
+    # 合うレコードを優先する（例：きらきら足利イルミの車両数違い、
+    # 期間限定の停車駅変更）。日付限定版を単に先頭から選ばない。
+    today_mmdd = local_today.strftime("%m-%d")
+    date_matched_candidates = [
+        item for item in train_candidates
+        if (
+            today_mmdd in item.get("operating_dates", [])
+            if item.get("operating_dates")
+            else today_mmdd not in item.get("excluded_dates", [])
+        )
+    ]
+    if date_matched_candidates:
+        train_candidates = date_matched_candidates
 
     # 駅時刻表から開いた駅を含むレコードを優先する。
     train = next((item for item in train_candidates
@@ -2664,7 +2679,10 @@ def train_detail(train_number, line_id):
 
     # 路線をまたいで結合した場合も、始発駅を基準に実際の時系列で停車駅を並べる。
     # 23時台→0時台のように日付をまたぐ列車は、0時台の時刻を翌日分として扱う。
-    origin_times = combined_stops.get(str(display_train.get("origin", train.get("origin", ""))).strip(), {})
+    origin_station_name = str(display_train.get("origin", train.get("origin", ""))).strip()
+    origin_times = combined_stops.get(origin_station_name, {})
+    if not (origin_times.get("departure") or origin_times.get("arrival")):
+        origin_times = train.get("stops", {}).get(origin_station_name, {})
     origin_value = origin_times.get("departure") or origin_times.get("arrival")
     try:
         origin_hour, origin_minute = (int(part) for part in origin_value.split(":"))
@@ -2842,32 +2860,43 @@ def train_detail(train_number, line_id):
             and "赤城" not in combined_stops):
         ordered_stops.append(("赤城", {"arrival": None, "departure": None}))
 
-    # 停車駅の並び順に沿って、到着・発車時刻の日付を補正する。
-    # 前の時刻より小さくなった時点で翌日へ進めるため、
-    # 23:59→00:00 は 23:59→24:00、00:59→01:00 は 24:59→25:00 となる。
-    previous_service_minute = None
-    day_offset = 0
+    # 始発駅の発車時刻を基準に日付を補正する。
+    # 停車駅の結合順が一部入れ替わっていても、23時台より前の00時台・01時台を
+    # 翌日分（24時台・25時台）として扱う。単純に「直前の時刻より小さいか」で
+    # 判定すると、直通区間の駅順の乱れを日付変更と誤認するため、始発時刻を基準にする。
     for _, station_times in ordered_stops:
         for time_key in ("arrival", "departure"):
             raw_time = station_times.get(time_key)
-            if is_th_liner:
-                # THライナーは同日内の運転。路線区間の結合順で時刻が逆転しても、
-                # 24時間加算を繰り返して34:44等に変換しない。
-                continue
-            if not raw_time:
+            if is_th_liner or not raw_time:
                 continue
             try:
                 raw_hour, raw_minute = (int(part) for part in str(raw_time).split(":"))
-                service_minute = raw_hour * 60 + raw_minute + day_offset
-                while (previous_service_minute is not None
-                       and service_minute < previous_service_minute):
-                    day_offset += 24 * 60
+                service_minute = raw_hour * 60 + raw_minute
+                if origin_minutes is not None and service_minute < origin_minutes:
                     service_minute += 24 * 60
                 display_hour, display_minute = divmod(service_minute, 60)
                 station_times[time_key] = f"{display_hour:02d}:{display_minute:02d}"
-                previous_service_minute = service_minute
             except (TypeError, ValueError):
                 continue
+
+    # 停車駅の結合順に乱れがあっても、補正後の時刻で時系列順に統一する。
+    # 23時台の後に24時台（翌0時台）、25時台（翌1時台）が並ぶ。
+    if origin_minutes is not None:
+        def normalized_stop_sort_key(item):
+            times = item[1]
+            candidates = []
+            for key in ("arrival", "departure"):
+                value = times.get(key)
+                if not value:
+                    continue
+                try:
+                    hour, minute = (int(part) for part in str(value).split(":"))
+                    candidates.append(hour * 60 + minute)
+                except (TypeError, ValueError):
+                    pass
+            return min(candidates) if candidates else 48 * 60
+
+        ordered_stops.sort(key=normalized_stop_sort_key)
 
     # 直通列車では、駅ごとに公開されている路線の時刻表へリンクする。
     stop_line_candidates = [line_id]
