@@ -1936,6 +1936,7 @@ if line_id not in {"tobu_kinugawa", "hanzomon"}
                 "utsunomiya",
                 "ueno_tokyo",
                 "shonan_shinjuku",
+                "tobu_isesaki",
             }:
                 # 対象路線ではアルファベットなどを付けず、数字だけ表示する。
                 cars = f"{cars_digits}両"
@@ -2486,6 +2487,11 @@ def train_detail(train_number, line_id):
         display_train["cars"] = "5両(小金井から15両)"
     elif train_number_text in {"1589E", "1657E"}:
         display_train["cars"] = "15両(平塚から10両)"
+
+    # 列車時刻表では、全路線で編成記号や区間別の補足を付けず両数のみ表示する。
+    cars_display_text = str(display_train.get("cars", "") or "").strip()
+    cars_display_digits = "".join(ch for ch in cars_display_text if ch.isdigit())
+    display_train["cars"] = f"{cars_display_digits}両" if cars_display_digits else ""
 
     # 宇都宮線から上野東京ライン・湘南新宿ラインへ直通する列車。
     route_segments = {
