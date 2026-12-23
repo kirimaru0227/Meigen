@@ -23,6 +23,83 @@
     "__mode__": "special_message",
     "__message__": "2学期終業式があります(授業はありません)"
   },
+  "2026-12-24": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2026-12-25": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2026-12-26": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2026-12-27": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2026-12-28": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2026-12-29": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2026-12-30": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2026-12-31": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  },
+  "2026-12-26": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2026-12-27": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2026-12-28": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2027-1-1": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2027-1-2": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2027-1-3": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2027-1-4": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2027-1-5": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2027-1-6": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2027-1-7": {
+    "__mode__": "special_message",
+    "__message__": "冬休みです"
+  },
+  "2027-1-8": {
+    "__mode__": "special_message",
+    "__message__": "3学期始業式です(授業はありません)"
+  },
   "2026-11-24": {
     "__mode__": "timetable",
     "1組": [
